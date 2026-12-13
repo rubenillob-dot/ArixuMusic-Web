@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ArixuMusic — El reproductor musical comunitario de ImArixu y los Arixulitos</title>
+    <meta
+      name="description"
+      content="Descubre ArixuMusic: la app comunitaria sin fines comerciales que reúne los 30 temazos, 3 eras, letras completas y lore de ImArixu y los Arixulitos. Disponible para Android (APK) e iOS / escritorio (Web PWA)."
+    />
+    <meta name="theme-color" content="#121212" />
+
+    <!-- Open Graph / Compartir -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="ArixuMusic — Los temazos de ImArixu en un solo lugar" />
+    <meta
+      property="og:description"
+      content="30 canciones, 3 eras, letras completas y lore comunitario. Sin registro, sin anuncios y con privacidad 100% local."
+    />
+    <meta property="og:image" content="./assets/branding/arixumusic-logo-oscuro.webp" />
+
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/branding/favicon-32.png" />
+    <link rel="icon" href="./assets/branding/arixumusic-claro.ico" />
+    <link rel="apple-touch-icon" href="./assets/branding/apple-touch-icon.png" />
+
+    <!-- Tipografía moderna con fallback del sistema -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./styles/tokens.css" />
+    <link rel="stylesheet" href="./styles/base.css" />
+    <link rel="stylesheet" href="./styles/mockups.css" />
+    <link rel="stylesheet" href="./styles/sections.css" />
+  </head>
+  <body>
+    <!-- ====================================================================
+         CABECERA FLOTANTE
+         ==================================================================== -->
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a href="#inicio" class="brand-link" aria-label="ArixuMusic Inicio">
+          <img
+            src="./assets/branding/arixumusic-logo-oscuro.webp"
+            alt="Logo oficial de ArixuMusic"
+            class="brand-link__logo"
+            width="36"
+            height="36"
+          />
+          <span>
+            ArixuMusic
+            <span class="brand-link__tag">Comunidad ImArixu</span>
+          </span>
+        </a>
+
+        <nav class="site-nav" aria-label="Navegación principal">
+          <a href="#experiencia">Experiencia</a>
+          <a href="#catalogo">Catálogo</a>
+          <a href="#descargas">Descargas</a>
+          <a href="#instalacion">Instalación</a>
+          <a href="#comunidad">Comunidad</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="#descargas" class="btn btn--primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12" />
+              <path d="m7 10 5 5 5-5" />
+              <path d="M5 21h14" />
+            </svg>
+            Obtener app
+          </a>
+          <button
+            type="button"
+            class="menu-toggle"
+            id="mobileMenuToggle"
+            aria-label="Abrir menú de navegación"
+            aria-expanded="false"
+            aria-controls="mobileDrawer"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="4" y1="7" x2="20" y2="7" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="17" x2="20" y2="17" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Menú móvil -->
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <nav class="mobile-drawer__links" aria-label="Navegación móvil">
+        <a href="#experiencia">Experiencia</a>
+        <a href="#catalogo">Catálogo y Eras</a>
+        <a href="#descargas">Descargas (Android / iOS)</a>
+        <a href="#instalacion">Cómo instalar</a>
+        <a href="#comunidad">Comunidad ImArixu</a>
+      </nav>
+    </div>
+
+    <main>
+      <!-- ==================================================================
+           HERO — PRESENTACIÓN DE PRODUCTO ESTRELLA
+           ================================================================== -->
+      <section id="inicio" class="hero">
+        <div class="container hero__grid">
+          <div class="hero__content reveal">
+            <div class="eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              Proyecto comunitario de ImArixu y los Arixulitos
+            </div>
+
+            <h1 class="hero__title">
+              Los temazos del directo.<br />
+              <span class="text-gradient">En tu bolsillo.</span>
+            </h1>
+
+            <p class="hero__lead">
+              <strong>ArixuMusic</strong> reúne las 30 canciones, 3 eras, portadas oficiales, letras
+              completas y el lore nacido en el canal de <strong>ImArixu</strong>. Diseñada como un
+              reproductor insignia en modo oscuro: rápida, sin anuncios, sin cuentas y con
+              privacidad 100% local.
+            </p>
+
+            <div class="hero__ctas">
+              <a
+                href="#descargas"
+                class="btn btn--primary"
+                data-download-slot="androidApk"
+                data-download-variant="hero"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 16V9a7 7 0 0 1 14 0v7" />
+                  <path d="M3 16h18" />
+                  <path d="m8 5-1.5-2" />
+                  <path d="m16 5 1.5-2" />
+                </svg>
+                <span data-slot-label>APK Android · Próximamente</span>
+              </a>
+
+              <a
+                href="#descargas"
+                class="btn btn--secondary"
+                data-download-slot="iosPwa"
+                data-download-variant="hero"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="5" y="2" width="14" height="20" rx="3" />
+                  <path d="M12 18h.01" />
+                </svg>
+                <span data-slot-label>iOS / Web App (PWA) · Próximamente</span>
+              </a>
+            </div>
+
+            <div class="hero__stats" aria-label="Resumen del catálogo">
+              <div class="hero-stat">
+                <span class="hero-stat__val">30</span>
+                <span class="hero-stat__label">Temazos con letra</span>
+              </div>
+              <div class="hero-stat">
+                <span class="hero-stat__val">3 Eras · 4 Lists</span>
+                <span class="hero-stat__label">Catálogo ordenado</span>
+              </div>
+              <div class="hero-stat">
+                <span class="hero-stat__val">0 anuncios</span>
+                <span class="hero-stat__label">100% local y gratis</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Escenario interactivo del Smartphone Flagship -->
+          <div class="device-stage reveal" id="heroDeviceStage">
+            <div class="device-stage__glow" aria-hidden="true"></div>
+
+            <!-- Insignia flotante izquierda (solo pantallas anchas) -->
+            <div class="hero-floating-badge hero-floating-badge--left" aria-hidden="true">
+              <img src="./assets/branding/arixu-mascot-cutout.png" alt="" />
+              <div>
+                <strong>Sello Favorito Arixu</strong>
+                <span>Guarda temazos en local</span>
+              </div>
+            </div>
+
+            <!-- Insignia flotante derecha (solo pantallas anchas) -->
+            <div class="hero-floating-badge hero-floating-badge--right" aria-hidden="true">
+              <div
+                style="width:32px;height:32px;border-radius:10px;background:rgba(192,132,252,0.18);border:1px solid rgba(192,132,252,0.45);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.65rem;color:#c084fc;flex-shrink:0;"
+              >
+                LYR
+              </div>
+              <div>
+                <strong>Letras + Lore real</strong>
+                <span>Créditos de cada autor</span>
+              </div>
+            </div>
+
+            <!-- Marco realista de smartphone -->
+            <div class="phone-chassis" aria-label="Vista previa interactiva de ArixuMusic en móvil">
+              <div class="phone-screen">
+                <div class="phone-statusbar">
+                  <span>19:42</span>
+                  <div class="phone-island" aria-hidden="true">
+                    <span class="phone-island__lens"></span>
+                  </div>
+                  <span class="phone-status-icons" aria-hidden="true">5G · 98%</span>
+                </div>
+
+                <div class="app-viewport">
+                  <!-- PANTALLA 1: Reproductor panorámico (NowPlayingScreen.kt) -->
+                  <div class="app-view app-player is-active" data-phone-view="player">
+                    <div class="app-player__backdrop">
+                      <img id="mockPlayerBackdrop" src="./assets/covers/tracks/ot-arixu-en-la-casa.webp" alt="" />
+                    </div>
+
+                    <div>
+                      <div class="app-drag-handle" aria-hidden="true"></div>
+                      <div class="app-player__topbar">
+                        <button
+                          type="button"
+                          class="app-circle-btn"
+                          data-switch-view="home"
+                          aria-label="Minimizar al Inicio"
+                          title="Volver a Inicio"
+                        >
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                            <path d="m6 9 6 6 6-6" />
+                          </svg>
+                        </button>
+
+                        <span class="app-era-pill">
+                          <span class="app-era-pill__dot" aria-hidden="true"></span>
+                          <span id="mockPlayerEra">Operación Temazo</span>
+                        </span>
+
+                        <button
+                          type="button"
+                          class="app-circle-btn"
+                          data-switch-view="about"
+                          aria-label="Acerca de ImArixu"
+                          title="Comunidad ImArixu"
+                        >
+                          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                            <circle cx="12" cy="12" r="9" />
+                            <path d="M12 16v-4" />
+                            <path d="M12 8h.01" />
+                          </svg>
+                        </button>
+                      </div>
+                    </div>
+
+                    <div>
+                      <div class="app-player__cover-wrap">
+                        <img
+                          id="mockPlayerCover"
+                          src="./assets/covers/tracks/ot-arixu-en-la-casa.webp"
+                          alt="Portada de Arixu en la casa"
+                        />
+                      </div>
+
+                      <div class="app-player__meta">
+                        <h2 class="app-player__title" id="mockPlayerTitle">Arixu en la casa</h2>
+                        <span class="app-player__author" id="mockPlayerAuthor">Neeusgoomiiis</span>
+                        <span class="app-player__lore" id="mockPlayerLore">
+                          Temazo de la comunidad de ImArixu (Operación Temazo).
+                        </span>
+                      </div>
+
+                      <div class="app-progress">
+                        <div class="app-progress__bar">
+                          <div class="app-progress__fill" id="mockProgressFill" style="width: 45%"></div>
+                        </div>
+                        <div class="app-progress__times">
+                          <span id="mockCurrentTime">0:54</span>
+                          <span id="mockTotalTime">2:01</span>
+                        </div>
+                      </div>
+
+                      <div class="app-controls">
+                        <button
+                          type="button"
+                          class="app-fav-btn is-fav"
+                          id="mockFavBtn"
+                          aria-label="Marcar como favorito de Arixu"
+                          title="Favorito de Arixu"
+                        >
+                          <img src="./assets/branding/arixu-mascot-cutout.png" alt="Icono favorito Arixu" />
+                        </button>
+
+                        <button type="button" class="app-ctrl-icon" id="mockPrevBtn" aria-label="Canción anterior">
+                          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M6 6h2v12H6zm3.5 6 8.5 6V6z" />
+                          </svg>
+                        </button>
+
+                        <button type="button" class="app-play-btn" id="mockPlayBtn" aria-label="Pausar o reproducir vista previa">
+                          <svg id="mockPlayIcon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
+                          </svg>
+                        </button>
+
+                        <button type="button" class="app-ctrl-icon" id="mockNextBtn" aria-label="Siguiente canción">
+                          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z" />
+                          </svg>
+                        </button>
+
+                        <button
+                          type="button"
+                          class="app-lyrics-pill"
+                          data-switch-view="lyrics"
+                          aria-label="Ver letra y lore"
+                        >
+                          LYRICS
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- PANTALLA 2: Inicio (HomeScreen.kt + HomeQuickAccessGrid.kt) -->
+                  <div class="app-view app-home" data-phone-view="home">
+                    <div class="app-home__scroll">
+                      <div class="app-home__header">
+                        <div class="app-home__brand">
+                          <img
+                            src="./assets/branding/arixumusic-logo-oscuro.webp"
+                            alt="Logo ArixuMusic"
+                            class="app-home__logo"
+                          />
+                          <div>
+                            <div class="app-home__greeting" id="mockGreeting">Buenas tardes</div>
+                            <div class="app-home__sub">ArixuMusic · 30 temazos</div>
+                          </div>
+                        </div>
+                        <div class="app-home__actions">
+                          <button type="button" class="app-mini-icon" data-switch-view="about" title="ImArixu" aria-label="Ver ImArixu">
+                            ✦
+                          </button>
+                        </div>
+                      </div>
+
+                      <div class="app-quick-grid">
+                        <button type="button" class="app-quick-tile" data-switch-view="player">
+                          <div class="app-quick-tile__fav">
+                            <img src="./assets/branding/arixu-mascot-cutout.png" alt="Favoritos" />
+                          </div>
+                          <div class="app-quick-tile__text">
+                            <div class="app-quick-tile__title">Tus Favoritos</div>
+                            <div class="app-quick-tile__sub">6 temazos</div>
+                          </div>
+                        </button>
+
+                        <button type="button" class="app-quick-tile" data-select-track="0">
+                          <img
+                            src="./assets/covers/playlists/pl-esenciales-imarixu.webp"
+                            alt="Esenciales de ArixuMusic"
+                            class="app-quick-tile__img"
+                          />
+                          <div class="app-quick-tile__text">
+                            <div class="app-quick-tile__title">Esenciales</div>
+                            <div class="app-quick-tile__sub">7 temazos</div>
+                          </div>
+                        </button>
+
+                        <button type="button" class="app-quick-tile" data-select-track="3">
+                          <img
+                            src="./assets/covers/playlists/pl-operacion-temazo.webp"
+                            alt="Operación Temazo"
+                            class="app-quick-tile__img"
+                          />
+                          <div class="app-quick-tile__text">
+                            <div class="app-quick-tile__title">Operación Temazo</div>
+                            <div class="app-quick-tile__sub">14 temazos</div>
+                          </div>
+                        </button>
+
+                        <button type="button" class="app-quick-tile" data-select-track="2">
+                          <img
+                            src="./assets/covers/playlists/pl-batalla-arixulitos.webp"
+                            alt="Batalla de Arixulitos"
+                            class="app-quick-tile__img"
+                          />
+                          <div class="app-quick-tile__text">
+                            <div class="app-quick-tile__title">Batalla Arixulitos</div>
+                            <div class="app-quick-tile__sub">11 temazos</div>
+                          </div>
+                        </button>
+
+                        <button type="button" class="app-quick-tile" data-select-track="1">
+                          <img
+                            src="./assets/covers/playlists/pl-cumpleanos-arixu.webp"
+                            alt="Cumpleaños de Arixu"
+                            class="app-quick-tile__img"
+                          />
+                          <div class="app-quick-tile__text">
+                            <div class="app-quick-tile__title">Cumpleaños Ari</div>
+                            <div class="app-quick-tile__sub">5 temazos</div>
+                          </div>
+                        </button>
+
+                        <button type="button" class="app-quick-tile" data-select-track="4">
+                          <img
+                            src="./assets/covers/tracks/ot-codigo-arixu.webp"
+                            alt="Codigo ARIXU"
+                            class="app-quick-tile__img"
+                          />
+                          <div class="app-quick-tile__text">
+                            <div class="app-quick-tile__title">Codigo ARIXU</div>
+                            <div class="app-quick-tile__sub">ferdinangwsk</div>
+                          </div>
+                        </button>
+                      </div>
+
+                      <h3 class="app-section-label">Mixes de la Comunidad</h3>
+                      <div class="app-mixes-row">
+                        <div class="app-mix-card">
+                          <div class="app-mix-card__cover">
+                            <img src="./assets/covers/playlists/pl-operacion-temazo.webp" alt="Operación Temazo" />
+                            <span class="app-mix-card__bar" style="background:#FF4D8D"></span>
+                          </div>
+                          <div class="app-mix-card__title">Operación Temazo</div>
+                        </div>
+                        <div class="app-mix-card">
+                          <div class="app-mix-card__cover">
+                            <img src="./assets/covers/playlists/pl-batalla-arixulitos.webp" alt="Batalla de Arixulitos" />
+                            <span class="app-mix-card__bar" style="background:#7C4DFF"></span>
+                          </div>
+                          <div class="app-mix-card__title">Batalla de Arixulitos</div>
+                        </div>
+                        <div class="app-mix-card">
+                          <div class="app-mix-card__cover">
+                            <img src="./assets/covers/playlists/pl-cumpleanos-arixu.webp" alt="Cumpleaños de Arixu" />
+                            <span class="app-mix-card__bar" style="background:#00E5FF"></span>
+                          </div>
+                          <div class="app-mix-card__title">Cumpleaños de Arixu</div>
+                        </div>
+                      </div>
+
+                      <h3 class="app-section-label">Destacados del directo</h3>
+                      <div class="app-track-list" id="mockHomeTrackList"></div>
+                    </div>
+
+                    <div class="app-dock-bottom">
+                      <button type="button" class="app-mini-player" data-switch-view="player">
+                        <img id="mockMiniCover" src="./assets/covers/tracks/ot-arixu-en-la-casa.webp" alt="" />
+                        <div class="app-mini-player__text">
+                          <div class="app-mini-player__title" id="mockMiniTitle">Arixu en la casa</div>
+                          <div class="app-mini-player__author" id="mockMiniAuthor">Neeusgoomiiis</div>
+                        </div>
+                        <span style="color:#C084FC;font-size:0.8rem;font-weight:800;">❚❚</span>
+                      </button>
+
+                      <div class="app-bottom-nav" aria-hidden="true">
+                        <div class="app-bottom-nav__item is-active">
+                          <span class="app-bottom-nav__pill">⌂</span>
+                          Inicio
+                        </div>
+                        <div class="app-bottom-nav__item">
+                          <span class="app-bottom-nav__pill">⌕</span>
+                          Explorar
+                        </div>
+                        <div class="app-bottom-nav__item">
+                          <span class="app-bottom-nav__pill">♫</span>
+                          Biblioteca
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- PANTALLA 3: Letras y Lore (LyricsView.kt) -->
+                  <div class="app-view app-lyrics" data-phone-view="lyrics">
+                    <div class="app-player__backdrop">
+                      <img id="mockLyricsBackdrop" src="./assets/covers/tracks/ot-arixu-en-la-casa.webp" alt="" />
+                    </div>
+
+                    <div style="position:relative;z-index:1;">
+                      <div class="app-drag-handle" aria-hidden="true"></div>
+                      <div class="app-lyrics__header">
+                        <img id="mockLyricsCover" src="./assets/covers/tracks/ot-arixu-en-la-casa.webp" alt="" />
+                        <div style="flex:1;min-width:0;">
+                          <div class="app-player__title" style="font-size:0.88rem;" id="mockLyricsTitle">
+                            Arixu en la casa
+                          </div>
+                          <div class="app-player__author" style="font-size:0.68rem;" id="mockLyricsAuthor">
+                            Neeusgoomiiis
+                          </div>
+                        </div>
+                        <button
+                          type="button"
+                          class="app-lyrics-pill is-active"
+                          data-switch-view="player"
+                          aria-label="Volver al reproductor"
+                        >
+                          LYRICS
+                        </button>
+                      </div>
+                    </div>
+
+                    <div class="app-lyrics__body" style="position:relative;z-index:1;" id="mockLyricsBody"></div>
+
+                    <div class="app-progress" style="position:relative;z-index:1;margin-top:4px;">
+                      <div class="app-progress__bar">
+                        <div class="app-progress__fill" id="mockLyricsProgressFill" style="width: 45%"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- PANTALLA 4: Acerca de ImArixu (AboutImArixuScreen.kt) -->
+                  <div class="app-view app-about" data-phone-view="about">
+                    <div class="app-home__header" style="margin-bottom:4px;">
+                      <div>
+                        <div class="app-home__greeting">Acerca de ImArixu</div>
+                        <div class="app-home__sub">Canal oficial · Código ARIXU</div>
+                      </div>
+                      <button type="button" class="app-mini-icon" data-switch-view="player" aria-label="Volver al reproductor">
+                        ✕
+                      </button>
+                    </div>
+
+                    <div class="app-twitch-card">
+                      <div class="app-twitch-card__top">
+                        <img
+                          src="./assets/branding/arixu-mascot-cutout.png"
+                          alt="Mascota Arixu"
+                          class="app-twitch-card__avatar"
+                        />
+                        <div>
+                          <div style="font-family:var(--font-display);font-weight:800;font-size:0.95rem;">
+                            ImArixu · Ariadna («Ari»)
+                          </div>
+                          <div style="font-size:0.67rem;color:#d6c4ff;">
+                            Alicante, España · Comunidad Arixulitos
+                          </div>
+                        </div>
+                      </div>
+                      <p style="margin:0;font-size:0.69rem;line-height:1.42;color:#dfdff0;">
+                        Directos en Twitch, partidas con el chat, Operación Temazo y momentos
+                        inolvidables reunidos en una app hecha por y para la comunidad.
+                      </p>
+                    </div>
+
+                    <div class="app-code-card">
+                      <div>
+                        <div style="font-size:0.62rem;color:#b8b8c9;text-transform:uppercase;letter-spacing:0.06em;">
+                          Código Fortnite / Epic
+                        </div>
+                        <div class="app-code-pill">ARIXU</div>
+                      </div>
+                      <button
+                        type="button"
+                        class="app-lyrics-pill is-active"
+                        data-copy-code
+                        style="padding:7px 11px;font-size:0.68rem;"
+                      >
+                        COPIAR
+                      </button>
+                    </div>
+
+                    <div class="app-social-mini-grid">
+                      <div class="app-social-mini">Twitch<span>/imarixu</span></div>
+                      <div class="app-social-mini">Discord<span>Arixulitos</span></div>
+                      <div class="app-social-mini">YouTube<span>@imarixu</span></div>
+                      <div class="app-social-mini">TikTok<span>@imarixu_</span></div>
+                      <div class="app-social-mini">Instagram<span>@imarixu_</span></div>
+                      <div class="app-social-mini">Solo.to<span>Hub oficial</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Selector de vistas reales de la app -->
+            <div class="screen-switcher" role="tablist" aria-label="Pantallas de ejemplo de ArixuMusic">
+              <button type="button" class="screen-switcher__btn is-active" data-switch-view="player" role="tab" aria-selected="true">
+                Reproductor
+              </button>
+              <button type="button" class="screen-switcher__btn" data-switch-view="home" role="tab" aria-selected="false">
+                Inicio
+              </button>
+              <button type="button" class="screen-switcher__btn" data-switch-view="lyrics" role="tab" aria-selected="false">
+                Letras y Lore
+              </button>
+              <button type="button" class="screen-switcher__btn" data-switch-view="about" role="tab" aria-selected="false">
+                Comunidad
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           EXPERIENCIA Y SHOWCASE MULTI-DISPOSITIVO (MÓVIL + ESCRITORIO)
+           ================================================================== -->
+      <section id="experiencia" class="section">
+        <div class="container">
+          <div class="section-header reveal">
+            <div class="eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              Diseño inspirado en la app real
+            </div>
+            <h2 class="section-title">Cada detalle pensado para disfrutar la música sin ruido.</h2>
+            <p class="section-subtitle">
+              Construida sobre una paleta oscura de alto contraste (<code>#121212</code>) con acento
+              morado luminoso (<code>#C084FC</code>) y ambientación cromática automática según la Era
+              de cada temazo.
+            </p>
+          </div>
+
+          <!-- Bento de funcionalidades reales de ArixuMusic -->
+          <div class="bento-grid">
+            <article class="bento-card bento-card--span-7 reveal">
+              <div>
+                <div class="bento-card__icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="9" />
+                    <polygon points="10 8 16 12 10 16 10 8" fill="currentColor" />
+                  </svg>
+                </div>
+                <h3 style="margin-top:0.9rem;">Reproductor panorámico con ambientación por Era</h3>
+                <p>
+                  Portada envolvente a pantalla completa, gesto de deslizar hacia abajo para
+                  minimizar al mini-reproductor, modo aleatorio, repetición, <em>Autoplay</em> y
+                  controles desde la pantalla de bloqueo.
+                </p>
+              </div>
+              <div class="bento-era-swatches" aria-label="Acentos oficiales de cada Era">
+                <span class="era-chip"><span class="era-chip__dot" style="background:#FF4D8D"></span>Operación Temazo · #FF4D8D</span>
+                <span class="era-chip"><span class="era-chip__dot" style="background:#7C4DFF"></span>Batalla de Arixulitos · #7C4DFF</span>
+                <span class="era-chip"><span class="era-chip__dot" style="background:#00E5FF"></span>Cumpleaños de Arixu · #00E5FF</span>
+              </div>
+            </article>
+
+            <article class="bento-card bento-card--span-5 reveal">
+              <div>
+                <div class="bento-card__icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 6h16" />
+                    <path d="M4 12h12" />
+                    <path d="M4 18h8" />
+                  </svg>
+                </div>
+                <h3 style="margin-top:0.9rem;">Botón LYRICS y Lore del chat</h3>
+                <p>
+                  Abre la letra completa con etiquetas de sección, créditos de cada letrista y notas
+                  de contexto del directo sin detener la reproducción ni perder tu punto en la pista.
+                </p>
+              </div>
+            </article>
+
+            <article class="bento-card bento-card--span-4 reveal">
+              <div>
+                <div class="bento-card__icon">
+                  <img src="./assets/branding/arixu-mascot-cutout.png" alt="Sello favorito de Arixu" />
+                </div>
+                <h3 style="margin-top:0.9rem;">Favoritos y Recientes</h3>
+                <p>
+                  Marca tus canciones favoritas con el sello visual de Arixu, guarda playlists y
+                  retoma tu historial reciente desde la pestaña <strong>Biblioteca</strong>.
+                </p>
+              </div>
+            </article>
+
+            <article class="bento-card bento-card--span-4 reveal">
+              <div>
+                <div class="bento-card__icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="4" />
+                    <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41" />
+                  </svg>
+                </div>
+                <h3 style="margin-top:0.9rem;">Oscuro, Claro o Sistema</h3>
+                <p>
+                  Cambia de tema al instante sin cortar la música y activa el modo ahorro de datos
+                  cuando escuches fuera de casa.
+                </p>
+              </div>
+            </article>
+
+            <article class="bento-card bento-card--span-4 reveal">
+              <div>
+                <div class="bento-card__icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  </svg>
+                </div>
+                <h3 style="margin-top:0.9rem;">Privacidad 100% local</h3>
+                <p>
+                  Sin cuentas, sin inicio de sesión ni rastreo. Tus favoritos, historial y ajustes
+                  se guardan únicamente en tu dispositivo.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <!-- Escenario Multi-dispositivo: Escritorio (Windows/Mac) + Móvil (Android/iOS) -->
+          <div class="multidevice-header reveal">
+            <div>
+              <h3 style="margin:0 0 0.35rem;font-family:var(--font-display);font-size:1.5rem;font-weight:800;letter-spacing:-0.02em;">
+                Fluida en móvil y panorámica en escritorio
+              </h3>
+              <p style="margin:0;color:var(--text-secondary);font-size:0.95rem;">
+                Selecciona un temazo real para ver cómo ArixuMusic adapta su color y diseño en
+                Windows, Mac, Android e iOS.
+              </p>
+            </div>
+            <div class="track-pills" id="multiTrackPills" aria-label="Seleccionar temazo de muestra"></div>
+          </div>
+
+          <div class="multidevice-stage reveal">
+            <!-- Mockup de Escritorio (Windows / macOS Web App) -->
+            <div class="desktop-mockup" aria-label="Vista previa de ArixuMusic en escritorio Windows y Mac">
+              <div class="desktop-mockup__chrome">
+                <div class="desktop-dots" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+                <div class="desktop-urlbar">ArixuMusic · Web App (Windows &amp; macOS)</div>
+                <span class="desktop-pwa-tag">PWA · Responsive</span>
+              </div>
+
+              <div class="desktop-mockup__body">
+                <aside class="desktop-sidebar" aria-hidden="true">
+                  <div class="desktop-sidebar__brand">
+                    <img src="./assets/branding/arixumusic-logo-oscuro.webp" alt="" />
+                    ArixuMusic
+                  </div>
+                  <div class="desktop-nav">
+                    <div class="desktop-nav__item is-active">Inicio</div>
+                    <div class="desktop-nav__item">Explorar</div>
+                    <div class="desktop-nav__item">Biblioteca</div>
+                    <div class="desktop-nav__item">Acerca de ImArixu</div>
+                  </div>
+                  <div class="desktop-playlists">
+                    <span class="desktop-playlists__label">Playlists oficiales</span>
+                    <div class="desktop-playlists__item">
+                      <img src="./assets/covers/playlists/pl-esenciales-imarixu.webp" alt="" />
+                      Esenciales
+                    </div>
+                    <div class="desktop-playlists__item">
+                      <img src="./assets/covers/playlists/pl-operacion-temazo.webp" alt="" />
+                      Operación Temazo
+                    </div>
+                    <div class="desktop-playlists__item">
+                      <img src="./assets/covers/playlists/pl-batalla-arixulitos.webp" alt="" />
+                      Batalla Arixulitos
+                    </div>
+                    <div class="desktop-playlists__item">
+                      <img src="./assets/covers/playlists/pl-cumpleanos-arixu.webp" alt="" />
+                      Cumpleaños Ari
+                    </div>
+                  </div>
+                </aside>
+
+                <div class="desktop-main">
+                  <div class="desktop-nowplaying">
+                    <img
+                      id="desktopCover"
+                      class="desktop-nowplaying__cover"
+                      src="./assets/covers/tracks/ot-arixu-en-la-casa.webp"
+                      alt="Portada activa en escritorio"
+                    />
+                    <div>
+                      <span class="app-era-pill">
+                        <span class="app-era-pill__dot" aria-hidden="true"></span>
+                        <span id="desktopEra">Operación Temazo</span>
+                      </span>
+                      <h4 class="desktop-nowplaying__title" id="desktopTitle">Arixu en la casa</h4>
+                      <p class="desktop-nowplaying__sub" id="desktopAuthor">
+                        Neeusgoomiiis · Temazo de la comunidad de ImArixu
+                      </p>
+                      <div class="app-progress" style="max-width:340px;">
+                        <div class="app-progress__bar">
+                          <div class="app-progress__fill" id="desktopProgressFill" style="width:45%"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="desktop-queue" id="desktopQueue"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Teléfono sincronizado (Android / iOS) -->
+            <div class="compact-phone" aria-label="Vista previa sincronizada en móvil">
+              <div class="compact-phone__screen">
+                <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.68rem;color:var(--text-secondary);">
+                  <span>Android · iOS</span>
+                  <span style="color:var(--accent-brand);font-weight:700;">Sincronizado</span>
+                </div>
+                <img
+                  id="compactCover"
+                  class="compact-phone__cover"
+                  src="./assets/covers/tracks/ot-arixu-en-la-casa.webp"
+                  alt="Portada en móvil"
+                />
+                <div>
+                  <div style="font-family:var(--font-display);font-weight:800;font-size:0.95rem;" id="compactTitle">
+                    Arixu en la casa
+                  </div>
+                  <div style="font-size:0.74rem;color:var(--text-secondary);" id="compactAuthor">
+                    Neeusgoomiiis
+                  </div>
+                </div>
+                <div class="app-progress" style="margin-top:0;">
+                  <div class="app-progress__bar">
+                    <div class="app-progress__fill" id="compactProgressFill" style="width:45%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           CATÁLOGO MUSICAL: LAS 3 ERAS Y 4 PLAYLISTS REALES
+           ================================================================== -->
+      <section id="catalogo" class="section">
+        <div class="container">
+          <div class="section-header section-header--center reveal">
+            <div class="eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              Catálogo oficial de la comunidad
+            </div>
+            <h2 class="section-title">30 canciones organizadas en 3 Eras icónicas.</h2>
+            <p class="section-subtitle">
+              Cada pista incluye portada dedicada, letra completa y créditos a los miembros del chat
+              que la hicieron posible.
+            </p>
+          </div>
+
+          <div class="eras-grid" id="erasGrid"></div>
+
+          <div class="playlists-strip reveal">
+            <div class="playlists-strip__head">
+              <h3>4 playlists listas para darle al play</h3>
+              <span>Incluidas desde el primer segundo al abrir ArixuMusic</span>
+            </div>
+            <div class="playlists-row" id="playlistsRow"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           CENTRO DE DESCARGAS Y ACCESO (CENTRALIZADO EN site-config.js)
+           ================================================================== -->
+      <section id="descargas" class="section downloads-section">
+        <div class="container">
+          <div class="section-header section-header--center reveal">
+            <div class="eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              Acceso multiplataforma
+            </div>
+            <h2 class="section-title">Elige tu plataforma. Llévate ArixuMusic contigo.</h2>
+            <p class="section-subtitle">
+              Preparamos dos vías oficiales y gratuitas para que puedas escuchar todos los temazos
+              tanto en <strong>Android</strong> como en <strong>iPhone, iPad, Windows y Mac</strong>.
+            </p>
+          </div>
+
+          <div class="downloads-grid">
+            <!-- Tarjeta Android APK -->
+            <article class="download-card download-card--android reveal" data-download-card="androidApk">
+              <div class="download-card__top">
+                <div class="platform-icon-box" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c084fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 16V9a7 7 0 0 1 14 0v7" />
+                    <path d="M3 16h18" />
+                    <path d="m8 5-1.5-2" />
+                    <path d="m16 5 1.5-2" />
+                    <circle cx="9.5" cy="11.5" r="0.8" fill="#c084fc" />
+                    <circle cx="14.5" cy="11.5" r="0.8" fill="#c084fc" />
+                  </svg>
+                </div>
+                <span class="status-badge status-badge--pending" data-card-badge>
+                  <span class="status-badge__dot" aria-hidden="true"></span>
+                  <span data-badge-text>Próximamente</span>
+                </span>
+              </div>
+
+              <div>
+                <h3>Android (APK oficial)</h3>
+                <p class="download-card__desc" data-card-subtitle>
+                  App nativa para Android 8.0+ con reproducción en segundo plano y controles en
+                  pantalla de bloqueo.
+                </p>
+              </div>
+
+              <ul class="download-card__perks">
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5" /></svg>
+                  Reproducción continua en segundo plano y notificaciones multimedia
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5" /></svg>
+                  Gestos nativos, tema oscuro/claro y caché local ultrarrápida
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5" /></svg>
+                  Instalación directa por archivo <code>.apk</code> sin registro ni anuncios
+                </li>
+              </ul>
+
+              <div class="download-card__actions">
+                <a
+                  href="#instalacion"
+                  class="btn btn--primary"
+                  data-download-slot="androidApk"
+                  data-download-variant="card"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3v12" />
+                    <path d="m7 10 5 5 5-5" />
+                    <path d="M5 21h14" />
+                  </svg>
+                  <span data-slot-label>APK Android · Próximamente</span>
+                </a>
+                <span class="download-card__meta" data-card-meta>
+                  Archivo .apk oficial · Sin registro · Sin anuncios
+                </span>
+              </div>
+            </article>
+
+            <!-- Tarjeta iOS & Escritorio PWA -->
+            <article class="download-card download-card--ios reveal" data-download-card="iosPwa">
+              <div class="download-card__top">
+                <div class="platform-icon-box" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="12" rx="2" />
+                    <path d="M2 20h20" />
+                  </svg>
+                </div>
+                <span class="status-badge status-badge--pending" data-card-badge>
+                  <span class="status-badge__dot" aria-hidden="true"></span>
+                  <span data-badge-text>Próximamente</span>
+                </span>
+              </div>
+
+              <div>
+                <h3>iOS y Escritorio (Web / PWA)</h3>
+                <p class="download-card__desc" data-card-subtitle>
+                  Experiencia Web instalable como app desde Safari en iPhone/iPad o cualquier
+                  navegador en Windows y Mac.
+                </p>
+              </div>
+
+              <ul class="download-card__perks">
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5" /></svg>
+                  Instálala en iPhone/iPad desde Safari («Añadir a pantalla de inicio»)
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5" /></svg>
+                  Compatible con Windows y macOS en pantalla panorámica
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5" /></svg>
+                  Siempre actualizada al instante, sin pasar por tiendas ni cuentas
+                </li>
+              </ul>
+
+              <div class="download-card__actions">
+                <a
+                  href="#instalacion"
+                  class="btn btn--secondary"
+                  data-download-slot="iosPwa"
+                  data-download-variant="card"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                    <polyline points="15 3 21 3 21 9" />
+                    <line x1="10" y1="14" x2="21" y2="3" />
+                  </svg>
+                  <span data-slot-label>iOS / Web App (PWA) · Próximamente</span>
+                </a>
+                <span class="download-card__meta" data-card-meta>
+                  PWA instalable · Sin App Store · Privacidad 100% local
+                </span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           INFORMACIÓN E INSTALACIÓN PASO A PASO
+           ================================================================== -->
+      <section id="instalacion" class="section">
+        <div class="container">
+          <div class="section-header reveal">
+            <div class="eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              Información y guías paso a paso
+            </div>
+            <h2 class="section-title">Qué es ArixuMusic y cómo instalarla en minutos.</h2>
+            <p class="section-subtitle">
+              Todo lo que necesitas saber sobre el proyecto comunitario, el respeto a la autoría y
+              los pasos exactos para disfrutar la app en tu dispositivo.
+            </p>
+          </div>
+
+          <!-- Bloque explicativo: Qué es ArixuMusic -->
+          <div class="about-app-banner reveal">
+            <div>
+              <h3>Hecha por la comunidad, para los Arixulitos</h3>
+              <p>
+                <strong>ArixuMusic</strong> es una aplicación musical comunitaria e independiente
+                creada en torno al canal de Twitch de <strong>ImArixu</strong> (Ariadna «Ari»).
+                Reúne de forma cuidada las canciones de <em>Operación Temazo</em>,
+                <em>Batalla de Arixulitos</em> y el especial de <em>Cumpleaños de Arixu</em>.
+              </p>
+              <p>
+                No tiene <strong>ningún fin comercial</strong> ni publicidad. Su único propósito es
+                preservar y disfrutar los temazos surgidos en directo, acreditando siempre a los
+                letristas y miembros de la comunidad que crearon cada tema.
+              </p>
+            </div>
+
+            <div class="about-principles">
+              <div class="principle-row">
+                <span class="principle-row__dot" style="background:#FF4D8D"></span>
+                <div>
+                  <strong>Sin fines comerciales</strong>
+                  <span>100% gratuita, libre de anuncios, suscripciones o compras internas.</span>
+                </div>
+              </div>
+              <div class="principle-row">
+                <span class="principle-row__dot" style="background:#C084FC"></span>
+                <div>
+                  <strong>Respeto a la autoría y créditos</strong>
+                  <span>Cada canción muestra a su autor, la Era y su contexto del directo.</span>
+                </div>
+              </div>
+              <div class="principle-row">
+                <span class="principle-row__dot" style="background:#00E5FF"></span>
+                <div>
+                  <strong>Privacidad local real</strong>
+                  <span>Sin cuentas ni servidores de rastreo: todo se guarda en tu dispositivo.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Selector de guías paso a paso -->
+          <div class="reveal">
+            <div class="install-tabs" role="tablist" aria-label="Guías de instalación por plataforma">
+              <button
+                type="button"
+                class="install-tab is-active"
+                role="tab"
+                id="tab-android"
+                aria-controls="panel-android"
+                aria-selected="true"
+                data-install-tab="android"
+              >
+                Android (APK)
+              </button>
+              <button
+                type="button"
+                class="install-tab"
+                role="tab"
+                id="tab-ios"
+                aria-controls="panel-ios"
+                aria-selected="false"
+                data-install-tab="ios"
+              >
+                iOS · iPhone / iPad (Safari PWA)
+              </button>
+              <button
+                type="button"
+                class="install-tab"
+                role="tab"
+                id="tab-desktop"
+                aria-controls="panel-desktop"
+                aria-selected="false"
+                data-install-tab="desktop"
+              >
+                Windows y Mac
+              </button>
+            </div>
+
+            <!-- Panel Android -->
+            <div class="install-panel is-active" id="panel-android" role="tabpanel" aria-labelledby="tab-android">
+              <div class="steps-grid">
+                <article class="step-card">
+                  <span class="step-card__num">1</span>
+                  <h4>Descarga el APK oficial</h4>
+                  <p>
+                    Pulsa el botón de <strong>Android (APK)</strong> en la sección de descargas de
+                    esta web cuando esté habilitado y espera a que finalice la descarga del archivo
+                    <code>.apk</code>.
+                  </p>
+                </article>
+                <article class="step-card">
+                  <span class="step-card__num">2</span>
+                  <h4>Permite la instalación si Android lo pide</h4>
+                  <p>
+                    Al abrir el archivo descargado desde tu navegador o app de <em>Archivos</em>,
+                    Android puede pedir permiso por ser una app externa a Google Play. Toca
+                    <strong>Configuración</strong> y activa <strong>«Permitir desde esta fuente»</strong>.
+                  </p>
+                </article>
+                <article class="step-card">
+                  <span class="step-card__num">3</span>
+                  <h4>Instala y abre ArixuMusic</h4>
+                  <p>
+                    Pulsa <strong>Instalar</strong> y después <strong>Abrir</strong>. Ya puedes
+                    escuchar las 30 canciones en segundo plano, leer letras y guardar tus favoritos
+                    con el sello de Arixu.
+                  </p>
+                </article>
+              </div>
+              <div class="install-tip">
+                <strong>Consejo Android:</strong> Solo tendrás que conceder el permiso de
+                instalación desde el navegador la primera vez. ArixuMusic no solicita permisos
+                invasivos ni cuenta de usuario.
+              </div>
+            </div>
+
+            <!-- Panel iOS -->
+            <div class="install-panel" id="panel-ios" role="tabpanel" aria-labelledby="tab-ios">
+              <div class="steps-grid">
+                <article class="step-card">
+                  <span class="step-card__num">1</span>
+                  <h4>Abre el enlace en Safari</h4>
+                  <p>
+                    En tu iPhone o iPad, abre el enlace oficial de <strong>ArixuMusic Web (PWA)</strong>
+                    usando <strong>Safari</strong> (necesario en iOS para instalarla como app en tu
+                    pantalla de inicio).
+                  </p>
+                </article>
+                <article class="step-card">
+                  <span class="step-card__num">2</span>
+                  <h4>Pulsa «Compartir»</h4>
+                  <p>
+                    Toca el icono de <strong>Compartir</strong> en la barra inferior de Safari (el
+                    cuadrado con una flecha apuntando hacia arriba) y desliza hacia abajo en el menú.
+                  </p>
+                </article>
+                <article class="step-card">
+                  <span class="step-card__num">3</span>
+                  <h4>Elige «Añadir a pantalla de inicio»</h4>
+                  <p>
+                    Pulsa <strong>Añadir a pantalla de inicio</strong> y confirma arriba a la
+                    derecha con <strong>Añadir</strong>. ArixuMusic aparecerá con su icono oficial y
+                    se abrirá a pantalla completa como una app nativa.
+                  </p>
+                </article>
+              </div>
+              <div class="install-tip">
+                <strong>Nota para iOS:</strong> Al instalarse como PWA desde Safari, no ocupa
+                apenas espacio, no depende de App Store y recibe cualquier nuevo temazo del catálogo
+                automáticamente.
+              </div>
+            </div>
+
+            <!-- Panel Escritorio Windows y Mac -->
+            <div class="install-panel" id="panel-desktop" role="tabpanel" aria-labelledby="tab-desktop">
+              <div class="steps-grid">
+                <article class="step-card">
+                  <span class="step-card__num">1</span>
+                  <h4>Accede desde tu navegador</h4>
+                  <p>
+                    Abre la URL oficial de la Web App en <strong>Chrome, Edge, Brave o Safari</strong>
+                    tanto en ordenadores con Windows como en Mac.
+                  </p>
+                </article>
+                <article class="step-card">
+                  <span class="step-card__num">2</span>
+                  <h4>Instálala como app de escritorio (opcional)</h4>
+                  <p>
+                    En <strong>Windows (Chrome/Edge)</strong> haz clic en el icono de instalar en la
+                    barra de direcciones. En <strong>Mac (Safari)</strong> pulsa
+                    <em>Archivo &gt; Añadir al Dock</em>.
+                  </p>
+                </article>
+                <article class="step-card">
+                  <span class="step-card__num">3</span>
+                  <h4>Disfruta la vista panorámica</h4>
+                  <p>
+                    La app adapta automáticamente su diseño a pantallas anchas con navegación cómoda,
+                    reproductor panorámico y lectura de letras mientras trabajas o ves el directo.
+                  </p>
+                </article>
+              </div>
+              <div class="install-tip">
+                <strong>Compatibilidad de escritorio:</strong> Funciona de forma fluida en Windows
+                10/11 y macOS modernos, con soporte completo de teclado y cambio instantáneo entre
+                tema oscuro y claro.
+              </div>
+            </div>
+          </div>
+
+          <!-- Matriz rápida de compatibilidad -->
+          <div class="compat-grid reveal" aria-label="Compatibilidad por dispositivo">
+            <div class="compat-card">
+              <div class="compat-card__title">
+                Android
+                <span class="compat-card__badge">APK Nativa</span>
+              </div>
+              <p>Android 8.0+ · Audio en segundo plano, controles en bloqueo y gestos nativos.</p>
+            </div>
+            <div class="compat-card">
+              <div class="compat-card__title">
+                iPhone / iPad
+                <span class="compat-card__badge">Safari PWA</span>
+              </div>
+              <p>iOS / iPadOS · Pantalla completa al añadirla a la pantalla de inicio desde Safari.</p>
+            </div>
+            <div class="compat-card">
+              <div class="compat-card__title">
+                Windows
+                <span class="compat-card__badge">Web / App</span>
+              </div>
+              <p>Windows 10 y 11 · Uso directo o instalable como ventana independiente en Chrome/Edge.</p>
+            </div>
+            <div class="compat-card">
+              <div class="compat-card__title">
+                macOS
+                <span class="compat-card__badge">Web / Dock</span>
+              </div>
+              <p>Mac Intel y Apple Silicon · Añádela al Dock en Safari o instálala desde Chrome.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           COMUNIDAD IMARIXU Y CÓDIGO DE CREADOR ARIXU
+           ================================================================== -->
+      <section id="comunidad" class="section" style="padding-top:1rem;">
+        <div class="container">
+          <div class="community-banner reveal">
+            <div>
+              <div class="eyebrow" style="color:#d6b8ff;border-color:rgba(145,70,255,0.45);background:rgba(145,70,255,0.16);">
+                <span class="eyebrow-dot" style="background:#9146ff;box-shadow:0 0 10px #9146ff;"></span>
+                Comunidad oficial · Arixulitos
+              </div>
+              <h2 class="section-title" style="font-size:clamp(1.7rem,3.3vw,2.45rem);">
+                Conecta con ImArixu y apoya el canal.
+              </h2>
+              <p class="section-subtitle">
+                Sigue los directos de <strong>Ariadna («Ari»)</strong> en Twitch, únete al Discord
+                de los Arixulitos y apoya el canal usando el código de creador en Fortnite y Epic
+                Games Store.
+              </p>
+
+              <div class="social-links-row" id="socialLinksRow"></div>
+            </div>
+
+            <div class="creator-code-box">
+              <span class="creator-code-box__label">Código de creador · Fortnite / Epic Games</span>
+              <div class="creator-code-box__row">
+                <span class="creator-code-box__code" id="creatorCodeDisplay">ARIXU</span>
+                <button type="button" class="btn btn--primary" data-copy-code style="min-height:42px;padding:0.55rem 1.1rem;">
+                  Copiar código
+                </button>
+              </div>
+              <p style="margin:0;font-size:0.84rem;color:var(--text-secondary);">
+                Introdúcelo en la tienda de Fortnite o Epic Games antes de confirmar tus compras
+                para apoyar directamente a ImArixu.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ====================================================================
+         FOOTER Y AVISO LEGAL COMUNITARIO
+         ==================================================================== -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="brand-link">
+            <img
+              src="./assets/branding/arixumusic-logo-oscuro.webp"
+              alt="Logo de ArixuMusic"
+              class="brand-link__logo"
+              width="36"
+              height="36"
+            />
+            <span>
+              ArixuMusic
+              <span class="brand-link__tag">Showcase oficial comunitario</span>
+            </span>
+          </div>
+
+          <div style="font-size:0.86rem;color:var(--text-secondary);">
+            Diseño y desarrollo por
+            <a
+              href="https://github.com/rubenillob-dot"
+              target="_blank"
+              rel="noopener noreferrer"
+              style="color:var(--accent-brand);font-weight:700;"
+            >
+              Rubén (@rubenillob-dot)
+            </a>
+            · Para la comunidad de
+            <a
+              href="https://www.twitch.tv/imarixu"
+              target="_blank"
+              rel="noopener noreferrer"
+              style="color:#ffffff;font-weight:700;"
+            >
+              ImArixu
+            </a>
+          </div>
+        </div>
+
+        <p class="footer-legal">
+          <strong>Aviso legal y respeto a la autoría:</strong> ArixuMusic es una aplicación
+          comunitaria independiente sin fines comerciales, creada únicamente para la escucha
+          recreativa de las piezas musicales surgidas en torno a la comunidad de ImArixu y los
+          Arixulitos. La autoría creativa y las letras de cada canción pertenecen íntegramente a
+          los miembros acreditados en cada pista. Ante cualquier error de atribución o solicitud de
+          retirada, se revisará y atenderá a la mayor brevedad.
+        </p>
+      </div>
+    </footer>
+
+    <!-- Toast de feedback -->
+    <div class="toast" id="siteToast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="./scripts/main.js"></script>
+  </body>
+</html>

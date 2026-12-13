@@ -1,0 +1,62 @@
+/* ==========================================================================
+   Design Tokens — Identidad oficial de ArixuMusic
+   Alineado con DarkArixuPalette de ArixuTheme.kt y los acentos de las 3 Eras
+   ========================================================================== */
+
+:root {
+  /* Superficies oscuras (ArixuMusic Dark Palette) */
+  --bg-obsidian: #09090d;
+  --bg-base: #121212;
+  --bg-surface: #18181c;
+  --bg-elevated: #222228;
+  --bg-highlight: #2a2a33;
+  --bg-glass: rgba(18, 18, 22, 0.72);
+  --bg-glass-strong: rgba(15, 15, 19, 0.88);
+
+  /* Bordes y líneas sutiles */
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-medium: rgba(255, 255, 255, 0.14);
+  --border-strong: rgba(255, 255, 255, 0.22);
+
+  /* Tipografía de alto contraste */
+  --text-primary: #ffffff;
+  --text-secondary: #b6b6c4;
+  --text-muted: #7e7e8f;
+
+  /* Acentos oficiales de marca y Eras */
+  --accent-brand: #c084fc;
+  --on-accent-brand: #160a26;
+  --accent-temazo: #ff4d8d;
+  --accent-batalla: #7c4dff;
+  --accent-cumple: #00e5ff;
+  --accent-twitch: #9146ff;
+
+  /* Acento dinámico activo (actualizado desde JS según canción/era del mockup) */
+  --stage-accent: #ff4d8d;
+
+  /* Tipografía */
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Radios y espaciado */
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --radius-xl: 36px;
+  --radius-pill: 999px;
+
+  /* Contenedor y ritmos */
+  --container-max: 1200px;
+  --section-pad-y: clamp(4.5rem, 8vw, 7.5rem);
+  --header-h: 72px;
+
+  /* Sombras y elevaciones */
+  --shadow-card: 0 20px 50px rgba(0, 0, 0, 0.45);
+  --shadow-device: 0 36px 90px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.12);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: 180ms var(--ease-out-expo);
+  --transition-med: 340ms var(--ease-out-expo);
+  --transition-slow: 600ms var(--ease-out-expo);
+}

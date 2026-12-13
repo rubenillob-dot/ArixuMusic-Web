@@ -21,3 +21,7 @@ pnpm-debug.log*
 .env.*.local
 *.tmp
 *.bak
+
+# Exportaciones multimedia locales (vídeos/Reels no versionados en Git)
+exports/
+

@@ -182,7 +182,6 @@
    VISTA 1: Reproductor panorámico (NowPlayingScreen.kt)
    -------------------------------------------------------------------------- */
 .app-player {
-  position: relative;
   justify-content: space-between;
   padding: 6px 16px 14px;
 }
@@ -760,7 +759,6 @@
    VISTA 3: Letras y Lore (LyricsView.kt)
    -------------------------------------------------------------------------- */
 .app-lyrics {
-  position: relative;
   justify-content: space-between;
   padding: 6px 16px 14px;
 }

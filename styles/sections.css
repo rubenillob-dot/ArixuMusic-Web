@@ -498,6 +498,7 @@
 
 .screens-track {
   display: flex;
+  align-items: center;
   gap: clamp(1.25rem, 2.4vw, 2rem);
   overflow-x: auto;
   overflow-y: visible;
@@ -530,6 +531,10 @@
   flex-direction: column;
   gap: 0.95rem;
   transition: transform 460ms var(--ease-out-expo), opacity 400ms ease;
+}
+
+.gallery-slide--landscape {
+  flex: 0 0 clamp(380px, 38vw, 510px);
 }
 
 /* Ritmo editorial tipo collage: ligera cadencia alterna en escritorio */
@@ -1553,6 +1558,10 @@
 
   .gallery-slide {
     flex: 0 0 70vw;
+  }
+
+  .gallery-slide--landscape {
+    flex: 0 0 88vw;
   }
 
   .screens-rail-wrap::before,

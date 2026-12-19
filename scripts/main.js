@@ -1,5 +1,10 @@
 import { SITE_CONFIG } from '../config/site-config.js';
-import { ERAS_DATA, PLAYLISTS_DATA, SHOWCASE_TRACKS } from '../data/app-showcase-data.js';
+import {
+  APP_SCREENSHOTS,
+  ERAS_DATA,
+  PLAYLISTS_DATA,
+  SHOWCASE_TRACKS,
+} from '../data/app-showcase-data.js';
 
 const state = {
   activeTrackIndex: 0,
@@ -442,7 +447,250 @@ function initUtilities() {
 }
 
 /* ==========================================================================
-   6. Animaciones de aparición suave al hacer scroll
+   6. Parallax ligero para el monumento de marca gigante ("ArixuMusic")
+   ========================================================================== */
+function initBrandParallax() {
+  const section = document.querySelector('[data-brand-parallax]');
+  if (!section) return;
+
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (prefersReduced.matches) return;
+
+  let ticking = false;
+
+  const update = () => {
+    ticking = false;
+    const rect = section.getBoundingClientRect();
+    const vh = window.innerHeight || 900;
+    if (rect.bottom < -120 || rect.top > vh + 120) return;
+
+    const progress = (vh - rect.top) / (vh + rect.height);
+    const clamped = Math.max(0, Math.min(1, progress));
+    const offsetPx = (clamped - 0.5) * 44;
+    section.style.setProperty('--brand-parallax', `${offsetPx.toFixed(1)}px`);
+  };
+
+  const onScroll = () => {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(update);
+    }
+  };
+
+  update();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+}
+
+/* ==========================================================================
+   7. Galería / Collage interactivo deslizable con todas las capturas reales
+   ========================================================================== */
+function initScreensGallery() {
+  const track = document.getElementById('screensTrack');
+  const dotsWrap = document.getElementById('galleryDots');
+  const counterEl = document.getElementById('galleryCounter');
+  const prevBtn = document.getElementById('galleryPrevBtn');
+  const nextBtn = document.getElementById('galleryNextBtn');
+  if (!track || !APP_SCREENSHOTS.length) return;
+
+  // Renderizar las 11 pantallas reales dentro de mockups de móvil
+  track.innerHTML = APP_SCREENSHOTS.map(
+    (shot, idx) => `
+      <article
+        class="gallery-slide${idx === 0 ? ' is-active' : ''}"
+        style="--slide-accent: ${shot.accent}"
+        data-slide-index="${idx}"
+      >
+        <div class="gallery-slide__glow" aria-hidden="true"></div>
+        <div class="gallery-phone">
+          <div class="gallery-phone__bezel">
+            <img
+              src="${shot.image}"
+              alt="Captura real de ArixuMusic: ${shot.title}"
+              width="780"
+              height="1688"
+              loading="${idx < 4 ? 'eager' : 'lazy'}"
+              decoding="async"
+              draggable="false"
+            />
+            <div class="gallery-phone__sheen" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="gallery-slide__meta">
+          <span class="gallery-slide__tag">
+            <span class="gallery-slide__tag-dot" aria-hidden="true"></span>
+            ${shot.tag}
+          </span>
+          <h3 class="gallery-slide__title">${shot.title}</h3>
+          <p class="gallery-slide__caption">${shot.caption}</p>
+        </div>
+      </article>
+    `
+  ).join('');
+
+  if (dotsWrap) {
+    dotsWrap.innerHTML = APP_SCREENSHOTS.map(
+      (shot, idx) => `
+        <button
+          type="button"
+          class="gallery-dot${idx === 0 ? ' is-active' : ''}"
+          data-dot-index="${idx}"
+          role="tab"
+          aria-selected="${idx === 0}"
+          aria-label="Ver pantalla ${idx + 1}: ${shot.title}"
+        ></button>
+      `
+    ).join('');
+  }
+
+  const slides = Array.from(track.querySelectorAll('.gallery-slide'));
+  const dots = dotsWrap ? Array.from(dotsWrap.querySelectorAll('.gallery-dot')) : [];
+  const total = slides.length;
+  let activeIndex = 0;
+
+  const pad2 = (n) => String(n).padStart(2, '0');
+
+  const updateIndicators = (idx) => {
+    activeIndex = Math.max(0, Math.min(total - 1, idx));
+
+    slides.forEach((s, i) => s.classList.toggle('is-active', i === activeIndex));
+    dots.forEach((d, i) => {
+      const isActive = i === activeIndex;
+      d.classList.toggle('is-active', isActive);
+      d.setAttribute('aria-selected', String(isActive));
+    });
+
+    if (counterEl) {
+      counterEl.innerHTML = `<strong>${pad2(activeIndex + 1)}</strong> / ${pad2(total)}`;
+    }
+    if (prevBtn) prevBtn.disabled = activeIndex <= 0;
+    if (nextBtn) nextBtn.disabled = activeIndex >= total - 1;
+  };
+
+  const scrollToSlide = (idx) => {
+    const clamped = Math.max(0, Math.min(total - 1, idx));
+    const target = slides[clamped];
+    if (!target) return;
+
+    const targetCenter = target.offsetLeft + target.offsetWidth / 2;
+    const desiredScrollLeft = targetCenter - track.clientWidth / 2;
+    track.scrollTo({
+      left: Math.max(0, desiredScrollLeft),
+      behavior: 'smooth',
+    });
+    updateIndicators(clamped);
+  };
+
+  // Detectar slide más cercano al centro al hacer scroll/swipe
+  let scrollRaf = false;
+  const syncActiveFromScroll = () => {
+    scrollRaf = false;
+    if (track.scrollLeft <= 12) {
+      updateIndicators(0);
+      return;
+    }
+    if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 12) {
+      updateIndicators(total - 1);
+      return;
+    }
+
+    const viewportCenter = track.scrollLeft + track.clientWidth / 2;
+    let closestIdx = 0;
+    let closestDist = Infinity;
+
+    slides.forEach((slide, i) => {
+      const slideCenter = slide.offsetLeft + slide.offsetWidth / 2;
+      const dist = Math.abs(slideCenter - viewportCenter);
+      if (dist < closestDist) {
+        closestDist = dist;
+        closestIdx = i;
+      }
+    });
+
+    updateIndicators(closestIdx);
+  };
+
+  track.addEventListener(
+    'scroll',
+    () => {
+      if (!scrollRaf) {
+        scrollRaf = true;
+        window.requestAnimationFrame(syncActiveFromScroll);
+      }
+    },
+    { passive: true }
+  );
+
+  // Botones laterales ← / →
+  prevBtn?.addEventListener('click', () => scrollToSlide(activeIndex - 1));
+  nextBtn?.addEventListener('click', () => scrollToSlide(activeIndex + 1));
+
+  // Puntos inferiores
+  dotsWrap?.addEventListener('click', (e) => {
+    const dot = e.target.closest('[data-dot-index]');
+    if (!dot) return;
+    scrollToSlide(Number(dot.dataset.dotIndex));
+  });
+
+  // Navegación con teclado cuando el carrusel tiene foco
+  track.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      scrollToSlide(activeIndex + 1);
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      scrollToSlide(activeIndex - 1);
+    }
+  });
+
+  // Arrastre fluido con ratón (drag-to-scroll) sin interferir con táctil nativo
+  let isPointerDown = false;
+  let hasDragged = false;
+  let startX = 0;
+  let startScrollLeft = 0;
+
+  track.addEventListener('mousedown', (e) => {
+    if (e.button !== 0) return;
+    isPointerDown = true;
+    hasDragged = false;
+    startX = e.pageX;
+    startScrollLeft = track.scrollLeft;
+    track.classList.add('is-dragging');
+  });
+
+  window.addEventListener('mousemove', (e) => {
+    if (!isPointerDown) return;
+    const dx = e.pageX - startX;
+    if (Math.abs(dx) > 5) hasDragged = true;
+    track.scrollLeft = startScrollLeft - dx * 1.15;
+  });
+
+  const endDrag = () => {
+    if (!isPointerDown) return;
+    isPointerDown = false;
+    track.classList.remove('is-dragging');
+    syncActiveFromScroll();
+  };
+
+  window.addEventListener('mouseup', endDrag);
+  track.addEventListener('mouseleave', endDrag);
+
+  // Clic en una pantalla no activa para centrarla suavemente
+  track.addEventListener('click', (e) => {
+    if (hasDragged) return;
+    const slide = e.target.closest('.gallery-slide');
+    if (!slide) return;
+    const idx = Number(slide.dataset.slideIndex);
+    if (idx !== activeIndex) {
+      scrollToSlide(idx);
+    }
+  });
+
+  updateIndicators(0);
+}
+
+/* ==========================================================================
+   8. Animaciones de aparición suave al hacer scroll
    ========================================================================== */
 function initScrollReveal() {
   const elements = Array.from(document.querySelectorAll('.reveal'));
@@ -490,6 +738,8 @@ document.addEventListener('DOMContentLoaded', () => {
   renderCatalogSections();
   initDownloadSlots();
   initInteractiveMockups();
+  initBrandParallax();
+  initScreensGallery();
   initInstallTabs();
   initUtilities();
   initScrollReveal();

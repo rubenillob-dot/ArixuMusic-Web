@@ -1,31 +1,37 @@
 /* ==========================================================================
-   Design Tokens — Identidad oficial de ArixuMusic
-   Alineado con DarkArixuPalette de ArixuTheme.kt y los acentos de las 3 Eras
+   Design Tokens — ArixuMusic Flagship Web Edition
+   Base negro obsidiana/grafito (#09090b) + glassmorphism refinado + paleta oficial
    ========================================================================== */
 
 :root {
-  /* Superficies oscuras (ArixuMusic Dark Palette) */
-  --bg-obsidian: #09090d;
-  --bg-base: #121212;
-  --bg-surface: #18181c;
-  --bg-elevated: #222228;
-  --bg-highlight: #2a2a33;
-  --bg-glass: rgba(18, 18, 22, 0.72);
-  --bg-glass-strong: rgba(15, 15, 19, 0.88);
+  /* Superficies oscuras obsidiana / grafito */
+  --bg-obsidian: #09090b;
+  --bg-graphite: #0d0d11;
+  --bg-base: #111115;
+  --bg-surface: rgba(24, 24, 30, 0.58);
+  --bg-surface-solid: #141419;
+  --bg-elevated: rgba(32, 32, 40, 0.64);
+  --bg-highlight: rgba(255, 255, 255, 0.06);
+  --bg-glass: rgba(9, 9, 11, 0.68);
+  --bg-glass-card: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.014) 100%);
+  --bg-glass-card-hover: linear-gradient(180deg, rgba(255, 255, 255, 0.068) 0%, rgba(255, 255, 255, 0.022) 100%);
+  --bg-glass-strong: rgba(11, 11, 15, 0.88);
 
-  /* Bordes y líneas sutiles */
+  /* Bordes finos translúcidos */
   --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-medium: rgba(255, 255, 255, 0.14);
+  --border-medium: rgba(255, 255, 255, 0.13);
   --border-strong: rgba(255, 255, 255, 0.22);
+  --highlight-top: inset 0 1px 0 rgba(255, 255, 255, 0.075);
 
   /* Tipografía de alto contraste */
-  --text-primary: #ffffff;
-  --text-secondary: #b6b6c4;
-  --text-muted: #7e7e8f;
+  --text-primary: #fafafa;
+  --text-secondary: #a1a1b3;
+  --text-muted: #727285;
 
-  /* Acentos oficiales de marca y Eras */
+  /* Paleta oficial de marca y las 3 Eras (uso refinado) */
   --accent-brand: #c084fc;
-  --on-accent-brand: #160a26;
+  --accent-purple: #a855f7;
+  --on-accent-brand: #130820;
   --accent-temazo: #ff4d8d;
   --accent-batalla: #7c4dff;
   --accent-cumple: #00e5ff;
@@ -39,24 +45,25 @@
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Radios y espaciado */
-  --radius-xs: 8px;
-  --radius-sm: 12px;
-  --radius-md: 18px;
+  /* Radios y espaciado generoso (breathing room) */
+  --radius-xs: 10px;
+  --radius-sm: 14px;
+  --radius-md: 20px;
   --radius-lg: 26px;
-  --radius-xl: 36px;
+  --radius-xl: 34px;
   --radius-pill: 999px;
 
   /* Contenedor y ritmos */
-  --container-max: 1200px;
-  --section-pad-y: clamp(4.5rem, 8vw, 7.5rem);
-  --header-h: 72px;
+  --container-max: 1240px;
+  --section-pad-y: clamp(5.25rem, 9.5vw, 8.75rem);
+  --header-h: 74px;
 
-  /* Sombras y elevaciones */
-  --shadow-card: 0 20px 50px rgba(0, 0, 0, 0.45);
-  --shadow-device: 0 36px 90px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.12);
+  /* Sombras, elevaciones y curvas */
+  --shadow-card: 0 24px 60px rgba(0, 0, 0, 0.48), var(--highlight-top);
+  --shadow-card-hover: 0 30px 72px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --shadow-device: 0 42px 100px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(255, 255, 255, 0.14);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --transition-fast: 180ms var(--ease-out-expo);
-  --transition-med: 340ms var(--ease-out-expo);
-  --transition-slow: 600ms var(--ease-out-expo);
+  --transition-fast: 190ms var(--ease-out-expo);
+  --transition-med: 360ms var(--ease-out-expo);
+  --transition-slow: 640ms var(--ease-out-expo);
 }

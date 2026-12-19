@@ -6,16 +6,16 @@
     <title>ArixuMusic — El reproductor musical comunitario de ImArixu y los Arixulitos</title>
     <meta
       name="description"
-      content="Descubre ArixuMusic: la app comunitaria sin fines comerciales que reúne los 30 temazos, 3 eras, letras completas y lore de ImArixu y los Arixulitos. Disponible para Android (APK) e iOS / escritorio (Web PWA)."
+      content="Descubre ArixuMusic: la app comunitaria sin fines comerciales que reúne los 29 temazos, 3 eras, letras completas y lore de ImArixu y los Arixulitos. Disponible para Android (APK) e iOS / escritorio (Web PWA)."
     />
-    <meta name="theme-color" content="#121212" />
+    <meta name="theme-color" content="#09090b" />
 
     <!-- Open Graph / Compartir -->
     <meta property="og:type" content="website" />
     <meta property="og:title" content="ArixuMusic — Los temazos de ImArixu en un solo lugar" />
     <meta
       property="og:description"
-      content="30 canciones, 3 eras, letras completas y lore comunitario. Sin registro, sin anuncios y con privacidad 100% local."
+      content="29 canciones, 3 eras, letras completas y lore comunitario. Sin registro, sin anuncios y con privacidad 100% local."
     />
     <meta property="og:image" content="./assets/branding/arixumusic-logo-oscuro.webp" />
 
@@ -37,6 +37,14 @@
     <link rel="stylesheet" href="./styles/sections.css" />
   </head>
   <body>
+    <!-- Atmósfera obsidiana + glows ambientales + textura noise muy sutil -->
+    <div class="ambient-backdrop" aria-hidden="true">
+      <div class="ambient-orb ambient-orb--purple"></div>
+      <div class="ambient-orb ambient-orb--magenta"></div>
+      <div class="ambient-orb ambient-orb--cyan"></div>
+    </div>
+    <div class="noise-overlay" aria-hidden="true"></div>
+
     <!-- ====================================================================
          CABECERA FLOTANTE
          ==================================================================== -->
@@ -47,8 +55,8 @@
             src="./assets/branding/arixumusic-logo-oscuro.webp"
             alt="Logo oficial de ArixuMusic"
             class="brand-link__logo"
-            width="36"
-            height="36"
+            width="38"
+            height="38"
           />
           <span>
             ArixuMusic
@@ -57,6 +65,7 @@
         </a>
 
         <nav class="site-nav" aria-label="Navegación principal">
+          <a href="#pantallas">Pantallas</a>
           <a href="#experiencia">Experiencia</a>
           <a href="#catalogo">Catálogo</a>
           <a href="#descargas">Descargas</a>
@@ -94,6 +103,7 @@
     <!-- Menú móvil -->
     <div class="mobile-drawer" id="mobileDrawer" hidden>
       <nav class="mobile-drawer__links" aria-label="Navegación móvil">
+        <a href="#pantallas">Pantallas de la app</a>
         <a href="#experiencia">Experiencia</a>
         <a href="#catalogo">Catálogo y Eras</a>
         <a href="#descargas">Descargas (Android / iOS)</a>
@@ -120,7 +130,7 @@
             </h1>
 
             <p class="hero__lead">
-              <strong>ArixuMusic</strong> reúne las 30 canciones, 3 eras, portadas oficiales, letras
+              <strong>ArixuMusic</strong> reúne las 29 canciones, 3 eras, portadas oficiales, letras
               completas y el lore nacido en el canal de <strong>ImArixu</strong>. Diseñada como un
               reproductor insignia en modo oscuro: rápida, sin anuncios, sin cuentas y con
               privacidad 100% local.
@@ -158,7 +168,7 @@
 
             <div class="hero__stats" aria-label="Resumen del catálogo">
               <div class="hero-stat">
-                <span class="hero-stat__val">30</span>
+                <span class="hero-stat__val">29</span>
                 <span class="hero-stat__label">Temazos con letra</span>
               </div>
               <div class="hero-stat">
@@ -170,33 +180,33 @@
                 <span class="hero-stat__label">100% local y gratis</span>
               </div>
             </div>
+
+            <!-- Tarjetas de detalle integradas limpiamente sin tapar la pantalla del móvil -->
+            <div class="hero__highlights" aria-label="Detalles destacados de ArixuMusic">
+              <div class="hero-highlight-card">
+                <div class="hero-highlight-card__icon" aria-hidden="true">
+                  <img src="./assets/branding/arixu-mascot-cutout.png" alt="" />
+                </div>
+                <div>
+                  <strong>Sello Favorito Arixu</strong>
+                  <span>Guarda temazos en local</span>
+                </div>
+              </div>
+
+              <div class="hero-highlight-card">
+                <div class="hero-highlight-card__icon" aria-hidden="true">LYR</div>
+                <div>
+                  <strong>Letras + Lore real</strong>
+                  <span>Créditos de cada autor</span>
+                </div>
+              </div>
+            </div>
           </div>
 
-          <!-- Escenario interactivo del Smartphone Flagship -->
+          <!-- Escenario protagonista del Smartphone Flagship (100% despejado + spotlight) -->
           <div class="device-stage reveal" id="heroDeviceStage">
+            <div class="device-stage__spotlight" aria-hidden="true"></div>
             <div class="device-stage__glow" aria-hidden="true"></div>
-
-            <!-- Insignia flotante izquierda (solo pantallas anchas) -->
-            <div class="hero-floating-badge hero-floating-badge--left" aria-hidden="true">
-              <img src="./assets/branding/arixu-mascot-cutout.png" alt="" />
-              <div>
-                <strong>Sello Favorito Arixu</strong>
-                <span>Guarda temazos en local</span>
-              </div>
-            </div>
-
-            <!-- Insignia flotante derecha (solo pantallas anchas) -->
-            <div class="hero-floating-badge hero-floating-badge--right" aria-hidden="true">
-              <div
-                style="width:32px;height:32px;border-radius:10px;background:rgba(192,132,252,0.18);border:1px solid rgba(192,132,252,0.45);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.65rem;color:#c084fc;flex-shrink:0;"
-              >
-                LYR
-              </div>
-              <div>
-                <strong>Letras + Lore real</strong>
-                <span>Créditos de cada autor</span>
-              </div>
-            </div>
 
             <!-- Marco realista de smartphone -->
             <div class="phone-chassis" aria-label="Vista previa interactiva de ArixuMusic en móvil">
@@ -332,7 +342,7 @@
                           />
                           <div>
                             <div class="app-home__greeting" id="mockGreeting">Buenas tardes</div>
-                            <div class="app-home__sub">ArixuMusic · 30 temazos</div>
+                            <div class="app-home__sub">ArixuMusic · 29 temazos</div>
                           </div>
                         </div>
                         <div class="app-home__actions">
@@ -373,7 +383,7 @@
                           />
                           <div class="app-quick-tile__text">
                             <div class="app-quick-tile__title">Operación Temazo</div>
-                            <div class="app-quick-tile__sub">14 temazos</div>
+                            <div class="app-quick-tile__sub">13 temazos</div>
                           </div>
                         </button>
 
@@ -587,6 +597,105 @@
                 Comunidad
               </button>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           SECCIÓN MONUMENTO DE MARCA — TIPOGRAFÍA GIGANTE A TODO ANCHO
+           ================================================================== -->
+      <section class="brand-monument" id="marca" aria-label="Identidad ArixuMusic" data-brand-parallax>
+        <div class="brand-monument__glow" aria-hidden="true"></div>
+        <div class="brand-monument__inner">
+          <div class="brand-monument__meta">
+            <span>Comunidad ImArixu</span>
+            <span class="brand-monument__sep" aria-hidden="true"></span>
+            <span>Edición 2026</span>
+            <span class="brand-monument__sep" aria-hidden="true"></span>
+            <span>Android &amp; Web PWA</span>
+          </div>
+
+          <div class="brand-monument__stage">
+            <span class="brand-monument__word brand-monument__word--ghost" aria-hidden="true">ArixuMusic</span>
+            <h2 class="brand-monument__word brand-monument__word--main">ArixuMusic</h2>
+          </div>
+
+          <p class="brand-monument__caption">
+            Toda la historia musical del canal en un reproductor diseñado al milímetro: rápido,
+            inmersivo, sin anuncios y 100% local.
+          </p>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           GALERÍA / COLLAGE INTERACTIVO CON TODAS LAS PANTALLAS REALES
+           ================================================================== -->
+      <section id="pantallas" class="section screens-gallery-section">
+        <div class="container">
+          <div class="gallery-header reveal">
+            <div class="section-header">
+              <div class="eyebrow">
+                <span class="eyebrow-dot" aria-hidden="true"></span>
+                Capturas reales de la app
+              </div>
+              <h2 class="section-title">Todas las pantallas de ArixuMusic, al detalle.</h2>
+              <p class="section-subtitle">
+                Recorre la interfaz real tal y como se ve en tu móvil: reproductor inmersivo,
+                letras sincronizadas, buscador, las 3 Eras, biblioteca local, comunidad y ajustes.
+              </p>
+            </div>
+
+            <div class="gallery-controls" aria-label="Controles de navegación de la galería">
+              <span class="gallery-counter" id="galleryCounter">
+                <strong>01</strong> / 11
+              </span>
+              <div class="gallery-arrows">
+                <button
+                  type="button"
+                  class="gallery-nav-btn"
+                  id="galleryPrevBtn"
+                  aria-label="Pantalla anterior"
+                >
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m15 18-6-6 6-6" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  class="gallery-nav-btn"
+                  id="galleryNextBtn"
+                  aria-label="Pantalla siguiente"
+                >
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m9 18 6-6-6-6" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pista horizontal full-bleed deslizable (ratón, táctil y scroll-snap) -->
+        <div class="screens-rail-wrap reveal">
+          <div
+            class="screens-track"
+            id="screensTrack"
+            tabindex="0"
+            role="region"
+            aria-label="Galería horizontal de capturas reales de ArixuMusic"
+          ></div>
+        </div>
+
+        <div class="container">
+          <div class="gallery-footer reveal">
+            <div class="gallery-dots" id="galleryDots" role="tablist" aria-label="Ir a pantalla"></div>
+            <span class="gallery-hint">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+              Desliza, arrastra o usa las flechas para explorar
+            </span>
           </div>
         </div>
       </section>
@@ -825,7 +934,7 @@
               <span class="eyebrow-dot" aria-hidden="true"></span>
               Catálogo oficial de la comunidad
             </div>
-            <h2 class="section-title">30 canciones organizadas en 3 Eras icónicas.</h2>
+            <h2 class="section-title">29 canciones organizadas en 3 Eras icónicas.</h2>
             <p class="section-subtitle">
               Cada pista incluye portada dedicada, letra completa y créditos a los miembros del chat
               que la hicieron posible.
@@ -1108,7 +1217,7 @@
                   <h4>Instala y abre ArixuMusic</h4>
                   <p>
                     Pulsa <strong>Instalar</strong> y después <strong>Abrir</strong>. Ya puedes
-                    escuchar las 30 canciones en segundo plano, leer letras y guardar tus favoritos
+                    escuchar las 29 canciones en segundo plano, leer letras y guardar tus favoritos
                     con el sello de Arixu.
                   </p>
                 </article>

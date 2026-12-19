@@ -15,7 +15,7 @@ export const SITE_CONFIG = {
   tagline: 'El reproductor musical comunitario de ImArixu y los Arixulitos',
   versionLabel: 'Edición Comunidad · 2026',
   catalogStats: {
-    tracks: 30,
+    tracks: 29,
     eras: 3,
     playlists: 4,
   },

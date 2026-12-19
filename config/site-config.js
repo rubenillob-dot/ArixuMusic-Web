@@ -13,7 +13,7 @@
 export const SITE_CONFIG = {
   appName: 'ArixuMusic',
   tagline: 'El reproductor musical comunitario de ImArixu y los Arixulitos',
-  versionLabel: 'Edición Comunidad · 2026',
+  versionLabel: 'Edición Comunidad · 2027',
   catalogStats: {
     tracks: 29,
     eras: 3,

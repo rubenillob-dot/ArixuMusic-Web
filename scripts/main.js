@@ -493,26 +493,22 @@ function initScreensGallery() {
   const nextBtn = document.getElementById('galleryNextBtn');
   if (!track || !APP_SCREENSHOTS.length) return;
 
-  // Renderizar las pantallas reales dentro de mockups de móvil (vertical y horizontal Sideways)
+  // Renderizar las pantallas reales dentro de mockups de móvil
   track.innerHTML = APP_SCREENSHOTS.map(
-    (shot, idx) => {
-      const isLandscape = shot.orientation === 'landscape';
-      const imgW = isLandscape ? 1688 : 780;
-      const imgH = isLandscape ? 780 : 1688;
-      return `
+    (shot, idx) => `
       <article
-        class="gallery-slide${isLandscape ? ' gallery-slide--landscape' : ''}${idx === 0 ? ' is-active' : ''}"
+        class="gallery-slide${idx === 0 ? ' is-active' : ''}"
         style="--slide-accent: ${shot.accent}"
         data-slide-index="${idx}"
       >
         <div class="gallery-slide__glow" aria-hidden="true"></div>
-        <div class="gallery-phone${isLandscape ? ' gallery-phone--landscape' : ''}">
+        <div class="gallery-phone">
           <div class="gallery-phone__bezel">
             <img
               src="${shot.image}"
               alt="Captura real de ArixuMusic: ${shot.title}"
-              width="${imgW}"
-              height="${imgH}"
+              width="780"
+              height="1688"
               loading="${idx < 4 ? 'eager' : 'lazy'}"
               decoding="async"
               draggable="false"
@@ -529,8 +525,7 @@ function initScreensGallery() {
           <p class="gallery-slide__caption">${shot.caption}</p>
         </div>
       </article>
-    `;
-    }
+    `
   ).join('');
 
   if (dotsWrap) {

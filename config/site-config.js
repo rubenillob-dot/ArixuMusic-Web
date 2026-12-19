@@ -32,9 +32,9 @@ export const SITE_CONFIG = {
       badgeReady: 'Disponible · APK',
       ctaPending: 'APK Android · Próximamente',
       ctaReady: 'Descargar APK para Android',
-      subtitle: 'App nativa para Android 8.0+ con reproducción en segundo plano y controles en pantalla de bloqueo.',
-      meta: 'Archivo .apk oficial · Sin registro · Sin anuncios',
-      noticePending: 'El enlace directo del APK de Android se habilitará aquí muy pronto. Mientras tanto, revisa la guía de instalación paso a paso.',
+      subtitle: 'App nativa para Android 8.0+ con audio en segundo plano.',
+      meta: 'APK oficial · Gratis · Sin anuncios',
+      noticePending: 'El APK estará disponible muy pronto. Consulta la guía de instalación.',
     },
     iosPwa: {
       // Ejemplo futuro: 'https://rubenillob-dot.github.io/ArixuMusic/'
@@ -43,9 +43,9 @@ export const SITE_CONFIG = {
       badgeReady: 'Disponible · Web / PWA',
       ctaPending: 'iOS / Web (PWA) · Próximamente',
       ctaReady: 'Abrir ArixuMusic Web (iOS y PC)',
-      subtitle: 'Experiencia Web instalable como app desde Safari en iPhone/iPad o cualquier navegador en Windows y Mac.',
-      meta: 'PWA instalable · Sin App Store · Privacidad 100% local',
-      noticePending: 'El acceso definitivo de la Web App (PWA) para iOS, Windows y Mac se publicará aquí en breve. Consulta la guía de instalación para añadirla a tu pantalla de inicio.',
+      subtitle: 'Web App instalable en iPhone, iPad, Windows y Mac.',
+      meta: 'Web PWA · Sin cuentas · 100% local',
+      noticePending: 'La Web App (PWA) estará disponible muy pronto. Consulta la guía de instalación.',
     },
   },
 

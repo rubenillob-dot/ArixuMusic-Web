@@ -1341,31 +1341,3 @@
     transparent 52%
   );
 }
-
-/* Variante horizontal (Sideways) para capturas apaisadas reales */
-.gallery-phone--landscape {
-  padding: 9px;
-  border-radius: 36px;
-}
-
-.gallery-phone--landscape::before {
-  left: 96px;
-  top: -2.5px;
-  width: 36px;
-  height: 2.5px;
-  box-shadow: 46px 0 0 #2d2d39;
-}
-
-.gallery-phone--landscape::after {
-  right: auto;
-  left: 120px;
-  top: auto;
-  bottom: -2.5px;
-  width: 52px;
-  height: 2.5px;
-}
-
-.gallery-phone--landscape .gallery-phone__bezel {
-  aspect-ratio: 844 / 390;
-  border-radius: 28px;
-}

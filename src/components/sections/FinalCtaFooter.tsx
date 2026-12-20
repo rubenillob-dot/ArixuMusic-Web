@@ -1,4 +1,5 @@
-import { motion, useReducedMotion } from 'motion/react';
+import { useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   ArrowUpRight,
   Check,
@@ -10,7 +11,8 @@ import {
 import { Badge } from '@/components/ui/Badge';
 import { ButtonLink } from '@/components/ui/Button';
 import { SITE_CONFIG } from '@/config/siteConfig';
-import { isValidUrl, MOTION_EASE } from '@/lib/utils';
+import { INSTALL_GUIDES } from '@/data/catalog';
+import { cn, isValidUrl, MOTION_EASE } from '@/lib/utils';
 
 interface FinalCtaFooterProps {
   onPendingDownload: (platform: 'android' | 'ios', notice: string) => void;
@@ -19,7 +21,7 @@ interface FinalCtaFooterProps {
 
 const ANDROID_PERKS = [
   'Audio en segundo plano y controles en bloqueo',
-  'Temas personalizables y caché local rápida',
+  '5 temas personalizables y caché local rápida',
   'Archivo APK directo, sin registro ni anuncios',
 ];
 
@@ -29,22 +31,27 @@ const IOS_PWA_PERKS = [
   'Actualizaciones automáticas al instante',
 ];
 
-const COMPAT_ITEMS = [
-  { os: 'Android', format: 'APK · 8.0+', note: 'Audio en segundo plano' },
-  { os: 'iPhone / iPad', format: 'Safari PWA', note: 'Pantalla completa desde inicio' },
-  { os: 'Windows', format: 'Web / App', note: 'Ventana independiente' },
-  { os: 'macOS', format: 'Web / Dock', note: 'Añádela al Dock o Chrome' },
-];
-
 export function FinalCtaFooter({
   onPendingDownload,
   onCopyCreatorCode,
 }: FinalCtaFooterProps) {
   const prefersReduced = useReducedMotion();
+  const [installTab, setInstallTab] = useState<'android' | 'ios' | 'desktop'>('android');
+  const [copiedCode, setCopiedCode] = useState(false);
+
   const androidCfg = SITE_CONFIG.downloads.androidApk;
   const iosCfg = SITE_CONFIG.downloads.iosPwa;
   const androidReady = isValidUrl(androidCfg.url);
   const iosReady = isValidUrl(iosCfg.url);
+
+  const activeGuide =
+    INSTALL_GUIDES.find((g) => g.id === installTab) ?? INSTALL_GUIDES[0];
+
+  const handleCopy = () => {
+    onCopyCreatorCode();
+    setCopiedCode(true);
+    window.setTimeout(() => setCopiedCode(false), 2200);
+  };
 
   const revealProps = {
     initial: prefersReduced ? { opacity: 0 } : { opacity: 0, y: 16 },
@@ -56,268 +63,297 @@ export function FinalCtaFooter({
   return (
     <>
       {/* ====================================================================
-          CTA FINAL: CENTRO DE DESCARGAS Y COMPATIBILIDAD
+          DESCARGAS E INSTALACIÓN PASO A PASO
           ==================================================================== */}
-      <section id="descargas" className="border-t border-white/[0.06] py-24 md:py-32">
-        <div className="mx-auto max-w-7xl px-6">
+      <section
+        id="descargas"
+        className="relative overflow-hidden border-t border-white/[0.08] bg-[#040812] py-24 md:py-32"
+      >
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(70% 60% at 50% 0%, rgba(23, 58, 122, 0.36) 0%, rgba(4, 8, 18, 0.85) 55%, #020307 100%)',
+          }}
+          aria-hidden="true"
+        />
+        <div className="film-grain pointer-events-none absolute inset-0 opacity-[0.035] mix-blend-overlay" />
+
+        <div className="relative z-10 mx-auto max-w-7xl px-6">
+          <motion.div {...revealProps} className="max-w-2xl">
+            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#93C5FD]">
+              [ 04 · DESCARGAS Y GUÍA ]
+            </span>
+            <h2 className="mt-4 text-3xl font-bold leading-[1.05] tracking-[-0.035em] text-white sm:text-5xl">
+              Elige tu plataforma.
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-[#94A3B8] sm:text-lg">
+              Gratis, sin cuentas y sin anuncios en{' '}
+              <strong className="font-medium text-white">Android</strong>,{' '}
+              <strong className="font-medium text-white">iPhone, iPad, Windows y Mac</strong>.
+            </p>
+          </motion.div>
+
+          {/* Tarjetas de descarga */}
           <motion.div
             {...revealProps}
-            className="rounded-2xl border border-white/[0.08] bg-[#111115] p-6 sm:p-10 md:p-12"
+            className="mt-12 grid grid-cols-1 gap-5 lg:grid-cols-2"
           >
-            <div className="mx-auto max-w-2xl text-center">
-              <Badge dotColor="#C084FC" tone="accent" className="mb-5">
-                Descargas · Gratis y sin anuncios
-              </Badge>
-              <h2 className="text-3xl font-semibold leading-[1.1] tracking-[-0.03em] text-[#FAFAFA] md:text-5xl">
-                Elige tu plataforma.
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-[#A1A1B3] md:text-lg">
-                Lleva los 29 temazos, letras y lore de{' '}
-                <strong className="font-medium text-[#FAFAFA]">
-                  {SITE_CONFIG.community.streamerHandle}
-                </strong>{' '}
-                en Android, iPhone, iPad, Windows y Mac.
-              </p>
-            </div>
-
-            <div className="mt-10 grid grid-cols-1 gap-4 lg:grid-cols-2">
-              {/* Tarjeta Android APK */}
-              <article className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#0D0D11] p-6 transition-colors hover:border-[#C084FC]/30">
-                <div>
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/[0.08] bg-[#141419] text-[#C084FC]">
-                      <Smartphone className="h-5 w-5" strokeWidth={1.5} />
-                    </div>
-                    <Badge
-                      tone={androidReady ? 'ready' : 'accent'}
-                      dotColor={androidReady ? '#00E5FF' : '#C084FC'}
-                    >
-                      {androidReady ? androidCfg.badgeReady : androidCfg.badgePending}
-                    </Badge>
+            {/* Android APK */}
+            <article className="studio-card flex flex-col justify-between rounded-2xl p-6 sm:p-8">
+              <div>
+                <div className="flex items-center justify-between gap-3">
+                  <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/[0.12] bg-[#0B1834] text-white">
+                    <Smartphone className="h-5 w-5" strokeWidth={1.5} />
                   </div>
-
-                  <h3 className="mt-5 text-xl font-semibold tracking-[-0.02em] text-[#FAFAFA]">
-                    Android (APK)
-                  </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[#A1A1B3]">
-                    {androidCfg.subtitle}
-                  </p>
-
-                  <ul className="mt-5 space-y-2.5 border-t border-white/[0.08] pt-5">
-                    {ANDROID_PERKS.map((perk) => (
-                      <li key={perk} className="flex items-start gap-2.5 text-sm text-[#A1A1B3]">
-                        <Check
-                          className="mt-0.5 h-4 w-4 shrink-0 text-[#C084FC]"
-                          strokeWidth={1.5}
-                        />
-                        <span>{perk}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <Badge tone={androidReady ? 'ready' : 'ice'}>
+                    {androidReady ? androidCfg.badgeReady : androidCfg.badgePending}
+                  </Badge>
                 </div>
 
-                <div className="mt-6 flex flex-col gap-2.5">
-                  <ButtonLink
-                    href={androidReady ? androidCfg.url : '#funciones'}
-                    target={androidReady ? '_blank' : undefined}
-                    rel={androidReady ? 'noopener noreferrer' : undefined}
-                    variant="primary"
-                    size="lg"
-                    className="w-full"
-                    onClick={() => {
-                      if (!androidReady) {
-                        onPendingDownload('android', androidCfg.noticePending);
-                      }
-                    }}
-                  >
-                    <Download className="h-4 w-4" strokeWidth={1.5} />
-                    {androidReady ? androidCfg.ctaReady : androidCfg.ctaPending}
-                  </ButtonLink>
-                  <span className="text-center font-mono text-[11px] text-[#727285]">
-                    {androidCfg.meta}
-                  </span>
-                </div>
-              </article>
+                <h3 className="mt-6 text-2xl font-semibold tracking-[-0.025em] text-white">
+                  Android (APK)
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#94A3B8]">
+                  {androidCfg.subtitle}
+                </p>
 
-              {/* Tarjeta iOS y Escritorio PWA */}
-              <article className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#0D0D11] p-6 transition-colors hover:border-[#00E5FF]/30">
-                <div>
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/[0.08] bg-[#141419] text-[#00E5FF]">
-                      <Monitor className="h-5 w-5" strokeWidth={1.5} />
-                    </div>
-                    <Badge
-                      tone={iosReady ? 'ready' : 'default'}
-                      dotColor={iosReady ? '#00E5FF' : '#A1A1B3'}
-                    >
-                      {iosReady ? iosCfg.badgeReady : iosCfg.badgePending}
-                    </Badge>
-                  </div>
+                <ul className="mt-6 space-y-2.5 border-t border-white/[0.08] pt-5">
+                  {ANDROID_PERKS.map((perk) => (
+                    <li key={perk} className="flex items-start gap-2.5 text-sm text-[#CBD5E1]">
+                      <Check
+                        className="mt-0.5 h-4 w-4 shrink-0 text-[#93C5FD]"
+                        strokeWidth={1.5}
+                      />
+                      <span>{perk}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
 
-                  <h3 className="mt-5 text-xl font-semibold tracking-[-0.02em] text-[#FAFAFA]">
-                    iOS y Escritorio (PWA)
-                  </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[#A1A1B3]">
-                    {iosCfg.subtitle}
-                  </p>
-
-                  <ul className="mt-5 space-y-2.5 border-t border-white/[0.08] pt-5">
-                    {IOS_PWA_PERKS.map((perk) => (
-                      <li key={perk} className="flex items-start gap-2.5 text-sm text-[#A1A1B3]">
-                        <Check
-                          className="mt-0.5 h-4 w-4 shrink-0 text-[#00E5FF]"
-                          strokeWidth={1.5}
-                        />
-                        <span>{perk}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="mt-6 flex flex-col gap-2.5">
-                  <ButtonLink
-                    href={iosReady ? iosCfg.url : '#funciones'}
-                    target={iosReady ? '_blank' : undefined}
-                    rel={iosReady ? 'noopener noreferrer' : undefined}
-                    variant="secondary"
-                    size="lg"
-                    className="w-full"
-                    onClick={() => {
-                      if (!iosReady) {
-                        onPendingDownload('ios', iosCfg.noticePending);
-                      }
-                    }}
-                  >
-                    <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
-                    {iosReady ? iosCfg.ctaReady : iosCfg.ctaPending}
-                  </ButtonLink>
-                  <span className="text-center font-mono text-[11px] text-[#727285]">
-                    {iosCfg.meta}
-                  </span>
-                </div>
-              </article>
-            </div>
-
-            {/* Matriz rápida de compatibilidad */}
-            <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
-              {COMPAT_ITEMS.map((item) => (
-                <div
-                  key={item.os}
-                  className="rounded-xl border border-white/[0.06] bg-[#09090B]/70 px-4 py-3"
+              <div className="mt-8 flex flex-col gap-2.5">
+                <ButtonLink
+                  href={androidReady ? androidCfg.url : '#guia-instalacion'}
+                  target={androidReady ? '_blank' : undefined}
+                  rel={androidReady ? 'noopener noreferrer' : undefined}
+                  variant="primary"
+                  size="lg"
+                  className="w-full"
+                  onClick={() => {
+                    if (!androidReady) {
+                      setInstallTab('android');
+                      onPendingDownload('android', androidCfg.noticePending);
+                    }
+                  }}
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-semibold text-[#FAFAFA]">{item.os}</span>
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-[#C084FC]">
-                      {item.format}
-                    </span>
+                  <Download className="h-4 w-4" strokeWidth={1.5} />
+                  {androidReady ? androidCfg.ctaReady : androidCfg.ctaPending}
+                </ButtonLink>
+                <span className="text-center font-mono text-[11px] text-[#64748B]">
+                  {androidCfg.meta}
+                </span>
+              </div>
+            </article>
+
+            {/* iOS & Escritorio PWA */}
+            <article className="studio-card flex flex-col justify-between rounded-2xl p-6 sm:p-8">
+              <div>
+                <div className="flex items-center justify-between gap-3">
+                  <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/[0.12] bg-[#0B1834] text-[#93C5FD]">
+                    <Monitor className="h-5 w-5" strokeWidth={1.5} />
                   </div>
-                  <p className="mt-1 text-xs text-[#727285]">{item.note}</p>
+                  <Badge tone={iosReady ? 'ready' : 'default'}>
+                    {iosReady ? iosCfg.badgeReady : iosCfg.badgePending}
+                  </Badge>
                 </div>
-              ))}
+
+                <h3 className="mt-6 text-2xl font-semibold tracking-[-0.025em] text-white">
+                  iOS y Escritorio (PWA)
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#94A3B8]">{iosCfg.subtitle}</p>
+
+                <ul className="mt-6 space-y-2.5 border-t border-white/[0.08] pt-5">
+                  {IOS_PWA_PERKS.map((perk) => (
+                    <li key={perk} className="flex items-start gap-2.5 text-sm text-[#CBD5E1]">
+                      <Check
+                        className="mt-0.5 h-4 w-4 shrink-0 text-[#93C5FD]"
+                        strokeWidth={1.5}
+                      />
+                      <span>{perk}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="mt-8 flex flex-col gap-2.5">
+                <ButtonLink
+                  href={iosReady ? iosCfg.url : '#guia-instalacion'}
+                  target={iosReady ? '_blank' : undefined}
+                  rel={iosReady ? 'noopener noreferrer' : undefined}
+                  variant="secondary"
+                  size="lg"
+                  className="w-full"
+                  onClick={() => {
+                    if (!iosReady) {
+                      setInstallTab('ios');
+                      onPendingDownload('ios', iosCfg.noticePending);
+                    }
+                  }}
+                >
+                  <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
+                  {iosReady ? iosCfg.ctaReady : iosCfg.ctaPending}
+                </ButtonLink>
+                <span className="text-center font-mono text-[11px] text-[#64748B]">
+                  {iosCfg.meta}
+                </span>
+              </div>
+            </article>
+          </motion.div>
+
+          {/* Guía de instalación compacta en 3 pasos */}
+          <motion.div
+            id="guia-instalacion"
+            {...revealProps}
+            className="mt-10 rounded-2xl border border-white/[0.08] bg-[#050A16]/80 p-6 sm:p-8"
+          >
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+              <div>
+                <h3 className="text-lg font-semibold tracking-[-0.02em] text-white">
+                  Instalación en un minuto
+                </h3>
+                <p className="mt-1 text-xs text-[#94A3B8]">{activeGuide.summary}</p>
+              </div>
+
+              <div
+                className="inline-flex rounded-full border border-white/[0.10] bg-[#020307] p-1"
+                role="tablist"
+                aria-label="Seleccionar guía de instalación"
+              >
+                {INSTALL_GUIDES.map((guide) => (
+                  <button
+                    key={guide.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={installTab === guide.id}
+                    onClick={() => setInstallTab(guide.id)}
+                    className={cn(
+                      'rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer',
+                      installTab === guide.id
+                        ? 'bg-white text-[#020307]'
+                        : 'text-[#94A3B8] hover:text-white'
+                    )}
+                  >
+                    {guide.label}
+                  </button>
+                ))}
+              </div>
             </div>
+
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeGuide.id}
+                initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 8 }}
+                animate={prefersReduced ? { opacity: 1 } : { opacity: 1, y: 0 }}
+                exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -8 }}
+                transition={{ duration: 0.22, ease: MOTION_EASE }}
+                className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3"
+              >
+                {activeGuide.steps.map((step) => (
+                  <div
+                    key={step.number}
+                    className="rounded-xl border border-white/[0.07] bg-[#071124]/60 p-4"
+                  >
+                    <div className="flex items-center justify-between font-mono text-[11px] text-[#64748B]">
+                      <span className="text-[#93C5FD]">[ {step.number} ]</span>
+                      <span>{activeGuide.badge}</span>
+                    </div>
+                    <h4 className="mt-3 text-sm font-semibold text-white">{step.title}</h4>
+                    <p className="mt-1 text-xs leading-relaxed text-[#94A3B8]">
+                      {step.description}
+                    </p>
+                  </div>
+                ))}
+              </motion.div>
+            </AnimatePresence>
           </motion.div>
         </div>
       </section>
 
       {/* ====================================================================
-          FOOTER MINIMALISTA EN COLUMNAS
+          FOOTER EDITORIAL MINIMALISTA
           ==================================================================== */}
-      <footer className="border-t border-white/[0.08] bg-[#09090B] py-16">
+      <footer className="border-t border-white/[0.08] bg-[#020307] py-16">
         <div className="mx-auto max-w-7xl px-6">
           <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12">
-            {/* Columna 1: Identidad */}
-            <div className="lg:col-span-4">
+            {/* Identidad y código de creador */}
+            <div className="lg:col-span-5">
               <a href="#inicio" className="inline-flex items-center gap-2.5">
                 <img
                   src="./assets/branding/arixumusic-logo-oscuro.webp"
                   alt="Logo de ArixuMusic"
-                  className="h-8 w-8 rounded-full border border-white/[0.10]"
+                  className="h-8 w-8 rounded-full border border-white/[0.15]"
                   width={32}
                   height={32}
                 />
-                <span className="text-sm font-semibold tracking-tight text-[#FAFAFA]">
-                  ArixuMusic
-                </span>
+                <span className="text-sm font-semibold tracking-tight text-white">ArixuMusic</span>
               </a>
-              <p className="mt-3 max-w-xs text-sm leading-relaxed text-[#727285]">
-                {SITE_CONFIG.tagline}. Gratis, sin registro y 100% local en tu dispositivo.
+              <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#64748B]">
+                {SITE_CONFIG.tagline}. Proyecto comunitario sin fines comerciales, 100% local y sin
+                anuncios.
               </p>
 
               <button
                 type="button"
-                onClick={onCopyCreatorCode}
-                className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#111115] px-3 py-1.5 font-mono text-xs text-[#A1A1B3] transition-colors hover:border-[#C084FC]/40 hover:text-[#FAFAFA] cursor-pointer"
+                onClick={handleCopy}
+                className="mt-5 inline-flex items-center gap-2.5 rounded-full border border-white/[0.12] bg-[#071124]/80 px-4 py-2 font-mono text-xs text-[#94A3B8] transition-colors hover:border-[#93C5FD]/45 hover:text-white cursor-pointer"
               >
-                <span>Código Epic:</span>
-                <strong className="text-[#FAFAFA]">{SITE_CONFIG.community.creatorCode}</strong>
-                <Copy className="h-3 w-3 text-[#C084FC]" strokeWidth={1.5} />
+                <span>Código Epic / Fortnite:</span>
+                <strong className="tracking-wider text-white">
+                  {SITE_CONFIG.community.creatorCode}
+                </strong>
+                {copiedCode ? (
+                  <Check className="h-3.5 w-3.5 text-[#93C5FD]" strokeWidth={1.5} />
+                ) : (
+                  <Copy className="h-3.5 w-3.5 text-[#93C5FD]" strokeWidth={1.5} />
+                )}
               </button>
             </div>
 
-            {/* Columna 2: Navegación */}
-            <div className="lg:col-span-2">
-              <h3 className="font-mono text-[11px] font-medium uppercase tracking-wider text-[#FAFAFA]">
-                Producto
+            {/* Navegación */}
+            <div className="lg:col-span-3">
+              <h3 className="font-mono text-[11px] uppercase tracking-[0.16em] text-white">
+                Navegación
               </h3>
-              <ul className="mt-4 space-y-2.5 text-sm text-[#727285]">
+              <ul className="mt-4 space-y-2.5 text-sm text-[#64748B]">
                 <li>
-                  <a href="#inicio" className="transition-colors hover:text-[#FAFAFA]">
+                  <a href="#inicio" className="transition-colors hover:text-white">
                     Inicio
                   </a>
                 </li>
                 <li>
-                  <a href="#funciones" className="transition-colors hover:text-[#FAFAFA]">
-                    Funciones
+                  <a href="#about" className="transition-colors hover:text-white">
+                    Esencia
                   </a>
                 </li>
                 <li>
-                  <a href="#showcase" className="transition-colors hover:text-[#FAFAFA]">
-                    Pantallas reales
+                  <a href="#pantallas" className="transition-colors hover:text-white">
+                    Todas las pantallas
                   </a>
                 </li>
                 <li>
-                  <a href="#descargas" className="transition-colors hover:text-[#FAFAFA]">
-                    Descargas
+                  <a href="#descargas" className="transition-colors hover:text-white">
+                    Descargas e instalación
                   </a>
                 </li>
               </ul>
             </div>
 
-            {/* Columna 3: Catálogo */}
-            <div className="lg:col-span-3">
-              <h3 className="font-mono text-[11px] font-medium uppercase tracking-wider text-[#FAFAFA]">
-                Catálogo
-              </h3>
-              <ul className="mt-4 space-y-2.5 text-sm text-[#727285]">
-                <li>
-                  <a href="#catalogo" className="transition-colors hover:text-[#FAFAFA]">
-                    Operación Temazo · 13 pistas
-                  </a>
-                </li>
-                <li>
-                  <a href="#catalogo" className="transition-colors hover:text-[#FAFAFA]">
-                    Batalla de Arixulitos · 11 pistas
-                  </a>
-                </li>
-                <li>
-                  <a href="#catalogo" className="transition-colors hover:text-[#FAFAFA]">
-                    Cumpleaños de Arixu · 5 pistas
-                  </a>
-                </li>
-                <li>
-                  <a href="#catalogo" className="transition-colors hover:text-[#FAFAFA]">
-                    Esenciales de ArixuMusic
-                  </a>
-                </li>
-              </ul>
-            </div>
-
-            {/* Columna 4: Comunidad ImArixu */}
-            <div className="lg:col-span-3">
-              <h3 className="font-mono text-[11px] font-medium uppercase tracking-wider text-[#FAFAFA]">
+            {/* Comunidad ImArixu */}
+            <div className="lg:col-span-4">
+              <h3 className="font-mono text-[11px] uppercase tracking-[0.16em] text-white">
                 Comunidad ImArixu
               </h3>
-              <ul className="mt-4 grid grid-cols-2 gap-y-2.5 text-sm text-[#727285]">
+              <ul className="mt-4 grid grid-cols-2 gap-y-2.5 text-sm text-[#64748B]">
                 {[
                   { label: 'Twitch', url: SITE_CONFIG.community.links.twitch },
                   { label: 'Discord', url: SITE_CONFIG.community.links.discord },
@@ -332,7 +368,7 @@ export function FinalCtaFooter({
                       href={link.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 transition-colors hover:text-[#FAFAFA]"
+                      className="inline-flex items-center gap-1 transition-colors hover:text-white"
                     >
                       {link.label}
                       <ArrowUpRight className="h-3 w-3 opacity-60" strokeWidth={1.5} />
@@ -343,10 +379,9 @@ export function FinalCtaFooter({
             </div>
           </div>
 
-          {/* Línea legal y créditos */}
-          <div className="mt-12 flex flex-col justify-between gap-4 border-t border-white/[0.06] pt-6 text-xs text-[#727285] md:flex-row md:items-center">
+          <div className="mt-12 flex flex-col justify-between gap-4 border-t border-white/[0.07] pt-6 text-xs text-[#64748B] md:flex-row md:items-center">
             <p className="max-w-2xl leading-relaxed">
-              <strong className="font-medium text-[#A1A1B3]">Aviso legal:</strong> Proyecto
+              <strong className="font-medium text-[#94A3B8]">Aviso legal:</strong> Proyecto
               comunitario sin fines comerciales para la comunidad de ImArixu. La autoría de cada
               canción y letra pertenece a sus creadores acreditados.
             </p>
@@ -356,7 +391,7 @@ export function FinalCtaFooter({
                 href={SITE_CONFIG.community.developerGithubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-medium text-[#C084FC] hover:underline"
+                className="font-medium text-[#93C5FD] hover:underline"
               >
                 {SITE_CONFIG.community.developerName} ({SITE_CONFIG.community.developerHandle})
               </a>{' '}
@@ -365,7 +400,7 @@ export function FinalCtaFooter({
                 href={SITE_CONFIG.community.links.twitch}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-medium text-[#FAFAFA] hover:underline"
+                className="font-medium text-white hover:underline"
               >
                 {SITE_CONFIG.community.streamerHandle}
               </a>

@@ -1,14 +1,14 @@
 import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { Download, Menu, X } from 'lucide-react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { ButtonLink } from '@/components/ui/Button';
 import { MOTION_EASE } from '@/lib/utils';
 
 const NAV_LINKS = [
-  { href: '#funciones', label: 'Funciones' },
-  { href: '#showcase', label: 'Pantallas' },
-  { href: '#catalogo', label: 'Catálogo' },
-  { href: '#descargas', label: 'Instalar' },
+  { href: '#about', label: 'Esencia' },
+  { href: '#marca', label: 'ArixuMusic' },
+  { href: '#pantallas', label: 'Pantallas' },
+  { href: '#descargas', label: 'Descargas' },
 ];
 
 export function Navbar() {
@@ -16,48 +16,43 @@ export function Navbar() {
   const prefersReduced = useReducedMotion();
 
   return (
-    <header className="sticky top-4 z-40 px-4 sm:px-6">
+    <header className="fixed inset-x-0 top-0 z-40 px-4 pt-4 sm:px-6">
       <div className="mx-auto max-w-7xl">
-        <div className="surface-glass flex h-14 items-center justify-between rounded-full px-3 pl-3.5 sm:px-4">
-          {/* Izquierda: Logo */}
+        <div className="flex h-14 items-center justify-between rounded-full border border-white/[0.09] bg-[#020307]/65 px-3 pl-4 backdrop-blur-xl sm:px-4">
+          {/* Izquierda: Identidad */}
           <a
             href="#inicio"
-            className="flex items-center gap-2.5 rounded-full pr-2 text-sm font-semibold tracking-tight text-[#FAFAFA] transition-opacity hover:opacity-90"
+            className="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-white transition-opacity hover:opacity-85"
             aria-label="ArixuMusic Inicio"
           >
             <img
               src="./assets/branding/arixumusic-logo-oscuro.webp"
               alt="Logo oficial de ArixuMusic"
-              className="h-8 w-8 rounded-full border border-white/[0.10] object-cover"
-              width={32}
-              height={32}
+              className="h-7 w-7 rounded-full border border-white/[0.15] object-cover"
+              width={28}
+              height={28}
             />
-            <span className="flex items-center gap-2">
-              <span>ArixuMusic</span>
-              <span className="hidden rounded-full border border-white/[0.08] bg-white/[0.03] px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[#727285] sm:inline-block">
-                ImArixu
-              </span>
-            </span>
+            <span className="tracking-[-0.02em]">ArixuMusic</span>
           </a>
 
-          {/* Centro: 4 enlaces limpios */}
+          {/* Centro: Enlaces editoriales limpios */}
           <nav className="hidden items-center gap-1 md:flex" aria-label="Navegación principal">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="rounded-full px-3.5 py-1.5 text-sm text-[#A1A1B3] transition-colors duration-200 hover:bg-white/[0.05] hover:text-[#FAFAFA]"
+                className="rounded-full px-3.5 py-1.5 text-xs font-medium tracking-wide text-[#94A3B8] transition-colors duration-200 hover:bg-white/[0.06] hover:text-white"
               >
                 {link.label}
               </a>
             ))}
           </nav>
 
-          {/* Derecha: CTA tipo pill + menú móvil */}
+          {/* Derecha: CTA limpio + menú móvil */}
           <div className="flex items-center gap-2">
             <ButtonLink href="#descargas" variant="primary" size="sm" className="hidden sm:inline-flex">
-              <Download className="h-3.5 w-3.5" strokeWidth={1.5} />
               Obtener app
+              <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </ButtonLink>
 
             <button
@@ -65,7 +60,7 @@ export function Navbar() {
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-expanded={mobileOpen}
               aria-label={mobileOpen ? 'Cerrar menú' : 'Abrir menú'}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/[0.08] bg-[#141419] text-[#FAFAFA] transition-colors hover:border-white/[0.16] hover:bg-[#1A1A22] md:hidden"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/[0.12] bg-[#071124]/80 text-white transition-colors hover:border-[#93C5FD]/40 md:hidden cursor-pointer"
             >
               {mobileOpen ? (
                 <X className="h-4 w-4" strokeWidth={1.5} />
@@ -76,28 +71,28 @@ export function Navbar() {
           </div>
         </div>
 
-        {/* Drawer móvil */}
+        {/* Menú móvil */}
         <AnimatePresence>
           {mobileOpen ? (
             <motion.nav
               initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -8 }}
               animate={prefersReduced ? { opacity: 1 } : { opacity: 1, y: 0 }}
               exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -8 }}
-              transition={{ duration: 0.2, ease: MOTION_EASE }}
+              transition={{ duration: 0.22, ease: MOTION_EASE }}
               aria-label="Navegación móvil"
-              className="surface-glass mt-2 flex flex-col gap-1 rounded-2xl p-2 md:hidden"
+              className="mt-2 flex flex-col gap-1 rounded-2xl border border-white/[0.10] bg-[#040916]/95 p-2.5 backdrop-blur-xl md:hidden"
             >
               {NAV_LINKS.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
-                  className="rounded-xl px-3.5 py-2.5 text-sm text-[#A1A1B3] transition-colors hover:bg-white/[0.05] hover:text-[#FAFAFA]"
+                  className="rounded-xl px-3.5 py-2.5 text-sm text-[#94A3B8] transition-colors hover:bg-white/[0.06] hover:text-white"
                 >
                   {link.label}
                 </a>
               ))}
-              <div className="mt-1 border-t border-white/[0.08] pt-2">
+              <div className="mt-1 border-t border-white/[0.08] pt-2.5">
                 <ButtonLink
                   href="#descargas"
                   variant="primary"
@@ -105,8 +100,8 @@ export function Navbar() {
                   className="w-full"
                   onClick={() => setMobileOpen(false)}
                 >
-                  <Download className="h-4 w-4" strokeWidth={1.5} />
                   Obtener app
+                  <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
                 </ButtonLink>
               </div>
             </motion.nav>

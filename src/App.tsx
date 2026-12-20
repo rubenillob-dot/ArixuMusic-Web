@@ -2,8 +2,9 @@ import { useCallback, useRef, useState } from 'react';
 import { MotionConfig } from 'motion/react';
 import { Navbar } from '@/components/sections/Navbar';
 import { HeroSection } from '@/components/sections/HeroSection';
-import { FeaturesBento } from '@/components/sections/FeaturesBento';
-import { InteractiveShowcase } from '@/components/sections/InteractiveShowcase';
+import { AboutScrollSection } from '@/components/sections/AboutScrollSection';
+import { BrandMonumentSection } from '@/components/sections/BrandMonumentSection';
+import { ScreensGallerySection } from '@/components/sections/ScreensGallerySection';
 import { FinalCtaFooter } from '@/components/sections/FinalCtaFooter';
 import { Toast } from '@/components/ui/Toast';
 import { SITE_CONFIG } from '@/config/siteConfig';
@@ -41,12 +42,13 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#09090B] text-[#FAFAFA]">
+      <div className="min-h-screen bg-[#020307] text-white">
         <Navbar />
         <main>
           <HeroSection onPendingDownload={handlePendingDownload} />
-          <FeaturesBento onCopyCreatorCode={handleCopyCreatorCode} />
-          <InteractiveShowcase />
+          <AboutScrollSection />
+          <BrandMonumentSection />
+          <ScreensGallerySection />
         </main>
         <FinalCtaFooter
           onPendingDownload={handlePendingDownload}

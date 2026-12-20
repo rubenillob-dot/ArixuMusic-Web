@@ -13,14 +13,14 @@ El reproductor musical comunitario de [ImArixu](https://www.twitch.tv/imarixu) y
 
 ## Descripción
 
-Landing page oficial de **ArixuMusic**, construida con **Vite, React, TypeScript, Tailwind CSS, Motion y Lucide React**, manteniendo la paleta oficial de ArixuMusic (`#09090B`, `#111115`, `#C084FC`, `#FF4D8D`, `#7C4DFF`, `#00E5FF`) con un diseño minimalista de alto contraste y 100% responsive para móviles (**Android** e **iOS**) y escritorio (**Windows** y **Mac**).
+Landing page oficial de **ArixuMusic**, construida con **Vite, React, TypeScript, Tailwind CSS v4, Motion y Lucide React** con una dirección de arte cinematográfica en **azul oscuro profundo, negro y blanco** inspirada en el minimalismo editorial de `unseen.co` y el revelado progresivo al scroll de `epic.net/en/`.
 
 Incluye:
-- **Hero con escenario interactivo:** reproductor en vivo, Modo Vinilo giratorio, letras sincronizadas con lore y vista de escritorio PWA conectados a pistas reales de las 3 eras.
-- **Bento Grid interactivo:** micro-componentes interactivos para Modo Vinilo, letras sincronizadas, 5 Temas y Vibes, guía multiplataforma, sello Arixu local y código de creador `ARIXU`.
-- **Showcase y catálogo filtrables:** galería de las 9 capturas reales con vista ampliada y explorador de las 29 canciones en 3 Eras y 4 playlists oficiales.
-- **Centro de descargas centralizado** gobernado desde [`config/site-config.js`](config/site-config.js).
-- **Workflow automático para GitHub Pages** en [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml).
+- **Hero atmosférico (azul oscuro, negro y blanco):** iluminación volumétrica, anillos sónicos minimalistas, grano cinematográfico y avance visual con capturas reales de la app.
+- **Sección About progresiva al scroll:** revelado scrubbed ligado al scroll con la tríada esencial de ArixuMusic (*Comunidad. Local. Lore.*), con soporte completo de `prefers-reduced-motion`.
+- **Marca gigante + Collage deslizable de 13 pantallas reales:** tipografía monumental **ArixuMusic** y galería horizontal deslizable (táctil, ratón, teclado, *scroll-snap* y vista ampliada) con las 13 capturas reales optimizadas `.webp` de la app.
+- **Centro de descargas y guía de instalación** gobernados desde [`config/site-config.js`](config/site-config.js).
+- **Despliegue automático en GitHub Pages** mediante [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml).
 
 ---
 
@@ -31,16 +31,19 @@ ArixuMusic-Web/
 ├── .github/workflows/deploy-pages.yml   # Build y despliegue automático en GitHub Pages
 ├── config/
 │   └── site-config.js                   # Configuración centralizada de enlaces (APK / iOS PWA)
-├── public/assets/                       # Branding, portadas reales (.webp) y capturas de la app
+├── public/assets/
+│   ├── branding/                        # Logos, mascota y favicons oficiales
+│   ├── covers/                          # Portadas reales de playlists y pistas (.webp)
+│   └── screenshots/                     # 13 capturas reales optimizadas (.webp, 780×1688)
 ├── src/
 │   ├── components/
-│   │   ├── sections/                    # Navbar, HeroSection, HeroStage, FeaturesBento, InteractiveShowcase, FinalCtaFooter
-│   │   └── ui/                          # Primitivos minimalistas (Button, Badge, Toast)
+│   │   ├── sections/                    # Navbar, HeroSection, AboutScrollSection, BrandMonumentSection, ScreensGallerySection, FinalCtaFooter
+│   │   └── ui/                          # Primitivos UI (Button, Badge, Toast)
 │   ├── config/siteConfig.ts             # Wrapper tipado sobre config/site-config.js
-│   ├── data/catalog.ts                  # Catálogo real (3 eras, 4 playlists, pistas, letras y capturas)
+│   ├── data/catalog.ts                  # Metadatos de las 13 capturas y guías de instalación
 │   ├── lib/utils.ts                     # Utilidades y curvas Motion
 │   ├── App.tsx
-│   ├── index.css                        # Tokens de ArixuMusic y Tailwind CSS v4
+│   ├── index.css                        # Paleta azul oscuro/negro/blanco, grano y Tailwind v4
 │   └── main.tsx
 ├── index.html
 ├── package.json
@@ -66,9 +69,6 @@ downloads: {
 }
 ```
 
-- Cuando `url` está vacío (`""`), la web muestra automáticamente el estado **«Próximamente»**.
-- En cuanto añades una URL válida (`https://...`), todos los botones del Hero y del centro de descargas pasan automáticamente a estado **«Disponible»**.
-
 ---
 
 ## Desarrollo y compilación en local
@@ -78,7 +78,7 @@ npm install
 npm run dev
 ```
 
-Para comprobar tipos y generar el build de producción:
+Para comprobar TypeScript y compilar producción:
 
 ```powershell
 npm run typecheck

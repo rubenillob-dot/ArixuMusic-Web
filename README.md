@@ -16,7 +16,7 @@ El reproductor musical comunitario de [ImArixu](https://www.twitch.tv/imarixu) y
 Landing page oficial de **ArixuMusic**, construida con **Vite, React, TypeScript, Tailwind CSS v4, Motion y Lucide React** con una dirección de arte cinematográfica en **azul oscuro profundo, negro y blanco** inspirada en el minimalismo editorial de `unseen.co` y el revelado progresivo al scroll de `epic.net/en/`.
 
 Incluye:
-- **Hero atmosférico (azul oscuro, negro y blanco):** iluminación volumétrica, anillos sónicos minimalistas, grano cinematográfico y avance visual con capturas reales de la app.
+- **Hero atmosférico WebGL + Vinilo 3D (azul oscuro, negro y blanco):** fragment shader WebGL ligero (`3 KB` gzip, carga diferida, `dpr <= 1.5`, pausa automática al salir de vista y fallback CSS equivalente) + inclinación y reflejo especular 3D controlado en el vinilo.
 - **Sección About progresiva al scroll:** revelado scrubbed ligado al scroll con la tríada esencial de ArixuMusic (*Comunidad. Arixu. Music.*), con soporte completo de `prefers-reduced-motion`.
 - **Marca gigante + Visor apilado de 13 pantallas reales:** tipografía monumental **ArixuMusic** y visor interactivo de pantallas apiladas con profundidad, rotación y arrastre horizontal (táctil, ratón, botones y tabs directos) + vista ampliada.
 - **Script reproducible de capturas reales:** regenera las capturas optimizadas directamente desde la app real con `npm run capture:screens` ([`scripts/capture-app-screenshots.mjs`](scripts/capture-app-screenshots.mjs)).

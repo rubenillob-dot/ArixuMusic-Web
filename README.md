@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/branding/arixumusic-logo-oscuro.webp" alt="Logo de ArixuMusic" width="112" height="112" />
+<img src="public/assets/branding/arixumusic-logo-oscuro.webp" alt="Logo de ArixuMusic" width="112" height="112" />
 
 # ArixuMusic Web
 
@@ -13,13 +13,14 @@ El reproductor musical comunitario de [ImArixu](https://www.twitch.tv/imarixu) y
 
 ## Descripción
 
-Repositorio independiente y estático dedicado exclusivamente a la landing / showcase de **ArixuMusic**, diseñado con estética de lanzamiento de producto tecnológico en modo oscuro, responsive para móviles (**Android** e **iOS**) y escritorio (**Windows** y **Mac**).
+Landing page oficial de **ArixuMusic**, construida con **Vite, React, TypeScript, Tailwind CSS, Motion y Lucide React**, manteniendo la paleta oficial de ArixuMusic (`#09090B`, `#111115`, `#C084FC`, `#FF4D8D`, `#7C4DFF`, `#00E5FF`) con un diseño minimalista de alto contraste y 100% responsive para móviles (**Android** e **iOS**) y escritorio (**Windows** y **Mac**).
 
 Incluye:
-- **Mockups interactivos fieles a la app real** (Reproductor panorámico, Inicio, Letras y Lore, Acerca de ImArixu y vista panorámica de escritorio) usando los logos, mascota, portadas `.webp`, colores oficiales (`#121212`, `#C084FC`, `#FF4D8D`, `#7C4DFF`, `#00E5FF`) y metadatos reales del catálogo de 30 canciones y 3 eras.
-- **Bloque de descargas preparado para el futuro** (APK de Android e iOS/Web PWA) gobernado desde un único archivo de configuración centralizada.
-- **Guía de información e instalación paso a paso** para Android (`.apk`), iOS (Safari *Compartir > Añadir a pantalla de inicio*) y escritorio (Windows y Mac).
-- **Workflow listo para GitHub Pages** sin pasos de compilación complejos.
+- **Hero con escenario interactivo:** reproductor en vivo, Modo Vinilo giratorio, letras sincronizadas con lore y vista de escritorio PWA conectados a pistas reales de las 3 eras.
+- **Bento Grid interactivo:** micro-componentes interactivos para Modo Vinilo, letras sincronizadas, 5 Temas y Vibes, guía multiplataforma, sello Arixu local y código de creador `ARIXU`.
+- **Showcase y catálogo filtrables:** galería de las 9 capturas reales con vista ampliada y explorador de las 29 canciones en 3 Eras y 4 playlists oficiales.
+- **Centro de descargas centralizado** gobernado desde [`config/site-config.js`](config/site-config.js).
+- **Workflow automático para GitHub Pages** en [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml).
 
 ---
 
@@ -27,26 +28,23 @@ Incluye:
 
 ```text
 ArixuMusic-Web/
-├── .github/workflows/deploy-pages.yml   # Despliegue automático en GitHub Pages
-├── .gitignore
-├── index.html                           # Página principal showcase
-├── README.md
+├── .github/workflows/deploy-pages.yml   # Build y despliegue automático en GitHub Pages
 ├── config/
 │   └── site-config.js                   # Configuración centralizada de enlaces (APK / iOS PWA)
-├── data/
-│   └── app-showcase-data.js             # Datos reales del catálogo (3 eras, 4 playlists, pistas y letras)
-├── styles/
-│   ├── tokens.css                       # Paleta oficial de ArixuMusic y variables CSS
-│   ├── base.css                         # Base, botones, badges, toast y animaciones de scroll
-│   ├── mockups.css                      # Marcos de smartphone y escritorio + pantallas fieles de la app
-│   └── sections.css                     # Layout editorial responsive por secciones
-├── scripts/
-│   └── main.js                          # Interactividad de mockups, tabs, descargas y portapapeles
-└── assets/
-    ├── branding/                        # Logos, mascota Arixu y favicons oficiales
-    └── covers/
-        ├── playlists/                   # Portadas reales de las 4 playlists (.webp)
-        └── tracks/                      # Portadas reales de canciones de las 3 eras (.webp)
+├── public/assets/                       # Branding, portadas reales (.webp) y capturas de la app
+├── src/
+│   ├── components/
+│   │   ├── sections/                    # Navbar, HeroSection, HeroStage, FeaturesBento, InteractiveShowcase, FinalCtaFooter
+│   │   └── ui/                          # Primitivos minimalistas (Button, Badge, Toast)
+│   ├── config/siteConfig.ts             # Wrapper tipado sobre config/site-config.js
+│   ├── data/catalog.ts                  # Catálogo real (3 eras, 4 playlists, pistas, letras y capturas)
+│   ├── lib/utils.ts                     # Utilidades y curvas Motion
+│   ├── App.tsx
+│   ├── index.css                        # Tokens de ArixuMusic y Tailwind CSS v4
+│   └── main.tsx
+├── index.html
+├── package.json
+└── vite.config.ts
 ```
 
 ---
@@ -68,39 +66,25 @@ downloads: {
 }
 ```
 
-- Cuando `url` está vacío (`""`), la web muestra automáticamente el estado **«Próximamente»** y dirige a la guía de instalación.
+- Cuando `url` está vacío (`""`), la web muestra automáticamente el estado **«Próximamente»**.
 - En cuanto añades una URL válida (`https://...`), todos los botones del Hero y del centro de descargas pasan automáticamente a estado **«Disponible»**.
 
 ---
 
-## Previsualización en local
-
-Al ser una web con módulos ES (`type="module"`), ábrela con un servidor estático local (desde la carpeta `ArixuMusic-Web`):
+## Desarrollo y compilación en local
 
 ```powershell
-# Opción 1: Python (incluido en el entorno)
-python -m http.server 8080
-
-# Opción 2: Node.js
-npx --yes serve -l 8080 .
+npm install
+npm run dev
 ```
 
-Después abre `http://localhost:8080` en tu navegador.
-
----
-
-## Subir a un repositorio nuevo en GitHub y desplegar en GitHub Pages
-
-1. Crea un repositorio vacío en GitHub (por ejemplo `ArixuMusic-Web`, sin inicializar README ni `.gitignore`).
-2. Conecta el remoto y sube la rama `main`:
+Para comprobar tipos y generar el build de producción:
 
 ```powershell
-cd C:\Users\ruben\Documents\ArixuMusic-Web
-git remote add origin https://github.com/rubenillob-dot/ArixuMusic-Web.git
-git push -u origin main
+npm run typecheck
+npm run build
+npm run preview
 ```
-
-3. En GitHub, entra en **Settings > Pages > Build and deployment**, selecciona **Source: GitHub Actions** (ya existe `.github/workflows/deploy-pages.yml`) y tu web quedará publicada automáticamente en `https://rubenillob-dot.github.io/ArixuMusic-Web/`.
 
 ---
 

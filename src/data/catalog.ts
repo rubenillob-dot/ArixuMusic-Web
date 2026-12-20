@@ -1,15 +1,90 @@
-/**
- * Datos reales y verificados extraídos de `ArixuMusic/catalog-template/catalogo.json`
- * y de las pantallas reales de `composeApp` (`ArixuTheme.kt`, `HomeScreen.kt`,
- * `NowPlayingScreen.kt`, `LyricsView.kt`, `AboutImArixuScreen.kt`).
- *
- * Todas las rutas de portadas apuntan a archivos reales `.webp` copiados en `./assets/`.
- */
+export type EraId =
+  | 'era-operacion-temazo'
+  | 'era-batalla-arixulitos'
+  | 'era-cumpleanos-arixu';
 
-export const ERAS_DATA = [
+export type ScreenshotCategory = 'reproductor' | 'descubrir' | 'personalizacion';
+
+export interface EraItem {
+  id: EraId;
+  name: string;
+  shortName: string;
+  count: number;
+  accent: string;
+  tag: string;
+  description: string;
+  cover: string;
+  featuredTrack: string;
+}
+
+export interface PlaylistItem {
+  id: string;
+  title: string;
+  subtitle: string;
+  trackCount: string;
+  accent: string;
+  cover: string;
+  eraId: EraId | 'all';
+}
+
+export interface LyricSection {
+  tag: string;
+  lines: string[];
+}
+
+export interface TrackItem {
+  id: string;
+  title: string;
+  fullTitle?: string;
+  author: string;
+  eraId: EraId;
+  eraName: string;
+  style: string;
+  accent: string;
+  duration: string;
+  currentTime: string;
+  progressPct: number;
+  cover: string;
+  loreNote: string;
+  credits: string;
+  lyricsSections: LyricSection[];
+}
+
+export interface ScreenshotItem {
+  id: string;
+  tag: string;
+  category: ScreenshotCategory;
+  title: string;
+  caption: string;
+  accent: string;
+  image: string;
+}
+
+export interface AppVibeTheme {
+  id: string;
+  name: string;
+  description: string;
+  accent: string;
+  surfaceTint: string;
+}
+
+export interface InstallPlatformGuide {
+  id: 'android' | 'ios' | 'desktop';
+  label: string;
+  badge: string;
+  summary: string;
+  steps: {
+    number: string;
+    title: string;
+    description: string;
+  }[];
+}
+
+export const ERAS_DATA: EraItem[] = [
   {
     id: 'era-operacion-temazo',
     name: 'Operación Temazo',
+    shortName: 'Operación Temazo',
     count: 13,
     accent: '#FF4D8D',
     tag: '13 canciones · Era insignia',
@@ -20,16 +95,18 @@ export const ERAS_DATA = [
   {
     id: 'era-batalla-arixulitos',
     name: 'Batalla de Arixulitos',
+    shortName: 'Batalla Arixulitos',
     count: 11,
     accent: '#7C4DFF',
     tag: '11 canciones · Duelos del chat',
     description: 'Tiraderas, barras y duelos musicales de la comunidad.',
     cover: './assets/covers/playlists/pl-batalla-arixulitos.webp',
-    featuredTrack: 'RIP LiViNg 💀 · Piyuyin',
+    featuredTrack: 'RIP LiViNg · Piyuyin',
   },
   {
     id: 'era-cumpleanos-arixu',
     name: 'Cumpleaños de Arixu',
+    shortName: 'Cumpleaños Ari',
     count: 5,
     accent: '#00E5FF',
     tag: '5 canciones · Homenaje',
@@ -39,7 +116,7 @@ export const ERAS_DATA = [
   },
 ];
 
-export const PLAYLISTS_DATA = [
+export const PLAYLISTS_DATA: PlaylistItem[] = [
   {
     id: 'pl-esenciales-imarixu',
     title: 'Esenciales de ArixuMusic',
@@ -47,6 +124,7 @@ export const PLAYLISTS_DATA = [
     trackCount: '7 temazos',
     accent: '#C084FC',
     cover: './assets/covers/playlists/pl-esenciales-imarixu.webp',
+    eraId: 'all',
   },
   {
     id: 'pl-operacion-temazo',
@@ -55,6 +133,7 @@ export const PLAYLISTS_DATA = [
     trackCount: '13 temazos',
     accent: '#FF4D8D',
     cover: './assets/covers/playlists/pl-operacion-temazo.webp',
+    eraId: 'era-operacion-temazo',
   },
   {
     id: 'pl-batalla-arixulitos',
@@ -63,6 +142,7 @@ export const PLAYLISTS_DATA = [
     trackCount: '11 temazos',
     accent: '#7C4DFF',
     cover: './assets/covers/playlists/pl-batalla-arixulitos.webp',
+    eraId: 'era-batalla-arixulitos',
   },
   {
     id: 'pl-cumpleanos-arixu',
@@ -71,14 +151,11 @@ export const PLAYLISTS_DATA = [
     trackCount: '5 temazos',
     accent: '#00E5FF',
     cover: './assets/covers/playlists/pl-cumpleanos-arixu.webp',
+    eraId: 'era-cumpleanos-arixu',
   },
 ];
 
-/**
- * Pistas reales seleccionadas para los mockups interactivos (Reproductor, Letras & Lore,
- * Inicio y Vista de Escritorio), representando fielmente las 3 eras del catálogo.
- */
-export const SHOWCASE_TRACKS = [
+export const SHOWCASE_TRACKS: TrackItem[] = [
   {
     id: 'trk-ot-arixu-en-la-casa',
     title: 'Arixu en la casa',
@@ -96,11 +173,7 @@ export const SHOWCASE_TRACKS = [
     lyricsSections: [
       {
         tag: 'INTRO',
-        lines: [
-          'Yeah-yeah…',
-          'Arixu baby…',
-          'La streamer favorita del party…',
-        ],
+        lines: ['Yeah-yeah…', 'Arixu baby…', 'La streamer favorita del party…'],
       },
       {
         tag: 'VERSO 1',
@@ -139,7 +212,7 @@ export const SHOWCASE_TRACKS = [
     credits: 'Letra: Rubenillo · Especial Cumpleaños de ImArixu',
     lyricsSections: [
       {
-        tag: 'INTRO – HABLADO',
+        tag: 'INTRO · HABLADO',
         lines: [
           'Un día encendiste la cámara por primera vez...',
           'y sin saberlo, creaste un hogar para todos nosotros.',
@@ -182,10 +255,7 @@ export const SHOWCASE_TRACKS = [
     lyricsSections: [
       {
         tag: 'INTRO',
-        lines: [
-          'Ey... ¿Querías el uno contra uno?',
-          'Bueno... No hay paredes que te salven.',
-        ],
+        lines: ['Ey... ¿Querías el uno contra uno?', 'Bueno... No hay paredes que te salven.'],
       },
       {
         tag: 'VERSO 1',
@@ -193,7 +263,7 @@ export const SHOWCASE_TRACKS = [
           'Salto del bus directo al tiroteo,',
           'vos hablás de nivel, yo lo demuestro y no titubeo.',
           'Escuchás mis pasos, ya cambia tu expresión,',
-          'because sabés que terminás en eliminación.',
+          'porque sabés que terminás en eliminación.',
         ],
       },
     ],
@@ -249,10 +319,7 @@ export const SHOWCASE_TRACKS = [
     lyricsSections: [
       {
         tag: 'INTRO',
-        lines: [
-          '"Chat… ¿estamos ready o qué?"',
-          '"¡Full doble uve toda la partida!"',
-        ],
+        lines: ['"Chat… ¿estamos ready o qué?"', '"¡Full doble uve toda la partida!"'],
       },
       {
         tag: 'ESTRIBILLO',
@@ -267,7 +334,7 @@ export const SHOWCASE_TRACKS = [
   },
   {
     id: 'trk-ba-piyuyin-rip-living',
-    title: 'RIP LiViNg 💀',
+    title: 'RIP LiViNg',
     author: 'Piyuyin',
     eraId: 'era-batalla-arixulitos',
     eraName: 'Batalla de Arixulitos',
@@ -284,7 +351,7 @@ export const SHOWCASE_TRACKS = [
         tag: 'VERSO 1',
         lines: [
           'Llegó la máquina, la bestia, el animal,',
-          'llegó el in baneable, el que te pone a temblar.',
+          'llegó el inbaneable, el que te pone a temblar.',
           'Piyuyín en la casa, ya me empiezan a nombrar,',
           'si entro en modo salvaje, el chat se va a descontrolar.',
         ],
@@ -293,23 +360,11 @@ export const SHOWCASE_TRACKS = [
   },
 ];
 
-export const COMMUNITY_ARTISTS = [
-  { name: 'Piyuyin', cover: './assets/covers/tracks/ot-arixu-cortar-papas.webp', accent: '#FF4D8D' },
-  { name: 'Neeusgoomiiis', cover: './assets/covers/tracks/ot-arixu-en-la-casa.webp', accent: '#FF4D8D' },
-  { name: 'Noopo_Arxu', cover: './assets/covers/tracks/ot-arixu-especial-2.webp', accent: '#FF4D8D' },
-  { name: 'Rubenillo', cover: './assets/covers/tracks/ca-aqui-seguimos-ari-rubenillo.webp', accent: '#00E5FF' },
-  { name: 'LivingBenidorm', cover: './assets/covers/tracks/ba-livingbenidorm-living-the-king.webp', accent: '#7C4DFF' },
-  { name: 'ferdinangwsk', cover: './assets/covers/tracks/ot-codigo-arixu.webp', accent: '#C084FC' },
-];
-
-/**
- * Capturas reales en alta resolución tomadas directamente de la versión actual de ArixuMusic
- * para la galería interactiva deslizable.
- */
-export const APP_SCREENSHOTS = [
+export const APP_SCREENSHOTS: ScreenshotItem[] = [
   {
     id: 'shot-player',
     tag: 'Reproductor',
+    category: 'reproductor',
     title: 'Vista Portada',
     caption: 'Portada inmersiva, selector rápido, volumen lateral y lore.',
     accent: '#FF4D8D',
@@ -317,7 +372,8 @@ export const APP_SCREENSHOTS = [
   },
   {
     id: 'shot-vinyl',
-    tag: 'Nueva vista',
+    tag: 'Modo Vinilo',
+    category: 'reproductor',
     title: 'Modo Vinilo',
     caption: 'Disco giratorio con arco curvo de progreso y sello Arixu.',
     accent: '#C084FC',
@@ -326,6 +382,7 @@ export const APP_SCREENSHOTS = [
   {
     id: 'shot-lyrics',
     tag: 'Letras',
+    category: 'reproductor',
     title: 'Letras sincronizadas',
     caption: 'Verso activo al ritmo del tema con ajuste fino.',
     accent: '#C084FC',
@@ -334,6 +391,7 @@ export const APP_SCREENSHOTS = [
   {
     id: 'shot-queue',
     tag: 'Cola',
+    category: 'reproductor',
     title: 'Siguiente en sonar',
     caption: 'Cambia de pista sin salir del reproductor.',
     accent: '#FF4D8D',
@@ -342,6 +400,7 @@ export const APP_SCREENSHOTS = [
   {
     id: 'shot-home',
     tag: 'Inicio',
+    category: 'descubrir',
     title: 'Inicio editorial',
     caption: 'Accesos rápidos, Mixes de la comunidad y autores.',
     accent: '#A855F7',
@@ -350,6 +409,7 @@ export const APP_SCREENSHOTS = [
   {
     id: 'shot-explore',
     tag: 'Catálogo',
+    category: 'descubrir',
     title: 'Explorar',
     caption: 'Busca las 29 pistas por título, autor o letra.',
     accent: '#C084FC',
@@ -358,6 +418,7 @@ export const APP_SCREENSHOTS = [
   {
     id: 'shot-library',
     tag: 'Local',
+    category: 'descubrir',
     title: 'Biblioteca',
     caption: 'Favoritos, listas guardadas e historial en tu dispositivo.',
     accent: '#00E5FF',
@@ -366,6 +427,7 @@ export const APP_SCREENSHOTS = [
   {
     id: 'shot-settings',
     tag: 'Apariencia',
+    category: 'personalizacion',
     title: 'Temas y Vibes',
     caption: '5 ambientes visuales y tipografía al instante.',
     accent: '#C084FC',
@@ -374,9 +436,120 @@ export const APP_SCREENSHOTS = [
   {
     id: 'shot-about',
     tag: 'Comunidad',
+    category: 'personalizacion',
     title: 'Acerca de ImArixu',
     caption: 'Twitch, código ARIXU en un toque y redes oficiales.',
     accent: '#9146FF',
     image: './assets/screenshots/screen-about.webp',
+  },
+];
+
+export const APP_VIBE_THEMES: AppVibeTheme[] = [
+  {
+    id: 'vibe-arixu',
+    name: 'Arixu Lila',
+    description: 'Identidad oficial de la app',
+    accent: '#C084FC',
+    surfaceTint: 'rgba(192, 132, 252, 0.08)',
+  },
+  {
+    id: 'vibe-temazo',
+    name: 'Temazo',
+    description: 'Energía de Operación Temazo',
+    accent: '#FF4D8D',
+    surfaceTint: 'rgba(255, 77, 141, 0.08)',
+  },
+  {
+    id: 'vibe-batalla',
+    name: 'Batalla',
+    description: 'Contraste de duelos del chat',
+    accent: '#7C4DFF',
+    surfaceTint: 'rgba(124, 77, 255, 0.08)',
+  },
+  {
+    id: 'vibe-cumple',
+    name: 'Homenaje',
+    description: 'Acento cian de Cumpleaños',
+    accent: '#00E5FF',
+    surfaceTint: 'rgba(0, 229, 255, 0.08)',
+  },
+  {
+    id: 'vibe-twitch',
+    name: 'Directo',
+    description: 'Ambiente de stream nocturno',
+    accent: '#9146FF',
+    surfaceTint: 'rgba(145, 70, 255, 0.08)',
+  },
+];
+
+export const INSTALL_GUIDES: InstallPlatformGuide[] = [
+  {
+    id: 'android',
+    label: 'Android (APK)',
+    badge: 'Android 8.0+',
+    summary: 'App nativa con audio en segundo plano y controles en pantalla de bloqueo.',
+    steps: [
+      {
+        number: '01',
+        title: 'Descarga el APK',
+        description: 'Pulsa el botón Android (APK) desde la sección de descargas.',
+      },
+      {
+        number: '02',
+        title: 'Permite la instalación',
+        description: 'Activa «Permitir desde esta fuente» la primera vez que Android lo solicite.',
+      },
+      {
+        number: '03',
+        title: 'Instala y escucha',
+        description: 'Abre ArixuMusic y reproduce las 29 canciones sin anuncios ni registro.',
+      },
+    ],
+  },
+  {
+    id: 'ios',
+    label: 'iPhone / iPad',
+    badge: 'Safari PWA',
+    summary: 'Se instala directamente desde Safari a pantalla completa, sin pasar por App Store.',
+    steps: [
+      {
+        number: '01',
+        title: 'Abre en Safari',
+        description: 'Accede a ArixuMusic Web (PWA) desde Safari en tu iPhone o iPad.',
+      },
+      {
+        number: '02',
+        title: 'Pulsa Compartir',
+        description: 'Toca el botón de Compartir en la barra inferior del navegador.',
+      },
+      {
+        number: '03',
+        title: 'Añade a inicio',
+        description: 'Selecciona «Añadir a pantalla de inicio» y confirma para abrirla como app.',
+      },
+    ],
+  },
+  {
+    id: 'desktop',
+    label: 'Windows y Mac',
+    badge: 'Web / Ventana',
+    summary: 'Diseño panorámico adaptable a pantalla ancha en Chrome, Edge, Brave o Safari.',
+    steps: [
+      {
+        number: '01',
+        title: 'Abre la Web App',
+        description: 'Entra desde tu navegador habitual en Windows o macOS.',
+      },
+      {
+        number: '02',
+        title: 'Instala en el sistema',
+        description: 'Usa el icono de instalar en Chrome/Edge o Archivo > Añadir al Dock en Safari.',
+      },
+      {
+        number: '03',
+        title: 'Vista panorámica',
+        description: 'Disfruta del catálogo, la cola y las letras sincronizadas en ventana dedicada.',
+      },
+    ],
   },
 ];

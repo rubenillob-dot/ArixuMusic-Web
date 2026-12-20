@@ -18,7 +18,8 @@ Landing page oficial de **ArixuMusic**, construida con **Vite, React, TypeScript
 Incluye:
 - **Hero atmosférico (azul oscuro, negro y blanco):** iluminación volumétrica, anillos sónicos minimalistas, grano cinematográfico y avance visual con capturas reales de la app.
 - **Sección About progresiva al scroll:** revelado scrubbed ligado al scroll con la tríada esencial de ArixuMusic (*Comunidad. Local. Lore.*), con soporte completo de `prefers-reduced-motion`.
-- **Marca gigante + Collage deslizable de 13 pantallas reales:** tipografía monumental **ArixuMusic** y galería horizontal deslizable (táctil, ratón, teclado, *scroll-snap* y vista ampliada) con las 13 capturas reales optimizadas `.webp` de la app.
+- **Marca gigante + Visor apilado de 13 pantallas reales:** tipografía monumental **ArixuMusic** y visor interactivo de pantallas apiladas con profundidad, rotación y arrastre horizontal (táctil, ratón, botones y tabs directos) + vista ampliada.
+- **Script reproducible de capturas reales:** regenera las capturas optimizadas directamente desde la app real con `npm run capture:screens` ([`scripts/capture-app-screenshots.mjs`](scripts/capture-app-screenshots.mjs)).
 - **Centro de descargas y guía de instalación** gobernados desde [`config/site-config.js`](config/site-config.js).
 - **Despliegue automático en GitHub Pages** mediante [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml).
 

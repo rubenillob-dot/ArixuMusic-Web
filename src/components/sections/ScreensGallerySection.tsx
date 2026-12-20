@@ -1,135 +1,182 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import {
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useTransform,
+  type PanInfo,
+} from 'motion/react';
 import { ArrowLeft, ArrowRight, Expand, MoveHorizontal, X } from 'lucide-react';
 import { APP_SCREENSHOTS, type ScreenshotItem } from '@/data/catalog';
 import { cn, MOTION_EASE } from '@/lib/utils';
 
-export function ScreensGallerySection() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const slideRefs = useRef<(HTMLElement | null)[]>([]);
-  const prefersReduced = useReducedMotion();
+function getCircularOffset(index: number, activeIndex: number, total: number): number {
+  let diff = index - activeIndex;
+  const half = Math.floor(total / 2);
+  if (diff > half) diff -= total;
+  if (diff < -half) diff += total;
+  return diff;
+}
 
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [isDragging, setIsDragging] = useState(false);
-  const [lightboxShot, setLightboxShot] = useState<ScreenshotItem | null>(null);
-
-  const dragStateRef = useRef({
-    active: false,
-    hasDragged: false,
-    startX: 0,
-    startScrollLeft: 0,
-  });
-
-  const total = APP_SCREENSHOTS.length;
-
-  const syncActiveFromScroll = useCallback(() => {
-    const track = trackRef.current;
-    if (!track) return;
-
-    if (track.scrollLeft <= 16) {
-      setActiveIndex(0);
-      return;
-    }
-    if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 16) {
-      setActiveIndex(total - 1);
-      return;
-    }
-
-    const viewportCenter = track.scrollLeft + track.clientWidth / 2;
-    let closestIdx = 0;
-    let closestDist = Infinity;
-
-    slideRefs.current.forEach((slide, idx) => {
-      if (!slide) return;
-      const slideCenter = slide.offsetLeft + slide.offsetWidth / 2;
-      const dist = Math.abs(slideCenter - viewportCenter);
-      if (dist < closestDist) {
-        closestDist = dist;
-        closestIdx = idx;
-      }
-    });
-
-    setActiveIndex(closestIdx);
-  }, [total]);
-
-  const scrollToSlide = useCallback(
-    (index: number) => {
-      const clamped = Math.max(0, Math.min(total - 1, index));
-      const track = trackRef.current;
-      const slide = slideRefs.current[clamped];
-      if (!track || !slide) return;
-
-      const targetCenter = slide.offsetLeft + slide.offsetWidth / 2;
-      const desiredLeft = Math.max(0, targetCenter - track.clientWidth / 2);
-
-      track.scrollTo({
-        left: desiredLeft,
-        behavior: prefersReduced ? 'auto' : 'smooth',
-      });
-      setActiveIndex(clamped);
-    },
-    [prefersReduced, total]
+function useDeckMetrics() {
+  const [width, setWidth] = useState<number>(() =>
+    typeof window !== 'undefined' ? window.innerWidth : 1280
   );
 
-  // Sincronización fluida de índice en scroll horizontal
   useEffect(() => {
-    const track = trackRef.current;
-    if (!track) return;
+    const onResize = () => setWidth(window.innerWidth);
+    window.addEventListener('resize', onResize, { passive: true });
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
 
-    let rafId = 0;
-    const onScroll = () => {
-      if (rafId) return;
-      rafId = window.requestAnimationFrame(() => {
-        rafId = 0;
-        syncActiveFromScroll();
-      });
-    };
+  if (width < 640) {
+    return { step1X: 88, step2X: 138, cardWidth: 212 };
+  }
+  if (width < 1024) {
+    return { step1X: 152, step2X: 256, cardWidth: 242 };
+  }
+  return { step1X: 204, step2X: 368, cardWidth: 266 };
+}
 
-    track.addEventListener('scroll', onScroll, { passive: true });
-    return () => {
-      track.removeEventListener('scroll', onScroll);
-      if (rafId) window.cancelAnimationFrame(rafId);
-    };
-  }, [syncActiveFromScroll]);
+interface ActiveDraggableCardProps {
+  shot: ScreenshotItem;
+  cardWidth: number;
+  prefersReduced: boolean;
+  onSwipeNext: () => void;
+  onSwipePrev: () => void;
+  onOpenLightbox: () => void;
+}
 
-  // Arrastre fluido con ratón (sin interferir con swipe táctil nativo)
-  const handleMouseDown = (event: React.MouseEvent<HTMLDivElement>) => {
-    if (event.button !== 0 || !trackRef.current) return;
-    dragStateRef.current = {
-      active: true,
-      hasDragged: false,
-      startX: event.pageX,
-      startScrollLeft: trackRef.current.scrollLeft,
-    };
-    setIsDragging(true);
+function ActiveDraggableCard({
+  shot,
+  cardWidth,
+  prefersReduced,
+  onSwipeNext,
+  onSwipePrev,
+  onOpenLightbox,
+}: ActiveDraggableCardProps) {
+  const dragX = useMotionValue(0);
+  const dragRotate = useTransform(dragX, [-220, 0, 220], [-11, 0, 11]);
+  const draggedRef = useRef(false);
+
+  const handleDragStart = () => {
+    draggedRef.current = false;
   };
 
+  const handleDrag = (_: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
+    if (Math.abs(info.offset.x) > 8) {
+      draggedRef.current = true;
+    }
+  };
+
+  const handleDragEnd = (_: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
+    const threshold = 58;
+    const velocityThreshold = 420;
+    if (info.offset.x < -threshold || info.velocity.x < -velocityThreshold) {
+      onSwipeNext();
+    } else if (info.offset.x > threshold || info.velocity.x > velocityThreshold) {
+      onSwipePrev();
+    }
+  };
+
+  return (
+    <motion.div
+      drag={prefersReduced ? false : 'x'}
+      dragConstraints={{ left: 0, right: 0 }}
+      dragElastic={0.48}
+      onDragStart={handleDragStart}
+      onDrag={handleDrag}
+      onDragEnd={handleDragEnd}
+      style={prefersReduced ? undefined : { x: dragX, rotate: dragRotate }}
+      whileDrag={prefersReduced ? undefined : { scale: 1.02, cursor: 'grabbing' }}
+      onClick={() => {
+        if (!draggedRef.current) {
+          onOpenLightbox();
+        }
+      }}
+      className={cn(
+        'group relative select-none overflow-hidden rounded-[32px] border border-[#93C5FD]/45 bg-[#060E1F] p-2 shadow-[0_36px_100px_rgba(2,8,24,0.95)]',
+        !prefersReduced && 'cursor-grab active:cursor-grabbing'
+      )}
+      aria-label={`Pantalla activa ${shot.title}. Arrastra para cambiar o pulsa para ampliar.`}
+    >
+      <div className="relative overflow-hidden rounded-[24px] bg-[#020307]">
+        <img
+          src={shot.image}
+          alt={`Captura real de ArixuMusic: ${shot.title}`}
+          width={780}
+          height={1688}
+          draggable={false}
+          className="h-auto w-full object-cover"
+          style={{ width: cardWidth - 16 }}
+        />
+      </div>
+
+      {/* Brillo sutil superior tipo cristal */}
+      <div
+        className="pointer-events-none absolute inset-0 rounded-[32px] ring-1 ring-inset ring-white/[0.10]"
+        aria-hidden="true"
+      />
+
+      {/* Botón discreto de ampliar */}
+      <button
+        type="button"
+        onClick={(e) => {
+          e.stopPropagation();
+          onOpenLightbox();
+        }}
+        aria-label={`Ampliar captura ${shot.title}`}
+        className="absolute right-4 top-4 inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/[0.16] bg-[#020307]/75 text-white opacity-0 backdrop-blur-md transition-opacity duration-200 group-hover:opacity-100 focus-visible:opacity-100 cursor-pointer"
+      >
+        <Expand className="h-3.5 w-3.5" strokeWidth={1.5} />
+      </button>
+    </motion.div>
+  );
+}
+
+export function ScreensGallerySection() {
+  const prefersReduced = useReducedMotion() ?? false;
+  const metrics = useDeckMetrics();
+
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [direction, setDirection] = useState<1 | -1>(1);
+  const [lightboxShot, setLightboxShot] = useState<ScreenshotItem | null>(null);
+  const tabsRowRef = useRef<HTMLDivElement>(null);
+
+  const total = APP_SCREENSHOTS.length;
+  const activeShot = APP_SCREENSHOTS[activeIndex];
+
+  const goToIndex = useCallback(
+    (nextIndex: number, explicitDir?: 1 | -1) => {
+      const normalized = ((nextIndex % total) + total) % total;
+      if (normalized === activeIndex) return;
+      const computedDir =
+        explicitDir ?? (getCircularOffset(normalized, activeIndex, total) >= 0 ? 1 : -1);
+      setDirection(computedDir);
+      setActiveIndex(normalized);
+    },
+    [activeIndex, total]
+  );
+
+  const goNext = useCallback(() => goToIndex(activeIndex + 1, 1), [activeIndex, goToIndex]);
+  const goPrev = useCallback(() => goToIndex(activeIndex - 1, -1), [activeIndex, goToIndex]);
+
+  // Mantener visible el tab activo en la barra inferior
   useEffect(() => {
-    const handleMouseMove = (event: MouseEvent) => {
-      if (!dragStateRef.current.active || !trackRef.current) return;
-      const dx = event.pageX - dragStateRef.current.startX;
-      if (Math.abs(dx) > 6) {
-        dragStateRef.current.hasDragged = true;
-      }
-      trackRef.current.scrollLeft = dragStateRef.current.startScrollLeft - dx * 1.15;
-    };
+    const container = tabsRowRef.current;
+    if (!container) return;
+    const activeTab = container.querySelector<HTMLButtonElement>('[data-active-tab="true"]');
+    if (!activeTab) return;
+    const targetLeft =
+      activeTab.offsetLeft - container.clientWidth / 2 + activeTab.clientWidth / 2;
+    container.scrollTo({
+      left: Math.max(0, targetLeft),
+      behavior: prefersReduced ? 'auto' : 'smooth',
+    });
+  }, [activeIndex, prefersReduced]);
 
-    const handleMouseUp = () => {
-      if (!dragStateRef.current.active) return;
-      dragStateRef.current.active = false;
-      setIsDragging(false);
-      syncActiveFromScroll();
-    };
-
-    window.addEventListener('mousemove', handleMouseMove);
-    window.addEventListener('mouseup', handleMouseUp);
-    return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
-      window.removeEventListener('mouseup', handleMouseUp);
-    };
-  }, [syncActiveFromScroll]);
-
-  // Navegación por teclado en el lightbox
+  // Teclado en el lightbox
   useEffect(() => {
     if (!lightboxShot) return;
 
@@ -162,169 +209,259 @@ export function ScreensGallerySection() {
       id="pantallas"
       className="relative overflow-hidden bg-[#020307] py-24 sm:py-28 md:py-36"
     >
-      {/* Cabecera de la galería + controles discretos */}
-      <div className="mx-auto max-w-7xl px-6">
+      {/* Fondo atmosférico azul profundo sutil detrás del mazo */}
+      <div
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[540px] w-[760px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[150px]"
+        style={{
+          background:
+            'radial-gradient(circle at 50% 50%, rgba(37, 99, 235, 0.24) 0%, rgba(10, 26, 58, 0.24) 50%, transparent 75%)',
+        }}
+        aria-hidden="true"
+      />
+
+      <div className="relative z-10 mx-auto max-w-7xl px-6">
+        {/* Cabecera + controles principales */}
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-xl">
             <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#93C5FD]">
-              [ 03 · CAPTURAS REALES DE LA APP ]
+              [ 03 · TODAS LAS PANTALLAS REALES ]
             </span>
             <h2 className="mt-4 text-3xl font-bold leading-[1.05] tracking-[-0.035em] text-white sm:text-5xl">
-              Todas las pantallas.
+              Explora cada vista.
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[#94A3B8] sm:text-base">
-              {total} vistas capturadas directamente de ArixuMusic en ejecución. Desliza a izquierda
-              y derecha o pulsa cualquier pantalla para verla a tamaño completo.
+              {total} capturas reales extraídas directamente de ArixuMusic. Arrastra la pantalla
+              central, haz clic en las tarjetas laterales o elige cualquier vista abajo.
             </p>
           </div>
 
-          <div className="flex items-center gap-4">
-            <span className="font-mono text-xs tracking-[0.14em] text-[#64748B]">
+          <div className="flex items-center gap-3">
+            <span className="mr-1 font-mono text-xs tracking-[0.14em] text-[#64748B]">
               <strong className="font-medium text-white">{pad2(activeIndex + 1)}</strong> /{' '}
               {pad2(total)}
             </span>
 
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => scrollToSlide(activeIndex - 1)}
-                disabled={activeIndex <= 0}
-                aria-label="Pantalla anterior"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/[0.12] bg-[#071124]/80 text-white transition-colors hover:border-[#93C5FD]/45 hover:bg-[#0D1F42] disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed"
-              >
-                <ArrowLeft className="h-4 w-4" strokeWidth={1.5} />
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollToSlide(activeIndex + 1)}
-                disabled={activeIndex >= total - 1}
-                aria-label="Pantalla siguiente"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/[0.12] bg-[#071124]/80 text-white transition-colors hover:border-[#93C5FD]/45 hover:bg-[#0D1F42] disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed"
-              >
-                <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={goPrev}
+              aria-label="Pantalla anterior"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/[0.12] bg-[#071124]/85 text-white transition-colors hover:border-[#93C5FD]/50 hover:bg-[#0D1F42] cursor-pointer"
+            >
+              <ArrowLeft className="h-4 w-4" strokeWidth={1.5} />
+            </button>
+
+            <button
+              type="button"
+              onClick={goNext}
+              aria-label="Pantalla siguiente"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/[0.12] bg-[#071124]/85 text-white transition-colors hover:border-[#93C5FD]/50 hover:bg-[#0D1F42] cursor-pointer"
+            >
+              <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setLightboxShot(activeShot)}
+              aria-label={`Ver ${activeShot.title} a tamaño completo`}
+              className="hidden h-11 items-center gap-2 rounded-full border border-white/[0.12] bg-[#071124]/85 px-4 text-xs font-medium text-[#CBD5E1] transition-colors hover:border-[#93C5FD]/50 hover:text-white sm:inline-flex cursor-pointer"
+            >
+              <Expand className="h-3.5 w-3.5" strokeWidth={1.5} />
+              Ampliar
+            </button>
           </div>
         </div>
-      </div>
 
-      {/* Collage / Carrusel horizontal full-bleed deslizable */}
-      <div className="relative mt-12 sm:mt-16">
-        {/* Degradados laterales sutiles para profundidad */}
+        {/* ==================================================================
+            VISOR APILADO INTERACTIVO (TRANSICIÓN CON PROFUNDIDAD Y ROTACIÓN)
+            Inspirado en el bloque interactivo de experiencethebestyou.com
+            ================================================================== */}
         <div
-          className="pointer-events-none absolute inset-y-0 left-0 z-10 hidden w-20 bg-gradient-to-r from-[#020307] to-transparent md:block"
-          aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute inset-y-0 right-0 z-10 hidden w-20 bg-gradient-to-l from-[#020307] to-transparent md:block"
-          aria-hidden="true"
-        />
-
-        <div
-          ref={trackRef}
           tabIndex={0}
           role="region"
-          aria-label="Collage deslizable de las 13 pantallas reales de ArixuMusic"
-          onMouseDown={handleMouseDown}
+          aria-roledescription="carrusel"
+          aria-label="Visor apilado de las 13 pantallas reales de ArixuMusic"
           onKeyDown={(e) => {
             if (e.key === 'ArrowRight') {
               e.preventDefault();
-              scrollToSlide(activeIndex + 1);
+              goNext();
             } else if (e.key === 'ArrowLeft') {
               e.preventDefault();
-              scrollToSlide(activeIndex - 1);
+              goPrev();
             }
           }}
-          className={cn(
-            'no-scrollbar flex items-start gap-5 overflow-x-auto px-[max(1.5rem,calc((100vw-80rem)/2+1.5rem))] pt-4 pb-10 select-none sm:gap-7',
-            isDragging
-              ? 'cursor-grabbing snap-none'
-              : 'cursor-grab snap-x snap-mandatory scroll-smooth'
-          )}
+          className="relative mt-10 flex h-[480px] w-full items-center justify-center sm:mt-14 sm:h-[560px] lg:h-[620px]"
+          style={{ perspective: '1300px' }}
         >
           {APP_SCREENSHOTS.map((shot, idx) => {
-            const isActive = idx === activeIndex;
-            const staggerOffset = idx % 2 === 1 ? 'md:mt-10' : 'md:mt-0';
+            const offset = getCircularOffset(idx, activeIndex, total);
+            const absOffset = Math.abs(offset);
+
+            // Renderizamos únicamente las 5 capas visibles + 2 de entrada/salida suave (60fps)
+            if (absOffset > 3) return null;
+
+            const isCenter = offset === 0;
+            const isVisibleLayer = absOffset <= 2;
+
+            const targetX =
+              offset === 0
+                ? 0
+                : offset === 1
+                  ? metrics.step1X
+                  : offset === -1
+                    ? -metrics.step1X
+                    : offset === 2
+                      ? metrics.step2X
+                      : offset === -2
+                        ? -metrics.step2X
+                        : offset > 0
+                          ? metrics.step2X + 110
+                          : -(metrics.step2X + 110);
+
+            const targetY =
+              offset === 0 ? 0 : absOffset === 1 ? 22 : absOffset === 2 ? 48 : 64;
+
+            const targetScale =
+              offset === 0 ? 1 : absOffset === 1 ? 0.86 : absOffset === 2 ? 0.72 : 0.62;
+
+            const targetRotate =
+              offset === 0
+                ? 0
+                : offset === 1
+                  ? 7.5
+                  : offset === -1
+                    ? -7.5
+                    : offset === 2
+                      ? 14
+                      : offset === -2
+                        ? -14
+                        : offset > 0
+                          ? 18
+                          : -18;
+
+            const targetOpacity =
+              offset === 0 ? 1 : absOffset === 1 ? 0.74 : absOffset === 2 ? 0.34 : 0;
+
+            const zIndex = offset === 0 ? 30 : absOffset === 1 ? 20 : absOffset === 2 ? 10 : 1;
 
             return (
-              <article
+              <motion.div
                 key={shot.id}
-                ref={(el) => {
-                  slideRefs.current[idx] = el;
+                initial={false}
+                animate={
+                  prefersReduced
+                    ? {
+                        x: isCenter ? 0 : offset * 40,
+                        y: 0,
+                        scale: isCenter ? 1 : 0.94,
+                        rotate: 0,
+                        opacity: isCenter ? 1 : 0,
+                      }
+                    : {
+                        x: targetX,
+                        y: targetY,
+                        scale: targetScale,
+                        rotate: targetRotate,
+                        opacity: targetOpacity,
+                      }
+                }
+                transition={
+                  prefersReduced
+                    ? { duration: 0.2, ease: 'easeOut' }
+                    : {
+                        type: 'spring',
+                        stiffness: 270,
+                        damping: 26,
+                        mass: 0.85,
+                      }
+                }
+                style={{
+                  zIndex,
+                  width: metrics.cardWidth,
+                  pointerEvents: isVisibleLayer ? 'auto' : 'none',
                 }}
-                onClick={() => {
-                  if (dragStateRef.current.hasDragged) return;
-                  if (idx !== activeIndex) {
-                    scrollToSlide(idx);
-                  } else {
-                    setLightboxShot(shot);
-                  }
-                }}
-                className={cn(
-                  'group relative w-[76vw] max-w-[300px] shrink-0 snap-center transition-all duration-300 sm:w-[290px]',
-                  staggerOffset,
-                  isActive ? 'opacity-100' : 'opacity-72 hover:opacity-95'
-                )}
+                className="absolute will-change-transform"
               >
-                {/* Marco de teléfono editorial */}
-                <div
-                  className={cn(
-                    'relative overflow-hidden rounded-[30px] border bg-[#060E1F] p-2 transition-all duration-300',
-                    isActive
-                      ? 'border-[#93C5FD]/40 shadow-[0_32px_90px_rgba(3,10,28,0.92)]'
-                      : 'border-white/[0.09] shadow-[0_20px_50px_rgba(0,0,0,0.65)] group-hover:border-white/[0.20]'
-                  )}
-                >
-                  <div className="relative overflow-hidden rounded-[22px] bg-[#020307]">
-                    <img
-                      src={shot.image}
-                      alt={`Captura real de ArixuMusic: ${shot.title}`}
-                      width={780}
-                      height={1688}
-                      loading={idx < 4 ? 'eager' : 'lazy'}
-                      decoding="async"
-                      draggable={false}
-                      className="h-auto w-full object-cover"
-                    />
-                  </div>
-
-                  {/* Botón discreto ampliar */}
+                {isCenter ? (
+                  <ActiveDraggableCard
+                    shot={shot}
+                    cardWidth={metrics.cardWidth}
+                    prefersReduced={prefersReduced}
+                    onSwipeNext={goNext}
+                    onSwipePrev={goPrev}
+                    onOpenLightbox={() => setLightboxShot(shot)}
+                  />
+                ) : (
                   <button
                     type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setLightboxShot(shot);
-                    }}
-                    aria-label={`Ampliar captura ${shot.title}`}
-                    className="absolute right-4 top-4 inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/[0.15] bg-[#020307]/75 text-white opacity-0 backdrop-blur-md transition-opacity duration-200 group-hover:opacity-100 focus-visible:opacity-100 cursor-pointer"
+                    onClick={() => goToIndex(idx, offset > 0 ? 1 : -1)}
+                    aria-label={`Ver pantalla ${shot.title}`}
+                    className="group relative block w-full overflow-hidden rounded-[30px] border border-white/[0.12] bg-[#060E1F] p-2 text-left shadow-[0_24px_65px_rgba(0,0,0,0.75)] transition-colors duration-200 hover:border-[#93C5FD]/40 cursor-pointer"
                   >
-                    <Expand className="h-3.5 w-3.5" strokeWidth={1.5} />
+                    <div className="relative overflow-hidden rounded-[22px] bg-[#020307]">
+                      <img
+                        src={shot.image}
+                        alt={`Vista previa de ${shot.title}`}
+                        width={780}
+                        height={1688}
+                        loading={absOffset <= 2 ? 'eager' : 'lazy'}
+                        decoding="async"
+                        draggable={false}
+                        className="h-auto w-full object-cover"
+                      />
+                      {/* Velo oscuro sutil para enfatizar la tarjeta central */}
+                      <div className="pointer-events-none absolute inset-0 bg-[#020307]/25 transition-opacity duration-200 group-hover:opacity-0" />
+                    </div>
                   </button>
-                </div>
-
-                {/* Pie editorial de la captura */}
-                <div className="mt-4 px-1">
-                  <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.14em] text-[#64748B]">
-                    <span className={isActive ? 'text-[#93C5FD]' : 'text-[#64748B]'}>
-                      {shot.tag}
-                    </span>
-                    <span>[ {shot.indexLabel} ]</span>
-                  </div>
-                  <h3 className="mt-1.5 text-base font-semibold tracking-[-0.02em] text-white">
-                    {shot.title}
-                  </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-[#94A3B8]">{shot.caption}</p>
-                </div>
-              </article>
+                )}
+              </motion.div>
             );
           })}
         </div>
-      </div>
 
-      {/* Indicadores inferiores + pista de deslizamiento */}
-      <div className="mx-auto mt-2 max-w-7xl px-6">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.08] pt-5">
-          <div className="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Ir a captura">
+        {/* ==================================================================
+            DESCRIPCIÓN SINCRONIZADA + TABS DE LAS 13 PANTALLAS
+            (Separado con margen limpio para no solapar jamás los mockups)
+            ================================================================== */}
+        <div className="mx-auto mt-6 max-w-2xl text-center" aria-live="polite">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={activeShot.id}
+              initial={
+                prefersReduced ? { opacity: 0 } : { opacity: 0, x: direction * 24, y: 4 }
+              }
+              animate={prefersReduced ? { opacity: 1 } : { opacity: 1, x: 0, y: 0 }}
+              exit={
+                prefersReduced ? { opacity: 0 } : { opacity: 0, x: direction * -24, y: -4 }
+              }
+              transition={{ duration: 0.26, ease: MOTION_EASE }}
+            >
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#93C5FD]/25 bg-[#08152F]/75 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.16em] text-[#DBEAFE]">
+                <span>[ {activeShot.indexLabel} ]</span>
+                <span>{activeShot.tag}</span>
+              </span>
+              <h3 className="mt-3 text-2xl font-semibold tracking-[-0.025em] text-white sm:text-3xl">
+                {activeShot.title}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#94A3B8] sm:text-base">
+                {activeShot.caption}
+              </p>
+            </motion.div>
+          </AnimatePresence>
+
+          <div className="mt-4 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#64748B]">
+            <MoveHorizontal className="h-3.5 w-3.5 text-[#93C5FD]" strokeWidth={1.5} />
+            Arrastra o desliza horizontalmente
+          </div>
+        </div>
+
+        {/* Barra de tabs interactivos para saltar directo a cualquiera de las 13 pantallas */}
+        <div className="mt-8 border-t border-white/[0.08] pt-6">
+          <div
+            ref={tabsRowRef}
+            role="tablist"
+            aria-label="Seleccionar pantalla de ArixuMusic"
+            className="no-scrollbar flex items-center gap-2 overflow-x-auto pb-1"
+          >
             {APP_SCREENSHOTS.map((shot, idx) => {
               const active = idx === activeIndex;
               return (
@@ -332,26 +469,40 @@ export function ScreensGallerySection() {
                   key={shot.id}
                   type="button"
                   role="tab"
+                  data-active-tab={active ? 'true' : undefined}
                   aria-selected={active}
-                  aria-label={`Ver pantalla ${shot.indexLabel}: ${shot.title}`}
-                  onClick={() => scrollToSlide(idx)}
+                  onClick={() => goToIndex(idx)}
                   className={cn(
-                    'h-1.5 rounded-full transition-all duration-300 cursor-pointer',
-                    active ? 'w-8 bg-white' : 'w-2 bg-white/20 hover:bg-white/40'
+                    'relative inline-flex shrink-0 items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-medium transition-colors duration-200 cursor-pointer',
+                    active
+                      ? 'border-white/70 text-[#020307]'
+                      : 'border-white/[0.09] bg-[#071124]/60 text-[#94A3B8] hover:border-[#93C5FD]/35 hover:text-white'
                   )}
-                />
+                >
+                  {active ? (
+                    <motion.span
+                      layoutId="deck-active-pill"
+                      transition={{ duration: 0.28, ease: MOTION_EASE }}
+                      className="absolute inset-0 rounded-full bg-white"
+                    />
+                  ) : null}
+                  <span
+                    className={cn(
+                      'relative z-10 font-mono text-[10px]',
+                      active ? 'text-[#020307]/70' : 'text-[#64748B]'
+                    )}
+                  >
+                    {shot.indexLabel}
+                  </span>
+                  <span className="relative z-10">{shot.title}</span>
+                </button>
               );
             })}
           </div>
-
-          <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#64748B]">
-            <MoveHorizontal className="h-3.5 w-3.5 text-[#93C5FD]" strokeWidth={1.5} />
-            Desliza o arrastra hacia los lados
-          </span>
         </div>
       </div>
 
-      {/* Lightbox accesible a pantalla completa */}
+      {/* Lightbox accesible a tamaño completo */}
       <AnimatePresence>
         {lightboxShot ? (
           <motion.div

@@ -35,7 +35,7 @@ const ABOUT_WORDS: WordSpec[] = [
     lineOutput: [0, 1],
   },
   {
-    word: 'Local.',
+    word: 'Arixu.',
     align: 'self-center text-center',
     opacityInput: [0.22, 0.36, 0.54, 0.68, 0.78, 0.86, 0.97],
     opacityOutput: [0.07, 0.2, 1, 0.95, 0.32, 0.4, 0.95],
@@ -47,7 +47,7 @@ const ABOUT_WORDS: WordSpec[] = [
     lineOutput: [0, 1],
   },
   {
-    word: 'Lore.',
+    word: 'Music.',
     align: 'self-end text-right',
     opacityInput: [0.5, 0.64, 0.84, 1],
     opacityOutput: [0.07, 0.22, 1, 1],

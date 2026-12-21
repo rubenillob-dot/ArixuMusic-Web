@@ -3,16 +3,16 @@ import type { AnchorHTMLAttributes, ButtonHTMLAttributes } from 'react';
 import { cn } from '@/lib/utils';
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#93C5FD] focus-visible:ring-offset-2 focus-visible:ring-offset-[#020307] disabled:pointer-events-none disabled:opacity-45 cursor-pointer select-none',
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E2CEFF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#4F3094] disabled:pointer-events-none disabled:opacity-45 cursor-pointer select-none',
   {
     variants: {
       variant: {
         primary:
-          'bg-white text-[#020307] hover:bg-[#DBEAFE] active:bg-[#BFDBFE] border border-white/80',
+          'bg-white text-[#3B2172] hover:bg-[#F3EBFF] active:bg-[#E5D4FF] border border-white/90',
         secondary:
-          'bg-[#08132A]/70 text-white border border-white/[0.14] hover:bg-[#0D1F42]/80 hover:border-[#93C5FD]/40 backdrop-blur-md',
+          'bg-[#3C2273]/60 text-white border border-white/25 hover:bg-[#5E3AB0]/80 hover:border-[#E2CEFF]/60 backdrop-blur-md',
         ghost:
-          'bg-transparent text-[#94A3B8] hover:text-white hover:bg-white/[0.06] border border-transparent',
+          'bg-transparent text-[#E6DBFF] hover:text-white hover:bg-white/10 border border-transparent',
       },
       size: {
         sm: 'h-9 px-4 text-xs',

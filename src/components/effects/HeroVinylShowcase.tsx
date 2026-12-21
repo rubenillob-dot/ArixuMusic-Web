@@ -44,14 +44,14 @@ export function HeroVinylShowcase({
   const sheenY = useTransform(smoothY, [-1, 1], [10, 58]);
   const conicAngle = useTransform(smoothX, [-1, 1], [28, 72]);
 
-  // Reflejo especular radial controlado (azul hielo y blanco, acotado al disco superior)
-  const specularGradient = useMotionTemplate`radial-gradient(210px circle at ${sheenX}% ${sheenY}%, rgba(255, 255, 255, 0.24) 0%, rgba(147, 197, 253, 0.14) 38%, rgba(59, 130, 246, 0.04) 64%, transparent 82%)`;
+  // Reflejo especular radial controlado (lavanda Twitch y blanco, acotado al disco superior)
+  const specularGradient = useMotionTemplate`radial-gradient(210px circle at ${sheenX}% ${sheenY}%, rgba(255, 255, 255, 0.26) 0%, rgba(214, 188, 255, 0.18) 38%, rgba(145, 70, 255, 0.06) 64%, transparent 82%)`;
 
-  // Brillo anisotrópico tipo surcos de vinilo LP en azul frío / blanco
-  const vinylConicSheen = useMotionTemplate`conic-gradient(from ${conicAngle}deg at 22% 28%, transparent 0deg, rgba(219, 234, 254, 0.22) 26deg, transparent 62deg, transparent 175deg, rgba(147, 197, 253, 0.16) 208deg, transparent 248deg)`;
+  // Brillo anisotrópico tipo surcos de vinilo LP en lila / blanco
+  const vinylConicSheen = useMotionTemplate`conic-gradient(from ${conicAngle}deg at 22% 28%, transparent 0deg, rgba(243, 235, 255, 0.24) 26deg, transparent 62deg, transparent 175deg, rgba(196, 163, 255, 0.18) 208deg, transparent 248deg)`;
 
   // Brillo fino en el bisel de cristal
-  const rimHighlight = useMotionTemplate`linear-gradient(${conicAngle}deg, rgba(255, 255, 255, 0.28) 0%, rgba(147, 197, 253, 0.12) 32%, transparent 62%)`;
+  const rimHighlight = useMotionTemplate`linear-gradient(${conicAngle}deg, rgba(255, 255, 255, 0.32) 0%, rgba(214, 188, 255, 0.16) 32%, transparent 62%)`;
 
   // Soporte pasivo opcional de giroscopio en móviles compatibles (sin bloquear ni pedir popups invasivos)
   useEffect(() => {
@@ -99,12 +99,12 @@ export function HeroVinylShowcase({
       style={{ perspective: '1200px' }}
     >
       <div className="relative h-[430px] w-full max-w-[360px] sm:h-[490px] sm:max-w-[410px]">
-        {/* Halo azul frío discreto detrás de los dispositivos */}
+        {/* Halo lavanda Twitch detrás de los dispositivos */}
         <div
           className="pointer-events-none absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full blur-[80px]"
           style={{
             background:
-              'radial-gradient(circle, rgba(59, 130, 246, 0.34) 0%, rgba(16, 44, 96, 0.14) 60%, transparent 80%)',
+              'radial-gradient(circle, rgba(192, 150, 255, 0.45) 0%, rgba(145, 70, 255, 0.22) 60%, transparent 80%)',
           }}
           aria-hidden="true"
         />
@@ -125,7 +125,7 @@ export function HeroVinylShowcase({
           initial={reducedMotion ? { opacity: 0 } : { opacity: 0, x: -16, y: 24 }}
           animate={reducedMotion ? { opacity: 1 } : { opacity: 1, x: 0, y: 0 }}
           transition={{ duration: 0.7, delay: 0.22, ease: MOTION_EASE }}
-          className="absolute left-2 top-8 w-[178px] overflow-hidden rounded-[26px] border border-white/[0.12] bg-[#04070F] p-1.5 shadow-[0_32px_90px_rgba(0,0,0,0.82)] will-change-transform sm:left-0 sm:w-[205px]"
+          className="absolute left-2 top-8 w-[178px] overflow-hidden rounded-[26px] border border-white/25 bg-[#211242] p-1.5 shadow-[0_32px_90px_rgba(24,10,56,0.52)] will-change-transform sm:left-0 sm:w-[205px]"
         >
           <img
             src="./assets/screenshots/screen-player.webp"
@@ -151,7 +151,7 @@ export function HeroVinylShowcase({
           initial={reducedMotion ? { opacity: 0 } : { opacity: 0, x: 16, y: 30 }}
           animate={reducedMotion ? { opacity: 1 } : { opacity: 1, x: 0, y: 0 }}
           transition={{ duration: 0.7, delay: 0.12, ease: MOTION_EASE }}
-          className="group absolute right-2 top-0 w-[198px] overflow-hidden rounded-[30px] border border-[#93C5FD]/35 bg-[#050B18] p-1.5 shadow-[0_42px_115px_rgba(2,6,18,0.95)] will-change-transform sm:right-0 sm:w-[232px]"
+          className="group absolute right-2 top-0 w-[198px] overflow-hidden rounded-[30px] border border-[#E2CEFF]/50 bg-[#26144D] p-1.5 shadow-[0_42px_115px_rgba(24,10,56,0.62)] will-change-transform sm:right-0 sm:w-[232px]"
         >
           {/* Reflejo sutil en el borde metálico/cristal del marco */}
           {!reducedMotion ? (
@@ -162,7 +162,7 @@ export function HeroVinylShowcase({
             />
           ) : null}
 
-          <div className="relative overflow-hidden rounded-[24px] bg-[#020307]">
+          <div className="relative overflow-hidden rounded-[24px] bg-[#1A0D35]">
             <img
               src="./assets/screenshots/screen-vinyl.webp"
               alt="Captura real del Modo Vinilo de ArixuMusic"

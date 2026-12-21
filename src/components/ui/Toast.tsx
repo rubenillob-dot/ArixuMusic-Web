@@ -23,9 +23,9 @@ export function Toast({ message }: ToastProps) {
             animate={prefersReduced ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
             exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 8, scale: 0.98 }}
             transition={{ duration: 0.24, ease: MOTION_EASE }}
-            className="pointer-events-auto flex max-w-md items-center gap-2.5 rounded-full border border-[#93C5FD]/30 bg-[#071124]/95 px-4 py-2.5 text-sm text-white shadow-2xl backdrop-blur-xl"
+            className="pointer-events-auto flex max-w-md items-center gap-2.5 rounded-full border border-[#E2CEFF]/45 bg-[#3B2172]/95 px-4 py-2.5 text-sm text-white shadow-2xl backdrop-blur-xl"
           >
-            <CheckCircle2 className="h-4 w-4 shrink-0 text-[#93C5FD]" strokeWidth={1.5} />
+            <CheckCircle2 className="h-4 w-4 shrink-0 text-[#E2CEFF]" strokeWidth={1.5} />
             <span className="leading-snug">{message}</span>
           </motion.div>
         ) : null}

@@ -96,12 +96,12 @@ function ActiveDraggableCard({
         }
       }}
       className={cn(
-        'group relative select-none overflow-hidden rounded-[32px] border border-[#93C5FD]/45 bg-[#060E1F] p-2 shadow-[0_36px_100px_rgba(2,8,24,0.95)]',
+        'group relative select-none overflow-hidden rounded-[32px] border border-[#E2CEFF]/55 bg-[#24134A] p-2 shadow-[0_36px_100px_rgba(24,10,56,0.58)]',
         !prefersReduced && 'cursor-grab active:cursor-grabbing'
       )}
       aria-label={`Pantalla activa ${shot.title}. Arrastra para cambiar o pulsa para ampliar.`}
     >
-      <div className="relative overflow-hidden rounded-[24px] bg-[#020307]">
+      <div className="relative overflow-hidden rounded-[24px] bg-[#1A0D35]">
         <img
           src={shot.image}
           alt={`Captura real de ArixuMusic: ${shot.title}`}
@@ -127,7 +127,7 @@ function ActiveDraggableCard({
           onOpenLightbox();
         }}
         aria-label={`Ampliar captura ${shot.title}`}
-        className="absolute right-4 top-4 inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/[0.16] bg-[#020307]/75 text-white opacity-0 backdrop-blur-md transition-opacity duration-200 group-hover:opacity-100 focus-visible:opacity-100 cursor-pointer"
+        className="absolute right-4 top-4 inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/25 bg-[#3B2172]/80 text-white opacity-0 backdrop-blur-md transition-opacity duration-200 group-hover:opacity-100 focus-visible:opacity-100 cursor-pointer"
       >
         <Expand className="h-3.5 w-3.5" strokeWidth={1.5} />
       </button>
@@ -207,14 +207,14 @@ export function ScreensGallerySection() {
   return (
     <section
       id="pantallas"
-      className="relative overflow-hidden bg-[#020307] py-24 sm:py-28 md:py-36"
+      className="relative overflow-hidden bg-[#4F3094] py-24 sm:py-28 md:py-36"
     >
-      {/* Fondo atmosférico azul profundo sutil detrás del mazo */}
+      {/* Fondo atmosférico morado claro Twitch detrás del mazo */}
       <div
         className="pointer-events-none absolute left-1/2 top-1/2 h-[540px] w-[760px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[150px]"
         style={{
           background:
-            'radial-gradient(circle at 50% 50%, rgba(37, 99, 235, 0.24) 0%, rgba(10, 26, 58, 0.24) 50%, transparent 75%)',
+            'radial-gradient(circle at 50% 50%, rgba(192, 150, 255, 0.48) 0%, rgba(145, 70, 255, 0.34) 50%, transparent 75%)',
         }}
         aria-hidden="true"
       />
@@ -223,20 +223,20 @@ export function ScreensGallerySection() {
         {/* Cabecera + controles principales */}
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-xl">
-            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#93C5FD]">
+            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#E2CEFF]">
               [ 03 · TODAS LAS PANTALLAS REALES ]
             </span>
             <h2 className="mt-4 text-3xl font-bold leading-[1.05] tracking-[-0.035em] text-white sm:text-5xl">
               Explora cada vista.
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#94A3B8] sm:text-base">
+            <p className="mt-3 text-sm leading-relaxed text-[#E6DBFF] sm:text-base">
               {total} capturas reales extraídas directamente de ArixuMusic. Arrastra la pantalla
               central, haz clic en las tarjetas laterales o elige cualquier vista abajo.
             </p>
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="mr-1 font-mono text-xs tracking-[0.14em] text-[#64748B]">
+            <span className="mr-1 font-mono text-xs tracking-[0.14em] text-[#D8C8FA]">
               <strong className="font-medium text-white">{pad2(activeIndex + 1)}</strong> /{' '}
               {pad2(total)}
             </span>
@@ -245,7 +245,7 @@ export function ScreensGallerySection() {
               type="button"
               onClick={goPrev}
               aria-label="Pantalla anterior"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/[0.12] bg-[#071124]/85 text-white transition-colors hover:border-[#93C5FD]/50 hover:bg-[#0D1F42] cursor-pointer"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-[#3B2172]/75 text-white transition-colors hover:border-[#E2CEFF]/60 hover:bg-[#5E3AB0] cursor-pointer"
             >
               <ArrowLeft className="h-4 w-4" strokeWidth={1.5} />
             </button>
@@ -254,7 +254,7 @@ export function ScreensGallerySection() {
               type="button"
               onClick={goNext}
               aria-label="Pantalla siguiente"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/[0.12] bg-[#071124]/85 text-white transition-colors hover:border-[#93C5FD]/50 hover:bg-[#0D1F42] cursor-pointer"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-[#3B2172]/75 text-white transition-colors hover:border-[#E2CEFF]/60 hover:bg-[#5E3AB0] cursor-pointer"
             >
               <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
             </button>
@@ -263,7 +263,7 @@ export function ScreensGallerySection() {
               type="button"
               onClick={() => setLightboxShot(activeShot)}
               aria-label={`Ver ${activeShot.title} a tamaño completo`}
-              className="hidden h-11 items-center gap-2 rounded-full border border-white/[0.12] bg-[#071124]/85 px-4 text-xs font-medium text-[#CBD5E1] transition-colors hover:border-[#93C5FD]/50 hover:text-white sm:inline-flex cursor-pointer"
+              className="hidden h-11 items-center gap-2 rounded-full border border-white/20 bg-[#3B2172]/75 px-4 text-xs font-medium text-[#F3EBFF] transition-colors hover:border-[#E2CEFF]/60 hover:bg-[#5E3AB0] hover:text-white sm:inline-flex cursor-pointer"
             >
               <Expand className="h-3.5 w-3.5" strokeWidth={1.5} />
               Ampliar
@@ -395,9 +395,9 @@ export function ScreensGallerySection() {
                     type="button"
                     onClick={() => goToIndex(idx, offset > 0 ? 1 : -1)}
                     aria-label={`Ver pantalla ${shot.title}`}
-                    className="group relative block w-full overflow-hidden rounded-[30px] border border-white/[0.12] bg-[#060E1F] p-2 text-left shadow-[0_24px_65px_rgba(0,0,0,0.75)] transition-colors duration-200 hover:border-[#93C5FD]/40 cursor-pointer"
+                    className="group relative block w-full overflow-hidden rounded-[30px] border border-white/20 bg-[#24134A] p-2 text-left shadow-[0_24px_65px_rgba(24,10,56,0.48)] transition-colors duration-200 hover:border-[#E2CEFF]/55 cursor-pointer"
                   >
-                    <div className="relative overflow-hidden rounded-[22px] bg-[#020307]">
+                    <div className="relative overflow-hidden rounded-[22px] bg-[#1A0D35]">
                       <img
                         src={shot.image}
                         alt={`Vista previa de ${shot.title}`}
@@ -408,8 +408,8 @@ export function ScreensGallerySection() {
                         draggable={false}
                         className="h-auto w-full object-cover"
                       />
-                      {/* Velo oscuro sutil para enfatizar la tarjeta central */}
-                      <div className="pointer-events-none absolute inset-0 bg-[#020307]/25 transition-opacity duration-200 group-hover:opacity-0" />
+                      {/* Velo morado sutil para enfatizar la tarjeta central */}
+                      <div className="pointer-events-none absolute inset-0 bg-[#3B2172]/25 transition-opacity duration-200 group-hover:opacity-0" />
                     </div>
                   </button>
                 )}
@@ -435,27 +435,27 @@ export function ScreensGallerySection() {
               }
               transition={{ duration: 0.26, ease: MOTION_EASE }}
             >
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#93C5FD]/25 bg-[#08152F]/75 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.16em] text-[#DBEAFE]">
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#E2CEFF]/35 bg-[#3B2172]/70 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.16em] text-[#F3EBFF]">
                 <span>[ {activeShot.indexLabel} ]</span>
                 <span>{activeShot.tag}</span>
               </span>
               <h3 className="mt-3 text-2xl font-semibold tracking-[-0.025em] text-white sm:text-3xl">
                 {activeShot.title}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#94A3B8] sm:text-base">
+              <p className="mt-2 text-sm leading-relaxed text-[#E6DBFF] sm:text-base">
                 {activeShot.caption}
               </p>
             </motion.div>
           </AnimatePresence>
 
-          <div className="mt-4 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#64748B]">
-            <MoveHorizontal className="h-3.5 w-3.5 text-[#93C5FD]" strokeWidth={1.5} />
+          <div className="mt-4 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#D8C8FA]">
+            <MoveHorizontal className="h-3.5 w-3.5 text-[#E2CEFF]" strokeWidth={1.5} />
             Arrastra o desliza horizontalmente
           </div>
         </div>
 
         {/* Barra de tabs interactivos para saltar directo a cualquiera de las 13 pantallas */}
-        <div className="mt-8 border-t border-white/[0.08] pt-6">
+        <div className="mt-8 border-t border-white/15 pt-6">
           <div
             ref={tabsRowRef}
             role="tablist"
@@ -475,8 +475,8 @@ export function ScreensGallerySection() {
                   className={cn(
                     'relative inline-flex shrink-0 items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-medium transition-colors duration-200 cursor-pointer',
                     active
-                      ? 'border-white/70 text-[#020307]'
-                      : 'border-white/[0.09] bg-[#071124]/60 text-[#94A3B8] hover:border-[#93C5FD]/35 hover:text-white'
+                      ? 'border-white/85 text-[#3B2172]'
+                      : 'border-white/15 bg-[#3B2172]/55 text-[#E6DBFF] hover:border-[#E2CEFF]/50 hover:text-white'
                   )}
                 >
                   {active ? (
@@ -489,7 +489,7 @@ export function ScreensGallerySection() {
                   <span
                     className={cn(
                       'relative z-10 font-mono text-[10px]',
-                      active ? 'text-[#020307]/70' : 'text-[#64748B]'
+                      active ? 'text-[#3B2172]/75' : 'text-[#CBB8F5]'
                     )}
                   >
                     {shot.indexLabel}
@@ -514,7 +514,7 @@ export function ScreensGallerySection() {
             role="dialog"
             aria-modal="true"
             aria-label={`Vista ampliada: ${lightboxShot.title}`}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#020307]/90 p-4 backdrop-blur-xl sm:p-6"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#271452]/85 p-4 backdrop-blur-xl sm:p-6"
           >
             <motion.div
               initial={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
@@ -522,11 +522,11 @@ export function ScreensGallerySection() {
               exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
               transition={{ duration: 0.24, ease: MOTION_EASE }}
               onClick={(e) => e.stopPropagation()}
-              className="relative flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-white/[0.12] bg-[#060D1E]"
+              className="relative flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-white/20 bg-[#3B2172]"
             >
-              <div className="flex items-center justify-between border-b border-white/[0.08] px-5 py-3.5">
+              <div className="flex items-center justify-between border-b border-white/15 px-5 py-3.5">
                 <div>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#93C5FD]">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#E2CEFF]">
                     [ {lightboxShot.indexLabel} · {lightboxShot.tag} ]
                   </span>
                   <h3 className="text-base font-semibold text-white">{lightboxShot.title}</h3>
@@ -535,18 +535,18 @@ export function ScreensGallerySection() {
                   type="button"
                   onClick={() => setLightboxShot(null)}
                   aria-label="Cerrar vista ampliada"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/[0.12] bg-[#0B1834] text-white transition-colors hover:border-[#93C5FD]/40 cursor-pointer"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-[#523196] text-white transition-colors hover:border-[#E2CEFF]/60 cursor-pointer"
                 >
                   <X className="h-4 w-4" strokeWidth={1.5} />
                 </button>
               </div>
 
-              <div className="relative flex flex-1 items-center justify-center bg-[#020307] p-6">
+              <div className="relative flex flex-1 items-center justify-center bg-[#2B1659] p-6">
                 <button
                   type="button"
                   onClick={() => navigateLightbox(-1)}
                   aria-label="Captura anterior"
-                  className="absolute left-3 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/[0.14] bg-[#071124]/90 text-white transition-colors hover:border-[#93C5FD]/40 cursor-pointer"
+                  className="absolute left-3 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-[#3B2172]/90 text-white transition-colors hover:border-[#E2CEFF]/60 cursor-pointer"
                 >
                   <ArrowLeft className="h-4 w-4" strokeWidth={1.5} />
                 </button>
@@ -554,20 +554,20 @@ export function ScreensGallerySection() {
                 <img
                   src={lightboxShot.image}
                   alt={lightboxShot.title}
-                  className="max-h-[68vh] w-auto rounded-[24px] border border-white/[0.14] object-contain shadow-2xl"
+                  className="max-h-[68vh] w-auto rounded-[24px] border border-white/20 object-contain shadow-2xl"
                 />
 
                 <button
                   type="button"
                   onClick={() => navigateLightbox(1)}
                   aria-label="Siguiente captura"
-                  className="absolute right-3 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/[0.14] bg-[#071124]/90 text-white transition-colors hover:border-[#93C5FD]/40 cursor-pointer"
+                  className="absolute right-3 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-[#3B2172]/90 text-white transition-colors hover:border-[#E2CEFF]/60 cursor-pointer"
                 >
                   <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
                 </button>
               </div>
 
-              <div className="border-t border-white/[0.08] px-5 py-3 text-center text-xs text-[#94A3B8]">
+              <div className="border-t border-white/15 px-5 py-3 text-center text-xs text-[#E6DBFF]">
                 {lightboxShot.caption}
               </div>
             </motion.div>

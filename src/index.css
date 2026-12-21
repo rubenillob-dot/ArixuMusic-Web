@@ -4,27 +4,27 @@
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Paleta editorial cinematográfica: Azul oscuro profundo, negro y blanco */
-  --color-void: #020307;
-  --color-abyss: #050914;
-  --color-navy-deep: #09142b;
-  --color-navy-mid: #10254a;
-  --color-cobalt: #2563eb;
-  --color-ice: #93c5fd;
-  --color-mist: #dbeafe;
-  --color-slate-secondary: #94a3b8;
-  --color-slate-muted: #64748b;
+  /* Paleta Twitch morado claro luminoso y blanco */
+  --color-void: #4f3094;
+  --color-abyss: #452882;
+  --color-navy-deep: #3a2070;
+  --color-navy-mid: #5f3ab0;
+  --color-cobalt: #9146ff;
+  --color-ice: #e2ceff;
+  --color-mist: #f3ebff;
+  --color-slate-secondary: #e6dbff;
+  --color-slate-muted: #cbb8f5;
 }
 
 :root {
   color-scheme: dark;
-  --bg-void: #020307;
-  --bg-abyss: #050914;
-  --bg-surface: rgba(9, 18, 38, 0.56);
-  --bg-surface-solid: #081022;
-  --bg-elevated: #0d1a36;
-  --border-hairline: rgba(255, 255, 255, 0.09);
-  --border-ice: rgba(147, 197, 253, 0.24);
+  --bg-void: #4f3094;
+  --bg-abyss: #452882;
+  --bg-surface: rgba(95, 58, 176, 0.48);
+  --bg-surface-solid: #3c2273;
+  --bg-elevated: #5635a0;
+  --border-hairline: rgba(255, 255, 255, 0.16);
+  --border-ice: rgba(226, 206, 255, 0.45);
 }
 
 @layer base {
@@ -44,7 +44,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid #93c5fd;
+    outline: 2px solid #e2ceff;
     outline-offset: 3px;
   }
 }
@@ -56,9 +56,9 @@
   background-size: 220px 220px;
 }
 
-/* Superficie editorial translúcida en azul oscuro / negro */
+/* Superficie editorial translúcida en morado claro estilo Twitch */
 .studio-card {
-  background: linear-gradient(180deg, rgba(13, 26, 54, 0.54) 0%, rgba(5, 9, 20, 0.78) 100%);
+  background: linear-gradient(180deg, rgba(145, 70, 255, 0.28) 0%, rgba(58, 32, 112, 0.54) 100%);
   border: 1px solid var(--border-hairline);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
@@ -104,7 +104,7 @@
 /* Trazo fantasma para la marca gigante */
 .monument-stroke {
   color: transparent;
-  -webkit-text-stroke: 1px rgba(147, 197, 253, 0.16);
+  -webkit-text-stroke: 1px rgba(233, 220, 255, 0.24);
 }
 
 /* Ocultar barra de scroll en el carrusel horizontal manteniendo accesibilidad */

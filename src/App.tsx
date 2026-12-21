@@ -42,7 +42,7 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#020307] text-white">
+      <div className="min-h-screen bg-[#4F3094] text-white">
         <Navbar />
         <main>
           <HeroSection onPendingDownload={handlePendingDownload} />

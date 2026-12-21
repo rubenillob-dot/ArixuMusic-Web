@@ -20,7 +20,7 @@ const VERTEX_SHADER_SOURCE = `
 `;
 
 // Fragment shader ligero: niebla/ondas volumétricas + spotlight reactivo al puntero
-// Paleta estricta: azul oscuro profundo, negro y blanco + grano fino anti-banding
+// Paleta luminosa en morado claro estilo Twitch, lavanda y blanco + grano fino anti-banding
 const FRAGMENT_SHADER_SOURCE = `
   precision mediump float;
 
@@ -86,28 +86,37 @@ const FRAGMENT_SHADER_SOURCE = `
     float mouseDist = length(p - m);
     float spotlight = exp(-mouseDist * mouseDist * 5.2) * (0.32 + 0.28 * u_mouseActive);
 
-    // Paleta estricta: negro abisal, azul noche profundo, azul cobalto y blanco frío
-    vec3 colVoid = vec3(0.008, 0.012, 0.027);
-    vec3 colAbyss = vec3(0.028, 0.072, 0.165);
-    vec3 colCobalt = vec3(0.115, 0.310, 0.720);
-    vec3 colIceWhite = vec3(0.840, 0.915, 1.000);
+    // Paleta luminosa estilo Twitch: morado base medio-claro, violeta Twitch, lavanda y brillo blanco
+    vec3 colBase = vec3(0.310, 0.188, 0.580);      // #4F3094
+    vec3 colEdge = vec3(0.247, 0.145, 0.475);      // #3F2579
+    vec3 colTwitch = vec3(0.569, 0.275, 1.000);    // #9146FF
+    vec3 colLavender = vec3(0.753, 0.588, 1.000);  // #C096FF
+    vec3 colSoftWhite = vec3(0.955, 0.925, 1.000);
 
     // En pantallas estrechas (portrait) moderamos el brillo para preservar contraste alto del texto
-    float portraitDamp = mix(0.68, 1.0, smoothstep(0.55, 1.1, aspect));
+    float portraitDamp = mix(0.72, 1.0, smoothstep(0.55, 1.1, aspect));
 
-    vec3 color = colVoid;
-    color += colAbyss * (fog * 0.78 + heroGlow * 0.78 + leftFill * 0.36) * portraitDamp;
-    color += colCobalt * (heroGlow * fog * 0.54 + spotlight * 0.50 + sonicRing) * portraitDamp;
-    color += colIceWhite * (spotlight * 0.14 + pow(heroGlow * fog, 2.2) * 0.20) * portraitDamp;
+    vec3 color = colBase;
+    color = mix(
+      color,
+      colTwitch,
+      clamp((fog * 0.50 + heroGlow * 0.52 + leftFill * 0.26) * portraitDamp, 0.0, 0.78)
+    );
+    color = mix(
+      color,
+      colLavender,
+      clamp((heroGlow * fog * 0.44 + spotlight * 0.48 + sonicRing * 1.45) * portraitDamp, 0.0, 0.58)
+    );
+    color += colSoftWhite * (spotlight * 0.11 + pow(heroGlow * fog, 2.2) * 0.14) * portraitDamp;
 
-    // Viñeta limpia para mantener alto contraste de texto y transición a negro puro abajo
-    float vignette = smoothstep(1.35, 0.18, length(p * vec2(0.88, 1.05)));
-    float bottomFade = smoothstep(0.0, 0.22, uv.y);
-    color *= mix(0.45, 1.0, vignette) * bottomFade;
-    color = mix(colVoid, color, 0.96);
+    // Viñeta suave en violeta (nunca negra) y transición limpia al tono base #4F3094 abajo
+    float vignette = smoothstep(1.42, 0.22, length(p * vec2(0.88, 1.05)));
+    color = mix(colEdge, color, mix(0.66, 1.0, vignette));
+    float bottomFade = smoothstep(0.0, 0.24, uv.y);
+    color = mix(colBase, color, bottomFade);
 
     // Grano sutil anti-banding
-    float grain = (hash(gl_FragCoord.xy + fract(u_time) * 100.0) - 0.5) * 0.024;
+    float grain = (hash(gl_FragCoord.xy + fract(u_time) * 100.0) - 0.5) * 0.020;
     color += grain;
 
     gl_FragColor = vec4(clamp(color, 0.0, 1.0), 1.0);

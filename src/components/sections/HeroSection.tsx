@@ -37,11 +37,11 @@ export function HeroSection({ onPendingDownload }: HeroSectionProps) {
     <section
       id="inicio"
       ref={sectionRef}
-      className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-[#020307] pt-24 pb-10 sm:pt-28 sm:pb-12"
+      className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-[#4F3094] pt-24 pb-10 sm:pt-28 sm:pb-12"
     >
       {/* ====================================================================
           FONDO ATMOSFÉRICO: FALLBACK CSS EQUIVALENTE + SHADER WEBGL LIGERO
-          Paleta estricta en azul oscuro profundo, negro y blanco
+          Paleta luminosa en morado claro estilo Twitch, lavanda y blanco
           ==================================================================== */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         {/* Fallback CSS siempre presente para carga instantánea, reduced-motion o sin WebGL */}
@@ -49,7 +49,7 @@ export function HeroSection({ onPendingDownload }: HeroSectionProps) {
           className="absolute inset-0"
           style={{
             background:
-              'radial-gradient(85% 65% at 62% 28%, rgba(16, 44, 96, 0.72) 0%, rgba(7, 17, 38, 0.88) 46%, #020307 100%)',
+              'radial-gradient(85% 65% at 62% 28%, rgba(169, 112, 255, 0.72) 0%, rgba(119, 44, 232, 0.78) 46%, #4F3094 100%)',
           }}
         />
 
@@ -59,14 +59,14 @@ export function HeroSection({ onPendingDownload }: HeroSectionProps) {
               className="animate-volumetric-a absolute -top-1/4 right-[-12%] h-[82vh] w-[72vw] rounded-full blur-[120px]"
               style={{
                 background:
-                  'radial-gradient(circle at 42% 45%, rgba(59, 130, 246, 0.30) 0%, rgba(29, 78, 216, 0.15) 42%, transparent 72%)',
+                  'radial-gradient(circle at 42% 45%, rgba(214, 188, 255, 0.42) 0%, rgba(145, 70, 255, 0.28) 42%, transparent 72%)',
               }}
             />
             <div
               className="animate-volumetric-b absolute bottom-[-22%] left-[-10%] h-[68vh] w-[62vw] rounded-full blur-[130px]"
               style={{
                 background:
-                  'radial-gradient(circle at 50% 50%, rgba(219, 234, 254, 0.10) 0%, rgba(15, 36, 78, 0.22) 48%, transparent 74%)',
+                  'radial-gradient(circle at 50% 50%, rgba(243, 235, 255, 0.22) 0%, rgba(145, 70, 255, 0.26) 48%, transparent 74%)',
               }}
             />
           </>
@@ -90,21 +90,21 @@ export function HeroSection({ onPendingDownload }: HeroSectionProps) {
           fill="none"
           className="absolute left-1/2 top-1/2 h-[120vmax] w-[120vmax] -translate-x-1/2 -translate-y-1/2 opacity-35"
         >
-          <circle cx="600" cy="600" r="240" stroke="rgba(255,255,255,0.06)" strokeWidth="1" />
-          <circle cx="600" cy="600" r="360" stroke="rgba(147,197,253,0.08)" strokeWidth="1" />
-          <circle cx="600" cy="600" r="490" stroke="rgba(255,255,255,0.05)" strokeWidth="1" />
-          <circle cx="600" cy="600" r="590" stroke="rgba(147,197,253,0.04)" strokeWidth="1" />
-          <line x1="0" y1="600" x2="1200" y2="600" stroke="rgba(255,255,255,0.03)" strokeWidth="1" />
-          <line x1="600" y1="0" x2="600" y2="1200" stroke="rgba(255,255,255,0.03)" strokeWidth="1" />
+          <circle cx="600" cy="600" r="240" stroke="rgba(255,255,255,0.10)" strokeWidth="1" />
+          <circle cx="600" cy="600" r="360" stroke="rgba(226,206,255,0.14)" strokeWidth="1" />
+          <circle cx="600" cy="600" r="490" stroke="rgba(255,255,255,0.08)" strokeWidth="1" />
+          <circle cx="600" cy="600" r="590" stroke="rgba(226,206,255,0.07)" strokeWidth="1" />
+          <line x1="0" y1="600" x2="1200" y2="600" stroke="rgba(255,255,255,0.05)" strokeWidth="1" />
+          <line x1="600" y1="0" x2="600" y2="1200" stroke="rgba(255,255,255,0.05)" strokeWidth="1" />
         </motion.svg>
 
         {/* Grano fino cuando el fallback CSS está activo (el shader incluye su propio grano) */}
         {!webglActive ? (
-          <div className="film-grain absolute inset-0 opacity-[0.045] mix-blend-overlay" />
+          <div className="film-grain absolute inset-0 opacity-[0.04] mix-blend-overlay" />
         ) : null}
 
-        {/* Viñeta inferior hacia negro puro para transición limpia al About */}
-        <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#020307] via-[#020307]/70 to-transparent" />
+        {/* Transición suave inferior hacia el tono morado base del About */}
+        <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#4F3094] via-[#4F3094]/65 to-transparent" />
       </div>
 
       {/* ====================================================================
@@ -116,7 +116,7 @@ export function HeroSection({ onPendingDownload }: HeroSectionProps) {
           initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 10 }}
           animate={prefersReduced ? { opacity: 1 } : { opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: MOTION_EASE }}
-          className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-4 font-mono text-[11px] uppercase tracking-[0.16em] text-[#94A3B8]"
+          className="flex flex-wrap items-center justify-between gap-3 border-b border-white/15 pb-4 font-mono text-[11px] uppercase tracking-[0.16em] text-[#E6DBFF]"
         >
           <span>[ 01 · {SITE_CONFIG.community.streamerHandle} ]</span>
           <span className="hidden sm:inline">
@@ -134,7 +134,7 @@ export function HeroSection({ onPendingDownload }: HeroSectionProps) {
               initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 12 }}
               animate={prefersReduced ? { opacity: 1 } : { opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.05, ease: MOTION_EASE }}
-              className="mb-5 font-mono text-xs uppercase tracking-[0.2em] text-[#93C5FD]"
+              className="mb-5 font-mono text-xs uppercase tracking-[0.2em] text-[#E2CEFF]"
             >
               Reproductor musical comunitario
             </motion.p>
@@ -146,7 +146,7 @@ export function HeroSection({ onPendingDownload }: HeroSectionProps) {
               className="text-5xl font-bold leading-[0.98] tracking-[-0.045em] text-white sm:text-7xl xl:text-[5.25rem]"
             >
               ArixuMusic.
-              <span className="mt-2 block font-medium text-[#94A3B8]">
+              <span className="mt-2 block font-medium text-[#E6DBFF]">
                 El directo, en tu bolsillo.
               </span>
             </motion.h1>
@@ -155,7 +155,7 @@ export function HeroSection({ onPendingDownload }: HeroSectionProps) {
               initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 14 }}
               animate={prefersReduced ? { opacity: 1 } : { opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.18, ease: MOTION_EASE }}
-              className="mt-7 max-w-xl text-base leading-relaxed text-[#94A3B8] sm:text-lg"
+              className="mt-7 max-w-xl text-base leading-relaxed text-[#E6DBFF] sm:text-lg"
             >
               Las {SITE_CONFIG.catalogStats.tracks} canciones, letras sincronizadas y el lore de{' '}
               <strong className="font-medium text-white">
@@ -224,12 +224,12 @@ export function HeroSection({ onPendingDownload }: HeroSectionProps) {
           initial={prefersReduced ? { opacity: 0 } : { opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.35 }}
-          className="flex items-center justify-between border-t border-white/[0.08] pt-4 font-mono text-[11px] uppercase tracking-[0.16em] text-[#64748B]"
+          className="flex items-center justify-between border-t border-white/15 pt-4 font-mono text-[11px] uppercase tracking-[0.16em] text-[#D8C8FA]"
         >
           <span>ANDROID · IOS · WINDOWS · MAC</span>
           <a
             href="#about"
-            className="inline-flex items-center gap-2 text-[#94A3B8] transition-colors hover:text-white"
+            className="inline-flex items-center gap-2 text-[#E6DBFF] transition-colors hover:text-white"
           >
             <span>Scroll</span>
             <ArrowDown className="h-3.5 w-3.5" strokeWidth={1.5} />

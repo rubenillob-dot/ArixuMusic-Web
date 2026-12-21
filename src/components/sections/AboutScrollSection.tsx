@@ -83,7 +83,7 @@ function ScrubWord({
       <motion.span
         style={{ scaleX: lineScaleX }}
         aria-hidden="true"
-        className="mt-3 block h-px w-full origin-left bg-gradient-to-r from-[#93C5FD]/45 via-white/15 to-transparent"
+        className="mt-3 block h-px w-full origin-left bg-gradient-to-r from-[#E2CEFF]/65 via-white/25 to-transparent"
       />
     </motion.div>
   );
@@ -115,8 +115,8 @@ export function AboutScrollSection() {
       aria-label="Acerca de ArixuMusic"
       className={
         prefersReduced
-          ? 'relative bg-[#020307] py-28 sm:py-36'
-          : 'relative h-[265vh] bg-[#020307]'
+          ? 'relative bg-[#4F3094] py-28 sm:py-36'
+          : 'relative h-[265vh] bg-[#4F3094]'
       }
     >
       <div
@@ -126,7 +126,7 @@ export function AboutScrollSection() {
             : 'sticky top-0 flex h-screen w-full items-center overflow-hidden'
         }
       >
-        {/* Fondo atmosférico profundo en azul oscuro ligado al scroll */}
+        {/* Fondo atmosférico luminoso en morado Twitch ligado al scroll */}
         <motion.div
           style={prefersReduced ? undefined : { y: glowY, opacity: glowOpacity }}
           aria-hidden="true"
@@ -136,7 +136,7 @@ export function AboutScrollSection() {
             className="h-full w-full rounded-full"
             style={{
               background:
-                'radial-gradient(circle at 50% 50%, rgba(37, 99, 235, 0.34) 0%, rgba(12, 32, 74, 0.28) 46%, transparent 74%)',
+                'radial-gradient(circle at 50% 50%, rgba(192, 150, 255, 0.55) 0%, rgba(145, 70, 255, 0.42) 46%, transparent 74%)',
             }}
           />
         </motion.div>
@@ -149,10 +149,10 @@ export function AboutScrollSection() {
             className="pointer-events-none absolute inset-x-0 top-20 mx-auto max-w-7xl px-6"
             aria-hidden="true"
           >
-            <div className="h-px w-full overflow-hidden bg-white/[0.08]">
+            <div className="h-px w-full overflow-hidden bg-white/15">
               <motion.div
                 style={{ scaleX: barScaleX }}
-                className="h-full origin-left bg-gradient-to-r from-[#3B82F6] via-[#93C5FD] to-white"
+                className="h-full origin-left bg-gradient-to-r from-[#B892FF] via-[#E2CEFF] to-white"
               />
             </div>
           </div>
@@ -168,7 +168,7 @@ export function AboutScrollSection() {
                   </p>
                   <span
                     aria-hidden="true"
-                    className="mt-3 block h-px w-full bg-gradient-to-r from-[#93C5FD]/40 via-white/15 to-transparent"
+                    className="mt-3 block h-px w-full bg-gradient-to-r from-[#E2CEFF]/55 via-white/25 to-transparent"
                   />
                 </div>
               ))

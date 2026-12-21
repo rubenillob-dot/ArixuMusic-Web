@@ -67,13 +67,13 @@ export function FinalCtaFooter({
           ==================================================================== */}
       <section
         id="descargas"
-        className="relative overflow-hidden border-t border-white/[0.08] bg-[#040812] py-24 md:py-32"
+        className="relative overflow-hidden border-t border-white/15 bg-[#452882] py-24 md:py-32"
       >
         <div
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'radial-gradient(70% 60% at 50% 0%, rgba(23, 58, 122, 0.36) 0%, rgba(4, 8, 18, 0.85) 55%, #020307 100%)',
+              'radial-gradient(70% 60% at 50% 0%, rgba(169, 112, 255, 0.45) 0%, rgba(79, 48, 148, 0.72) 55%, #452882 100%)',
           }}
           aria-hidden="true"
         />
@@ -81,13 +81,13 @@ export function FinalCtaFooter({
 
         <div className="relative z-10 mx-auto max-w-7xl px-6">
           <motion.div {...revealProps} className="max-w-2xl">
-            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#93C5FD]">
+            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#E2CEFF]">
               [ 04 · DESCARGAS Y GUÍA ]
             </span>
             <h2 className="mt-4 text-3xl font-bold leading-[1.05] tracking-[-0.035em] text-white sm:text-5xl">
               Elige tu plataforma.
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-[#94A3B8] sm:text-lg">
+            <p className="mt-4 text-base leading-relaxed text-[#E6DBFF] sm:text-lg">
               Gratis, sin cuentas y sin anuncios en{' '}
               <strong className="font-medium text-white">Android</strong>,{' '}
               <strong className="font-medium text-white">iPhone, iPad, Windows y Mac</strong>.
@@ -103,7 +103,7 @@ export function FinalCtaFooter({
             <article className="studio-card flex flex-col justify-between rounded-2xl p-6 sm:p-8">
               <div>
                 <div className="flex items-center justify-between gap-3">
-                  <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/[0.12] bg-[#0B1834] text-white">
+                  <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/20 bg-[#5C39AD]/75 text-white">
                     <Smartphone className="h-5 w-5" strokeWidth={1.5} />
                   </div>
                   <Badge tone={androidReady ? 'ready' : 'ice'}>
@@ -114,15 +114,15 @@ export function FinalCtaFooter({
                 <h3 className="mt-6 text-2xl font-semibold tracking-[-0.025em] text-white">
                   Android (APK)
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#94A3B8]">
+                <p className="mt-2 text-sm leading-relaxed text-[#E6DBFF]">
                   {androidCfg.subtitle}
                 </p>
 
-                <ul className="mt-6 space-y-2.5 border-t border-white/[0.08] pt-5">
+                <ul className="mt-6 space-y-2.5 border-t border-white/15 pt-5">
                   {ANDROID_PERKS.map((perk) => (
-                    <li key={perk} className="flex items-start gap-2.5 text-sm text-[#CBD5E1]">
+                    <li key={perk} className="flex items-start gap-2.5 text-sm text-[#F3EBFF]">
                       <Check
-                        className="mt-0.5 h-4 w-4 shrink-0 text-[#93C5FD]"
+                        className="mt-0.5 h-4 w-4 shrink-0 text-[#E2CEFF]"
                         strokeWidth={1.5}
                       />
                       <span>{perk}</span>
@@ -149,7 +149,7 @@ export function FinalCtaFooter({
                   <Download className="h-4 w-4" strokeWidth={1.5} />
                   {androidReady ? androidCfg.ctaReady : androidCfg.ctaPending}
                 </ButtonLink>
-                <span className="text-center font-mono text-[11px] text-[#64748B]">
+                <span className="text-center font-mono text-[11px] text-[#D8C8FA]">
                   {androidCfg.meta}
                 </span>
               </div>
@@ -159,7 +159,7 @@ export function FinalCtaFooter({
             <article className="studio-card flex flex-col justify-between rounded-2xl p-6 sm:p-8">
               <div>
                 <div className="flex items-center justify-between gap-3">
-                  <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/[0.12] bg-[#0B1834] text-[#93C5FD]">
+                  <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/20 bg-[#5C39AD]/75 text-[#E2CEFF]">
                     <Monitor className="h-5 w-5" strokeWidth={1.5} />
                   </div>
                   <Badge tone={iosReady ? 'ready' : 'default'}>
@@ -170,13 +170,13 @@ export function FinalCtaFooter({
                 <h3 className="mt-6 text-2xl font-semibold tracking-[-0.025em] text-white">
                   iOS y Escritorio (PWA)
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#94A3B8]">{iosCfg.subtitle}</p>
+                <p className="mt-2 text-sm leading-relaxed text-[#E6DBFF]">{iosCfg.subtitle}</p>
 
-                <ul className="mt-6 space-y-2.5 border-t border-white/[0.08] pt-5">
+                <ul className="mt-6 space-y-2.5 border-t border-white/15 pt-5">
                   {IOS_PWA_PERKS.map((perk) => (
-                    <li key={perk} className="flex items-start gap-2.5 text-sm text-[#CBD5E1]">
+                    <li key={perk} className="flex items-start gap-2.5 text-sm text-[#F3EBFF]">
                       <Check
-                        className="mt-0.5 h-4 w-4 shrink-0 text-[#93C5FD]"
+                        className="mt-0.5 h-4 w-4 shrink-0 text-[#E2CEFF]"
                         strokeWidth={1.5}
                       />
                       <span>{perk}</span>
@@ -203,7 +203,7 @@ export function FinalCtaFooter({
                   <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
                   {iosReady ? iosCfg.ctaReady : iosCfg.ctaPending}
                 </ButtonLink>
-                <span className="text-center font-mono text-[11px] text-[#64748B]">
+                <span className="text-center font-mono text-[11px] text-[#D8C8FA]">
                   {iosCfg.meta}
                 </span>
               </div>
@@ -214,18 +214,18 @@ export function FinalCtaFooter({
           <motion.div
             id="guia-instalacion"
             {...revealProps}
-            className="mt-10 rounded-2xl border border-white/[0.08] bg-[#050A16]/80 p-6 sm:p-8"
+            className="mt-10 rounded-2xl border border-white/15 bg-[#3C2273]/65 p-6 sm:p-8"
           >
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
               <div>
                 <h3 className="text-lg font-semibold tracking-[-0.02em] text-white">
                   Instalación en un minuto
                 </h3>
-                <p className="mt-1 text-xs text-[#94A3B8]">{activeGuide.summary}</p>
+                <p className="mt-1 text-xs text-[#E6DBFF]">{activeGuide.summary}</p>
               </div>
 
               <div
-                className="inline-flex rounded-full border border-white/[0.10] bg-[#020307] p-1"
+                className="inline-flex rounded-full border border-white/20 bg-[#311A61]/85 p-1"
                 role="tablist"
                 aria-label="Seleccionar guía de instalación"
               >
@@ -239,8 +239,8 @@ export function FinalCtaFooter({
                     className={cn(
                       'rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer',
                       installTab === guide.id
-                        ? 'bg-white text-[#020307]'
-                        : 'text-[#94A3B8] hover:text-white'
+                        ? 'bg-white text-[#3B2172]'
+                        : 'text-[#E6DBFF] hover:text-white'
                     )}
                   >
                     {guide.label}
@@ -261,14 +261,14 @@ export function FinalCtaFooter({
                 {activeGuide.steps.map((step) => (
                   <div
                     key={step.number}
-                    className="rounded-xl border border-white/[0.07] bg-[#071124]/60 p-4"
+                    className="rounded-xl border border-white/15 bg-[#53339C]/55 p-4"
                   >
-                    <div className="flex items-center justify-between font-mono text-[11px] text-[#64748B]">
-                      <span className="text-[#93C5FD]">[ {step.number} ]</span>
+                    <div className="flex items-center justify-between font-mono text-[11px] text-[#D8C8FA]">
+                      <span className="text-[#F3EBFF]">[ {step.number} ]</span>
                       <span>{activeGuide.badge}</span>
                     </div>
                     <h4 className="mt-3 text-sm font-semibold text-white">{step.title}</h4>
-                    <p className="mt-1 text-xs leading-relaxed text-[#94A3B8]">
+                    <p className="mt-1 text-xs leading-relaxed text-[#E6DBFF]">
                       {step.description}
                     </p>
                   </div>
@@ -282,7 +282,7 @@ export function FinalCtaFooter({
       {/* ====================================================================
           FOOTER EDITORIAL MINIMALISTA
           ==================================================================== */}
-      <footer className="border-t border-white/[0.08] bg-[#020307] py-16">
+      <footer className="border-t border-white/15 bg-[#3A2070] py-16">
         <div className="mx-auto max-w-7xl px-6">
           <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12">
             {/* Identidad y código de creador */}
@@ -291,13 +291,13 @@ export function FinalCtaFooter({
                 <img
                   src="./assets/branding/arixumusic-logo-oscuro.webp"
                   alt="Logo de ArixuMusic"
-                  className="h-8 w-8 rounded-full border border-white/[0.15]"
+                  className="h-8 w-8 rounded-full border border-white/25"
                   width={32}
                   height={32}
                 />
                 <span className="text-sm font-semibold tracking-tight text-white">ArixuMusic</span>
               </a>
-              <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#64748B]">
+              <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#D8C8FA]">
                 {SITE_CONFIG.tagline}. Proyecto comunitario sin fines comerciales, 100% local y sin
                 anuncios.
               </p>
@@ -305,16 +305,16 @@ export function FinalCtaFooter({
               <button
                 type="button"
                 onClick={handleCopy}
-                className="mt-5 inline-flex items-center gap-2.5 rounded-full border border-white/[0.12] bg-[#071124]/80 px-4 py-2 font-mono text-xs text-[#94A3B8] transition-colors hover:border-[#93C5FD]/45 hover:text-white cursor-pointer"
+                className="mt-5 inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-[#523196]/80 px-4 py-2 font-mono text-xs text-[#E6DBFF] transition-colors hover:border-[#E2CEFF]/60 hover:text-white cursor-pointer"
               >
                 <span>Código Epic / Fortnite:</span>
                 <strong className="tracking-wider text-white">
                   {SITE_CONFIG.community.creatorCode}
                 </strong>
                 {copiedCode ? (
-                  <Check className="h-3.5 w-3.5 text-[#93C5FD]" strokeWidth={1.5} />
+                  <Check className="h-3.5 w-3.5 text-[#E2CEFF]" strokeWidth={1.5} />
                 ) : (
-                  <Copy className="h-3.5 w-3.5 text-[#93C5FD]" strokeWidth={1.5} />
+                  <Copy className="h-3.5 w-3.5 text-[#E2CEFF]" strokeWidth={1.5} />
                 )}
               </button>
             </div>
@@ -324,7 +324,7 @@ export function FinalCtaFooter({
               <h3 className="font-mono text-[11px] uppercase tracking-[0.16em] text-white">
                 Navegación
               </h3>
-              <ul className="mt-4 space-y-2.5 text-sm text-[#64748B]">
+              <ul className="mt-4 space-y-2.5 text-sm text-[#D8C8FA]">
                 <li>
                   <a href="#inicio" className="transition-colors hover:text-white">
                     Inicio
@@ -353,7 +353,7 @@ export function FinalCtaFooter({
               <h3 className="font-mono text-[11px] uppercase tracking-[0.16em] text-white">
                 Comunidad ImArixu
               </h3>
-              <ul className="mt-4 grid grid-cols-2 gap-y-2.5 text-sm text-[#64748B]">
+              <ul className="mt-4 grid grid-cols-2 gap-y-2.5 text-sm text-[#D8C8FA]">
                 {[
                   { label: 'Twitch', url: SITE_CONFIG.community.links.twitch },
                   { label: 'Discord', url: SITE_CONFIG.community.links.discord },
@@ -379,9 +379,9 @@ export function FinalCtaFooter({
             </div>
           </div>
 
-          <div className="mt-12 flex flex-col justify-between gap-4 border-t border-white/[0.07] pt-6 text-xs text-[#64748B] md:flex-row md:items-center">
+          <div className="mt-12 flex flex-col justify-between gap-4 border-t border-white/15 pt-6 text-xs text-[#D8C8FA] md:flex-row md:items-center">
             <p className="max-w-2xl leading-relaxed">
-              <strong className="font-medium text-[#94A3B8]">Aviso legal:</strong> Proyecto
+              <strong className="font-medium text-white">Aviso legal:</strong> Proyecto
               comunitario sin fines comerciales para la comunidad de ImArixu. La autoría de cada
               canción y letra pertenece a sus creadores acreditados.
             </p>
@@ -391,7 +391,7 @@ export function FinalCtaFooter({
                 href={SITE_CONFIG.community.developerGithubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-medium text-[#93C5FD] hover:underline"
+                className="font-medium text-[#E2CEFF] hover:underline"
               >
                 {SITE_CONFIG.community.developerName} ({SITE_CONFIG.community.developerHandle})
               </a>{' '}

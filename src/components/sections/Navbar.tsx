@@ -18,7 +18,7 @@ export function Navbar() {
   return (
     <header className="fixed inset-x-0 top-0 z-40 px-4 pt-4 sm:px-6">
       <div className="mx-auto max-w-7xl">
-        <div className="flex h-14 items-center justify-between rounded-full border border-white/[0.09] bg-[#020307]/65 px-3 pl-4 backdrop-blur-xl sm:px-4">
+        <div className="flex h-14 items-center justify-between rounded-full border border-white/20 bg-[#3B2172]/70 px-3 pl-4 backdrop-blur-xl sm:px-4">
           {/* Izquierda: Identidad */}
           <a
             href="#inicio"
@@ -41,7 +41,7 @@ export function Navbar() {
               <a
                 key={link.href}
                 href={link.href}
-                className="rounded-full px-3.5 py-1.5 text-xs font-medium tracking-wide text-[#94A3B8] transition-colors duration-200 hover:bg-white/[0.06] hover:text-white"
+                className="rounded-full px-3.5 py-1.5 text-xs font-medium tracking-wide text-[#E6DBFF] transition-colors duration-200 hover:bg-white/10 hover:text-white"
               >
                 {link.label}
               </a>
@@ -60,7 +60,7 @@ export function Navbar() {
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-expanded={mobileOpen}
               aria-label={mobileOpen ? 'Cerrar menú' : 'Abrir menú'}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/[0.12] bg-[#071124]/80 text-white transition-colors hover:border-[#93C5FD]/40 md:hidden cursor-pointer"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-[#4A2B8A]/80 text-white transition-colors hover:border-[#E2CEFF]/60 md:hidden cursor-pointer"
             >
               {mobileOpen ? (
                 <X className="h-4 w-4" strokeWidth={1.5} />
@@ -80,19 +80,19 @@ export function Navbar() {
               exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -8 }}
               transition={{ duration: 0.22, ease: MOTION_EASE }}
               aria-label="Navegación móvil"
-              className="mt-2 flex flex-col gap-1 rounded-2xl border border-white/[0.10] bg-[#040916]/95 p-2.5 backdrop-blur-xl md:hidden"
+              className="mt-2 flex flex-col gap-1 rounded-2xl border border-white/20 bg-[#3B2172]/95 p-2.5 backdrop-blur-xl md:hidden"
             >
               {NAV_LINKS.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
-                  className="rounded-xl px-3.5 py-2.5 text-sm text-[#94A3B8] transition-colors hover:bg-white/[0.06] hover:text-white"
+                  className="rounded-xl px-3.5 py-2.5 text-sm text-[#E6DBFF] transition-colors hover:bg-white/10 hover:text-white"
                 >
                   {link.label}
                 </a>
               ))}
-              <div className="mt-1 border-t border-white/[0.08] pt-2.5">
+              <div className="mt-1 border-t border-white/15 pt-2.5">
                 <ButtonLink
                   href="#descargas"
                   variant="primary"

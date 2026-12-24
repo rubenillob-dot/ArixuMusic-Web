@@ -30,7 +30,6 @@ export const SITE_CONFIG = {
       fileName: 'ArixuMusic-v1.0.0.apk',
       version: 'v1.0.0',
       sizeLabel: '5.1 MB',
-      sha256: '83d839b95bc20b41c44b617c0b071fe8afb80907d3d30e754bdecc514c6d1cd0',
       badgePending: 'Próximamente',
       badgeReady: 'Disponible · v1.0.0',
       ctaPending: 'APK Android · Próximamente',

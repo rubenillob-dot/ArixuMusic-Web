@@ -153,14 +153,6 @@ export function FinalCtaFooter({
                 <span className="text-center font-mono text-[11px] text-[#D8C8FA]">
                   {androidCfg.meta}
                 </span>
-                {androidReady && androidCfg.sha256 ? (
-                  <span
-                    className="text-center font-mono text-[10px] text-[#D8C8FA]/75"
-                    title={`SHA-256: ${androidCfg.sha256}`}
-                  >
-                    SHA-256: {androidCfg.sha256.slice(0, 12)}…{androidCfg.sha256.slice(-8)}
-                  </span>
-                ) : null}
               </div>
             </article>
 

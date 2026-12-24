@@ -15,9 +15,9 @@ export const SITE_CONFIG = {
   tagline: 'El reproductor musical comunitario de ImArixu y los Arixulitos',
   versionLabel: 'Edición Comunidad · 2027',
   catalogStats: {
-    tracks: 29,
-    eras: 3,
-    playlists: 4,
+    tracks: 42,
+    eras: 4,
+    playlists: 5,
   },
 
   /**
@@ -26,14 +26,17 @@ export const SITE_CONFIG = {
    */
   downloads: {
     androidApk: {
-      // Ejemplo futuro: 'https://github.com/rubenillob-dot/ArixuMusic/releases/latest/download/ArixuMusic.apk'
-      url: '',
+      url: './downloads/ArixuMusic-latest.apk',
+      fileName: 'ArixuMusic-v1.0.0.apk',
+      version: 'v1.0.0',
+      sizeLabel: '5.1 MB',
+      sha256: '83d839b95bc20b41c44b617c0b071fe8afb80907d3d30e754bdecc514c6d1cd0',
       badgePending: 'Próximamente',
-      badgeReady: 'Disponible · APK',
+      badgeReady: 'Disponible · v1.0.0',
       ctaPending: 'APK Android · Próximamente',
-      ctaReady: 'Descargar APK para Android',
-      subtitle: 'App nativa para Android 8.0+ con audio en segundo plano.',
-      meta: 'APK oficial · Gratis · Sin anuncios',
+      ctaReady: 'Descargar APK v1.0.0 (5.1 MB)',
+      subtitle: 'App nativa para Android 7.0+ con audio en segundo plano.',
+      meta: 'v1.0.0 · 5.1 MB · APK firmado · Gratis · Sin anuncios',
       noticePending: 'El APK estará disponible muy pronto. Consulta la guía de instalación.',
     },
     iosPwa: {

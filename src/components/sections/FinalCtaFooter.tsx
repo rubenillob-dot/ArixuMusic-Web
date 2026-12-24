@@ -134,8 +134,9 @@ export function FinalCtaFooter({
               <div className="mt-8 flex flex-col gap-2.5">
                 <ButtonLink
                   href={androidReady ? androidCfg.url : '#guia-instalacion'}
-                  target={androidReady ? '_blank' : undefined}
-                  rel={androidReady ? 'noopener noreferrer' : undefined}
+                  download={androidReady ? androidCfg.fileName : undefined}
+                  target={androidReady && !androidCfg.fileName ? '_blank' : undefined}
+                  rel={androidReady && !androidCfg.fileName ? 'noopener noreferrer' : undefined}
                   variant="primary"
                   size="lg"
                   className="w-full"
@@ -152,6 +153,14 @@ export function FinalCtaFooter({
                 <span className="text-center font-mono text-[11px] text-[#D8C8FA]">
                   {androidCfg.meta}
                 </span>
+                {androidReady && androidCfg.sha256 ? (
+                  <span
+                    className="text-center font-mono text-[10px] text-[#D8C8FA]/75"
+                    title={`SHA-256: ${androidCfg.sha256}`}
+                  >
+                    SHA-256: {androidCfg.sha256.slice(0, 12)}…{androidCfg.sha256.slice(-8)}
+                  </span>
+                ) : null}
               </div>
             </article>
 

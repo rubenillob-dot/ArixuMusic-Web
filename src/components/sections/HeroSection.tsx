@@ -173,8 +173,9 @@ export function HeroSection({ onPendingDownload }: HeroSectionProps) {
             >
               <ButtonLink
                 href={androidReady ? androidCfg.url : '#descargas'}
-                target={androidReady ? '_blank' : undefined}
-                rel={androidReady ? 'noopener noreferrer' : undefined}
+                download={androidReady ? androidCfg.fileName : undefined}
+                target={androidReady && !androidCfg.fileName ? '_blank' : undefined}
+                rel={androidReady && !androidCfg.fileName ? 'noopener noreferrer' : undefined}
                 variant="primary"
                 size="lg"
                 className="w-full sm:w-auto"

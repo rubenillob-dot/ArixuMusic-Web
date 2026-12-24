@@ -2,6 +2,10 @@ import { SITE_CONFIG as RAW_SITE_CONFIG } from '../../config/site-config.js';
 
 export interface DownloadPlatformConfig {
   url: string;
+  fileName?: string;
+  version?: string;
+  sizeLabel?: string;
+  sha256?: string;
   badgePending: string;
   badgeReady: string;
   ctaPending: string;

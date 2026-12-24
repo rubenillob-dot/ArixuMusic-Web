@@ -6,7 +6,7 @@ export function cn(...inputs: ClassValue[]) {
 }
 
 export function isValidUrl(url: string | undefined | null): boolean {
-  return typeof url === 'string' && /^https?:\/\/.+/i.test(url.trim());
+  return typeof url === 'string' && /^(https?:\/\/|\.?\/).+/i.test(url.trim());
 }
 
 export function getDynamicGreeting(): string {

@@ -77,7 +77,7 @@ export const APP_SCREENSHOTS: ScreenshotItem[] = [
     indexLabel: '07',
     tag: 'Catálogo',
     title: 'Explorar',
-    caption: 'Busca las 29 canciones por título, autor, Era o fragmento de letra.',
+    caption: 'Busca las 42 canciones por título, autor, Era o fragmento de letra.',
     image: './assets/screenshots/screen-explore.webp',
   },
   {
@@ -134,7 +134,7 @@ export const INSTALL_GUIDES: InstallPlatformGuide[] = [
   {
     id: 'android',
     label: 'Android (APK)',
-    badge: 'Android 8.0+',
+    badge: 'Android 7.0+',
     summary: 'App nativa con audio en segundo plano y controles en pantalla de bloqueo.',
     steps: [
       {
@@ -150,7 +150,7 @@ export const INSTALL_GUIDES: InstallPlatformGuide[] = [
       {
         number: '03',
         title: 'Instala y escucha',
-        description: 'Abre ArixuMusic y disfruta las 29 canciones en local sin anuncios.',
+        description: 'Abre ArixuMusic y disfruta las 42 canciones en local sin anuncios.',
       },
     ],
   },

@@ -40,8 +40,7 @@ export const SITE_CONFIG = {
       noticePending: 'El APK estará disponible muy pronto. Consulta la guía de instalación.',
     },
     iosPwa: {
-      // Ejemplo futuro: 'https://rubenillob-dot.github.io/ArixuMusic/'
-      url: '',
+      url: 'https://rubenillob-dot.github.io/ArixuMusic/',
       badgePending: 'Próximamente',
       badgeReady: 'Disponible · Web / PWA',
       ctaPending: 'iOS / Web (PWA) · Próximamente',

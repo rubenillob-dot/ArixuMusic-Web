@@ -5,6 +5,7 @@ export interface DownloadPlatformConfig {
   fileName?: string;
   version?: string;
   sizeLabel?: string;
+  sha256?: string;
   badgePending: string;
   badgeReady: string;
   ctaPending: string;
